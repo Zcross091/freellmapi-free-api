@@ -61,7 +61,7 @@ export function createRemoteInferenceApp(config?: Config): express.Express {
   });
 
   app.use(
-    ['/v1', '/v1beta', '/mcp', '/api/chat', '/api/generate', '/api/embed', '/api/embeddings'],
+    ['/v1', '/v1beta', '/mcp', '/api/show', '/api/chat', '/api/generate', '/api/embed', '/api/embeddings'],
     express.json({ limit: cfg.requestBodyLimitBytes }),
   );
 

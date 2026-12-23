@@ -97,6 +97,7 @@ public class FreeLLMService extends Service {
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private final CopyOnWriteArraySet<Listener> listeners = new CopyOnWriteArraySet<>();
     private final String controlToken = generateRandomHex(32);
+    private final Object remoteLock = new Object();
 
     private volatile State currentState = State.IDLE;
     private volatile int serverPort = 0;
@@ -130,6 +131,15 @@ public class FreeLLMService extends Service {
         startForegroundCompat(buildNotification("Starting local LLM router..."));
         ensureServerStarted();
         return START_NOT_STICKY;
+    }
+
+    @Override
+    public void onTimeout(int startId, int fgsType) {
+        Log.w(TAG, "Foreground service timeout reached (fgsType=" + fgsType + "); stopping cleanly");
+        releaseRemoteLocks();
+        stopForegroundCompat();
+        stopSelf();
+        mainHandler.postDelayed(() -> android.os.Process.killProcess(android.os.Process.myPid()), 150);
     }
 
     @Override
@@ -194,25 +204,30 @@ public class FreeLLMService extends Service {
     public void setRemoteHosting(boolean enabled, int port, RemoteStatusCallback callback) {
         final int targetPort = (port >= 1024 && port <= 65535) ? port : DEFAULT_REMOTE_PORT;
         new Thread(() -> {
-            RemoteStatus result = queryInternalRemoteHost("POST", enabled, targetPort);
-            if (result.error == null) {
-                remoteEnabled = result.enabled;
-                remotePort = result.enabled ? result.port : targetPort;
-                getPrefs().edit()
-                    .putBoolean(PREF_REMOTE_ENABLED, remoteEnabled)
-                    .putInt(PREF_REMOTE_PORT, remotePort)
-                    .apply();
-                if (remoteEnabled) {
-                    acquireRemoteLocks();
-                } else {
-                    releaseRemoteLocks();
-                }
-                refreshRunningNotification();
-                mainHandler.post(() -> {
-                    for (Listener listener : listeners) {
-                        listener.onRemoteHostChanged(remoteEnabled, remotePort);
+            RemoteStatus result;
+            synchronized (remoteLock) {
+                result = queryInternalRemoteHost("POST", enabled, targetPort);
+                if (result.error == null) {
+                    remoteEnabled = result.enabled;
+                    remotePort = result.enabled ? result.port : targetPort;
+                    getPrefs().edit()
+                        .putBoolean(PREF_REMOTE_ENABLED, remoteEnabled)
+                        .putInt(PREF_REMOTE_PORT, remotePort)
+                        .apply();
+                    if (remoteEnabled) {
+                        acquireRemoteLocks();
+                    } else {
+                        releaseRemoteLocks();
                     }
-                });
+                    refreshRunningNotification();
+                    final boolean curEnabled = remoteEnabled;
+                    final int curPort = remotePort;
+                    mainHandler.post(() -> {
+                        for (Listener listener : listeners) {
+                            listener.onRemoteHostChanged(curEnabled, curPort);
+                        }
+                    });
+                }
             }
             mainHandler.post(() -> callback.onResult(result));
         }, "FreeLLMRemoteToggle").start();

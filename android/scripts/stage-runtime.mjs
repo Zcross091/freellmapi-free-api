@@ -85,7 +85,8 @@ function patchUnicodePropertyRegexesForNoIntlNode(bundlePath) {
     .replaceAll('/^[$_\\p{ID_Start}]$/u', '/^[$_a-zA-Z]$/')
     .replaceAll('/^[$\\u200c\\u200d\\p{ID_Continue}]$/u', '/^[$\\u200c\\u200da-zA-Z0-9_]$/')
     .replaceAll('/^[$_\\p{ID_Start}][$\\u200c\\u200d\\p{ID_Continue}]*$/u', '/^[$_a-zA-Z][$\\u200c\\u200da-zA-Z0-9_]*$/')
-    .replaceAll('/[\\p{L}\\p{N}_]{2,}/gu', '/[a-zA-Z0-9_\\u00C0-\\u024F\\u0370-\\u03FF\\u0400-\\u04FF\\u0600-\\u06FF\\u4E00-\\u9FFF]{2,}/gu');
+    .replaceAll('/[\\p{L}\\p{N}_]{2,}/gu', '/[a-zA-Z0-9_\\u00C0-\\u024F\\u0370-\\u03FF\\u0400-\\u04FF\\u0590-\\u06FF\\u0900-\\u097F\\u0E00-\\u0E7F\\u1100-\\u11FF\\u3040-\\u30FF\\u3130-\\u318F\\u4E00-\\u9FFF\\uAC00-\\uD7AF]{2,}/gu')
+    .replaceAll('/[^\\p{L}\\p{N}]+/gu', '/[^a-zA-Z0-9\\u00C0-\\u024F\\u0370-\\u03FF\\u0400-\\u04FF\\u0590-\\u06FF\\u0900-\\u097F\\u0E00-\\u0E7F\\u1100-\\u11FF\\u3040-\\u30FF\\u3130-\\u318F\\u4E00-\\u9FFF\\uAC00-\\uD7AF]+/gu');
 
   // Verify no regex literals containing \p{...} or \P{...} remain (string templates like zod _emoji are runtime-only).
   const remaining = code.split('\n').filter((line) => /\/[^/\n]*\\[pP]\{[^}]+\}[^/\n]*\/[gimsuy]*/.test(line));

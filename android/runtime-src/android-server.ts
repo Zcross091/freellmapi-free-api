@@ -32,6 +32,13 @@ const DEFAULT_REMOTE_PORT = 31416;
 
 let remoteServer: Server | null = null;
 let remotePort = 0;
+let remoteTransition: Promise<unknown> = Promise.resolve();
+
+function withRemoteLock<T>(fn: () => Promise<T>): Promise<T> {
+  const next = remoteTransition.then(fn, fn);
+  remoteTransition = next.catch(() => {});
+  return next;
+}
 
 function writeReadyFile(filePath: string | undefined, port: number): void {
   if (!filePath) return;
@@ -89,20 +96,23 @@ function stopRemoteListener(): Promise<void> {
 }
 
 async function startRemoteListener(requestedPort: number): Promise<number> {
-  if (remoteServer && remotePort === requestedPort) {
-    return remotePort;
-  }
-  await stopRemoteListener();
-
   const port = Number.isInteger(requestedPort) && requestedPort >= 1024 && requestedPort <= 65535
     ? requestedPort
     : DEFAULT_REMOTE_PORT;
 
+  if (remoteServer && remotePort === port) {
+    return remotePort;
+  }
+
+  // Bind the replacement port before closing the existing listener so a failed
+  // bind (e.g. EADDRINUSE) leaves active hosting intact.
   const remoteApp = createRemoteInferenceApp();
-  const srv = await listenExact(remoteApp, '0.0.0.0', port);
-  srv.keepAliveTimeout = 75_000;
-  srv.headersTimeout = 76_000;
-  remoteServer = srv;
+  const nextSrv = await listenExact(remoteApp, '0.0.0.0', port);
+  nextSrv.keepAliveTimeout = 75_000;
+  nextSrv.headersTimeout = 76_000;
+
+  await stopRemoteListener();
+  remoteServer = nextSrv;
   remotePort = port;
   console.log(`[android-remote] Remote /v1 inference listener started on 0.0.0.0:${port}`);
   return port;
@@ -139,22 +149,25 @@ function buildInternalControlRouter(controlToken: string): express.Router {
     try {
       const enabled = Boolean(req.body?.enabled);
       const requestedPort = Number(req.body?.port) || DEFAULT_REMOTE_PORT;
-      if (enabled) {
-        const boundPort = await startRemoteListener(requestedPort);
-        res.json({
-          enabled: true,
-          port: boundPort,
-          unifiedApiKey: getUnifiedApiKey(),
-        });
-      } else {
-        await stopRemoteListener();
-        console.log('[android-remote] Remote /v1 inference listener stopped');
-        res.json({
-          enabled: false,
-          port: 0,
-          unifiedApiKey: getUnifiedApiKey(),
-        });
-      }
+      const result = await withRemoteLock(async () => {
+        if (enabled) {
+          const boundPort = await startRemoteListener(requestedPort);
+          return {
+            enabled: true,
+            port: boundPort,
+            unifiedApiKey: getUnifiedApiKey(),
+          };
+        } else {
+          await stopRemoteListener();
+          console.log('[android-remote] Remote /v1 inference listener stopped');
+          return {
+            enabled: false,
+            port: 0,
+            unifiedApiKey: getUnifiedApiKey(),
+          };
+        }
+      });
+      res.json(result);
     } catch (err) {
       const message = err instanceof Error ? err.message : String(err);
       res.status(500).json({ error: { message } });

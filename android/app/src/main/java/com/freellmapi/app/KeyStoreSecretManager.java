@@ -58,10 +58,18 @@ final class KeyStoreSecretManager {
         byte[] iv = cipher.getIV();
         byte[] ct = cipher.doFinal(hex.getBytes(StandardCharsets.UTF_8));
 
-        prefs.edit()
+        boolean committed = prefs.edit()
             .putString(PREF_CIPHERTEXT, Base64.encodeToString(ct, Base64.NO_WRAP))
             .putString(PREF_IV, Base64.encodeToString(iv, Base64.NO_WRAP))
-            .apply();
+            .commit();
+        if (!committed) {
+            // Undo in-memory SharedPreferences entries so a retry never uses an unpersisted key.
+            prefs.edit()
+                .remove(PREF_CIPHERTEXT)
+                .remove(PREF_IV)
+                .commit();
+            throw new IllegalStateException("Failed to persist encryption key to SharedPreferences");
+        }
         return hex;
     }
 
