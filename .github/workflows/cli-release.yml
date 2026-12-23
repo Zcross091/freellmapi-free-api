@@ -47,6 +47,8 @@ permissions:
 jobs:
   publish:
     name: Publish to npm
+    # The npm trusted publisher is configured only for the upstream repository.
+    if: github.repository == 'tashfeenahmed/freellmapi'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

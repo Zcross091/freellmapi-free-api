@@ -178,8 +178,10 @@ describe('desktop-release.yml Windows signing workflow', () => {
     const msixStep = buildSteps.find((s) => s.name === 'Package Microsoft Store MSIX')!;
     expect(msixStep.run).not.toContain('--prepackaged');
 
-    // Publish job attaches SHA256SUMS.txt and updates release notes while keeping existing job dependencies.
-    expect(workflow.jobs.publish.needs).toEqual(['build', 'macos-release']);
+    // The fork release publishes after Windows/Linux builds; macOS runners are disabled.
+    expect(workflow.jobs.build.strategy.matrix.include.map((entry: { os: string }) => entry.os))
+      .toEqual(['windows-2022', 'ubuntu-24.04']);
+    expect(workflow.jobs.publish.needs).toEqual(['build']);
     const checksumStep = workflow.jobs.publish.steps.find((s) => s.name === 'Attach SHA-256 checksums and update release notes')!;
     expect(checksumStep.run).toContain('release-checksums.mjs');
     expect(checksumStep.run).toContain('SHA256SUMS.txt');

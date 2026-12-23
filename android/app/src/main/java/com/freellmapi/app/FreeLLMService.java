@@ -487,9 +487,9 @@ public class FreeLLMService extends Service {
     private String resolveVersionName() {
         try {
             PackageInfo info = getPackageManager().getPackageInfo(getPackageName(), 0);
-            return info.versionName != null ? info.versionName : "2.0.3";
+            return info.versionName != null ? info.versionName : "2.0.4";
         } catch (PackageManager.NameNotFoundException ignored) {
-            return "2.0.3";
+            return "2.0.4";
         }
     }
 

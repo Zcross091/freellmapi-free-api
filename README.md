@@ -41,10 +41,10 @@ Your router updates its own model catalog from a signed feed: new free models, q
 This fork builds on upstream [tashfeenahmed/freellmapi](https://github.com/tashfeenahmed/freellmapi) and adds installable app builds for both **PC** and **mobile**:
 
 - **Android/mobile app (on-device router):** runs the local FreeLLMAPI router directly on your Android device (embedded Node.js runtime + SQLite + local WebView dashboard), with optional remote `/v1` hosting, Android Keystore-backed local encryption key storage, and a foreground service.
-- **PC/desktop builds:** Electron desktop installers for Windows (`.exe`), macOS (`.dmg`), and Linux (`AppImage`, `.deb`, `.rpm`) built cleanly on GitHub CI.
+- **PC/desktop builds:** Electron installers for Windows (`.exe`) and Linux (`AppImage`, `.deb`, `.rpm`) are built on GitHub CI. macOS builds are paused on this fork.
 - **Mobile + PC builds available on this fork:** download from [GitHub Releases](https://github.com/Zcross091/freellmapi-free-api/releases) (tagged builds) or [GitHub Actions artifacts](https://github.com/Zcross091/freellmapi-free-api/actions) (`Android release` for the APK, `Desktop release` for desktop installers).
 
-### Launch Video — FreeLLMAPI v2.0.3 (Android + Desktop)
+### Launch Video — FreeLLMAPI v2.0.4 (Android + Desktop)
 
 <p align="center">
   <video src="assets/brag-launch.mp4" poster="assets/brag-launch.jpg" autoplay loop muted playsinline controls width="100%"></video>
@@ -52,12 +52,12 @@ This fork builds on upstream [tashfeenahmed/freellmapi](https://github.com/tashf
 
 <p align="center">
   <a href="assets/brag-launch.mp4">
-    <img src="assets/brag-launch.jpg" alt="FreeLLMAPI v2.0.3 free LLM API router running on Android APK and Windows, macOS, Linux Desktop" width="100%" />
+    <img src="assets/brag-launch.jpg" alt="FreeLLMAPI v2.0.4 free LLM API router running on Android APK and Windows, Linux Desktop" width="100%" />
   </a>
 </p>
 
 <p align="center">
-  <img src="assets/brag-launch.gif" alt="FreeLLMAPI v2.0.3 animated launch preview — free LLM API router on Android and Desktop" width="100%" />
+  <img src="assets/brag-launch.gif" alt="FreeLLMAPI v2.0.4 animated launch preview — free LLM API router on Android and Desktop" width="100%" />
 </p>
 
 > Watch [`assets/brag-launch.mp4`](assets/brag-launch.mp4) (poster: [`assets/brag-launch.jpg`](assets/brag-launch.jpg)) or view the looping fallback [`assets/brag-launch.gif`](assets/brag-launch.gif) on clients that do not autoplay `<video>`.
