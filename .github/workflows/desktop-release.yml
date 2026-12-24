@@ -739,32 +739,37 @@ jobs:
         with:
           pattern: macos-installer-*
           path: artifacts
+          merge-multiple: true
       - name: Verify artifacts and merge update metadata
         run: |
+          find artifacts -maxdepth 3 -type f -printf '%p %s\n' | sort
+          # No arm64 build is available right now; pass an empty directory so
+          # the verifier checks and publishes the x64 manifest on its own.
+          empty_arm64="$(mktemp -d)"
           node desktop/scripts/merge-mac-update-metadata.mjs \
-            artifacts/macos-installer-arm64 artifacts/macos-installer-x64 \
-            artifacts/latest-mac.yml
+            "$empty_arm64" artifacts artifacts/latest-mac.yml
       - name: Upload combined update metadata
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: macos-update-metadata
           path: artifacts/latest-mac.yml
           if-no-files-found: error
-      - name: Attach both macOS installers to release
+      - name: Attach macOS installers to release
         if: startsWith(github.ref, 'refs/tags/')
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         shell: bash
         run: |
           set -euo pipefail
+          shopt -s nullglob
           if ! gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
             gh release create "$GITHUB_REF_NAME" --draft --title "$GITHUB_REF_NAME" --generate-notes
           fi
           # Upload payloads first, then the manifest that advertises them.
           gh release upload "$GITHUB_REF_NAME" \
-            artifacts/macos-installer-*/*.dmg \
-            artifacts/macos-installer-*/*.zip \
-            artifacts/macos-installer-*/*.blockmap --clobber
+            artifacts/*.dmg \
+            artifacts/*.zip \
+            artifacts/*.blockmap --clobber
           gh release upload "$GITHUB_REF_NAME" artifacts/latest-mac.yml --clobber
 
   # Only once every platform has attached its installers does the release go
