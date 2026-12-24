@@ -133,7 +133,6 @@ public class FreeLLMService extends Service {
         return START_NOT_STICKY;
     }
 
-    @Override
     public void onTimeout(int startId, int fgsType) {
         Log.w(TAG, "Foreground service timeout reached (fgsType=" + fgsType + "); stopping cleanly");
         releaseRemoteLocks();
