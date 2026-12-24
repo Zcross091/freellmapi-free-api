@@ -66,6 +66,9 @@ jobs:
       - name: Make Gradle Wrapper Executable
         run: chmod +x android/gradlew || true
 
+      - name: Prepare Native Android Dependencies (nodejs-mobile & sqlite3)
+        run: node android/scripts/prepare-deps.mjs
+
       - name: Build Universal Android Release APK
         working-directory: ./android
         run: |
