@@ -1,16 +1,23 @@
 // Each macOS job hashes its final (including stapling) artifacts independently.
-// Publish one manifest only after both jobs finish, otherwise --clobber makes
-// the last job erase the other architecture's update entries.
-import { readFileSync, statSync, writeFileSync } from 'node:fs';
+// Publish one manifest only after all available jobs finish, otherwise --clobber
+// makes the last job erase the other architecture's update entries. An empty or
+// missing arm64 directory is allowed when only the Intel runner is available.
+import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import yaml from 'js-yaml';
 import { hashFile } from './refresh-mac-update-metadata.mjs';
 
 export function mergeMacUpdateMetadata(arm64Directory, x64Directory) {
+  // When arm64 runners are unavailable (or skipped), publish the verified x64
+  // manifest alone instead of failing the whole release.
+  const directories = [['x64', x64Directory]];
+  if (arm64Directory && existsSync(arm64Directory) && readdirSync(arm64Directory).length > 0) {
+    directories.unshift(['arm64', arm64Directory]);
+  }
   const manifests = [];
   const files = [];
-  for (const [arch, directory] of [['arm64', arm64Directory], ['x64', x64Directory]]) {
+  for (const [arch, directory] of directories) {
     const manifest = yaml.load(readFileSync(join(directory, 'latest-mac.yml'), 'utf8'), {
       schema: yaml.JSON_SCHEMA,
     });

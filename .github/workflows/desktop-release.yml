@@ -55,15 +55,12 @@ jobs:
               desktop/dist-electron/*.zip
               desktop/dist-electron/*.blockmap
               desktop/dist-electron/latest.yml
-          - os: macos-latest
-            arch: arm64
-            ebArgs: --mac --arm64
-            artifact: macos-installer-arm64
-            glob: |
-              desktop/dist-electron/*.dmg
-              desktop/dist-electron/*.zip
-              desktop/dist-electron/*.blockmap
-              desktop/dist-electron/latest-mac.yml
+          # Apple Silicon (arm64) macOS runners stay queued indefinitely for
+          # this account — both `macos-latest` and `macos-15` never receive a
+          # runner and get cancelled after 15 minutes, which also blocks the
+          # Intel job behind the single macOS runner slot. The Intel runner
+          # provisions immediately, so ship the x64 DMG/ZIP from it; the
+          # macos-release job tolerates an absent arm64 artifact set.
           # Build and exercise better-sqlite3 natively on Intel (#1232).
           - os: macos-15-intel
             arch: x64
@@ -727,7 +724,7 @@ jobs:
           msstore "${args[@]}"
 
   macos-release:
-    name: Verify and combine macOS artifacts
+    name: Verify and publish macOS artifacts
     needs: build
     runs-on: ubuntu-latest
     steps:
