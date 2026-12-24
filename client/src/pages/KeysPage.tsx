@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { PageHeader } from '@/components/page-header'
 import type { ApiKey, Platform } from '../../../shared/types'
-import { Plus, Download, Upload } from 'lucide-react'
+import { Plus, Download } from 'lucide-react'
 import { useI18n } from '@/i18n'
 import { LISTED_PLATFORMS, type HealthData } from '@/components/keys/shared'
 import { QuotaSignalsSection } from '@/components/keys/quota-signals-section'
@@ -46,16 +46,14 @@ export default function KeysPage() {
   // Provider the Add key dialog opens preselected to, when the add flow was
   // entered from a checklist chip (or a link) rather than the generic Add key button.
   const [addPlatform, setAddPlatform] = useState<Platform | ''>(linkedPlatform ?? '')
-  const [addPane, setAddPane] = useState<'provider' | 'import' | 'custom'>('provider')
   // Drop the param once read, so closing the dialog and reloading does not reopen it.
   useEffect(() => {
     if (searchParams.has('add')) setSearchParams(prev => { prev.delete('add'); return prev }, { replace: true })
   }, [searchParams, setSearchParams])
   const [exportOpen, setExportOpen] = useState(false)
 
-  const openAddKey = (platform: Platform | '' = '', pane: 'provider' | 'import' | 'custom' = 'provider') => {
+  const openAddKey = (platform: Platform | '' = '') => {
     setAddPlatform(platform)
-    setAddPane(pane)
     setAddOpen(true)
   }
 
@@ -97,12 +95,6 @@ export default function KeysPage() {
               <Button variant="outline" size="sm" onClick={() => setExportOpen(true)}>
                 <Download className="size-3.5" />
                 {t('keys.export')}
-              </Button>
-            )}
-            {tab === 'providers' && (
-              <Button variant="outline" size="sm" onClick={() => openAddKey('', 'import')}>
-                <Upload className="size-3.5" />
-                {t('keys.paneImportFile')}
               </Button>
             )}
             {tab === 'providers' && (
@@ -151,12 +143,7 @@ export default function KeysPage() {
         )}
       </div>
 
-      <AddKeyDialog
-        open={addOpen}
-        onOpenChange={setAddOpen}
-        initialPlatform={addPlatform || undefined}
-        initialPane={addPane}
-      />
+      <AddKeyDialog open={addOpen} onOpenChange={setAddOpen} initialPlatform={addPlatform || undefined} />
       {/* Mounted only while open so the export flow always starts at step one
           and never retains a previously typed password. */}
       {exportOpen && <ExportKeysDialog open={exportOpen} onOpenChange={setExportOpen} />}

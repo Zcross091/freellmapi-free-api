@@ -1,7 +1,6 @@
 import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
-import { VitePWA } from 'vite-plugin-pwa'
 import path from 'path'
 
 export default defineConfig(({ mode }) => {
@@ -9,21 +8,7 @@ export default defineConfig(({ mode }) => {
   const serverPort = env.PORT ?? process.env.PORT ?? 3001
 
   return {
-    plugins: [
-      react(),
-      tailwindcss(),
-      VitePWA({
-        registerType: 'autoUpdate',
-        injectRegister: 'auto',
-        manifest: false,
-        workbox: {
-          navigateFallback: '/index.html',
-          navigateFallbackDenylist: [/^\/api\//, /^\/v1\//],
-          globPatterns: ['**/*.{js,css,html,svg,woff2}'],
-          cleanupOutdatedCaches: true,
-        },
-      }),
-    ],
+    plugins: [react(), tailwindcss()],
     base: process.env.VITE_BASE ?? '/',
     envDir: path.resolve(__dirname, '..'),
     define: {

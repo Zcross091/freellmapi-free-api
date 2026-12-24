@@ -1,8 +1,8 @@
 <div align="center">
 
-# FreeLLMAPI — Free LLM API Router
+# FreeLLMAPI
 
-**Free AI API gateway: 10.1 billion free tokens per month. 87 free LLM providers. 1,313 free model endpoints. One OpenAI- & Anthropic-compatible `/v1` API.**
+**10.1 billion tokens per month.  87 free LLM providers. 1,313 free model endpoints. One OpenAI-compatible endpoint.**
 
 Aggregate free tiers from dozens of providers, plus custom OpenAI-compatible chat, embedding, image, and audio endpoints, behind a single `/v1` API. Keys are stored encrypted. A router picks the best available model for each request, falls over to the next provider when one is rate-limited, and tracks per-key usage so you stay under every free-tier cap.
 
@@ -36,35 +36,8 @@ Your router updates its own model catalog from a signed feed: new free models, q
 
 ---
 
-## This fork (Zcross091/freellmapi-free-api)
-
-This fork builds on upstream [tashfeenahmed/freellmapi](https://github.com/tashfeenahmed/freellmapi) and adds installable app builds for both **PC** and **mobile**:
-
-- **Android/mobile app (on-device router):** runs the local FreeLLMAPI router directly on your Android device (embedded Node.js runtime + SQLite + local WebView dashboard), with optional remote `/v1` hosting, Android Keystore-backed local encryption key storage, and a foreground service.
-- **PC/desktop builds:** Electron installers for Windows (`.exe`) and Linux (`AppImage`, `.deb`, `.rpm`) are built on GitHub CI. macOS builds are paused on this fork.
-- **Mobile + PC builds available on this fork:** download from [GitHub Releases](https://github.com/Zcross091/freellmapi-free-api/releases) (tagged builds) or [GitHub Actions artifacts](https://github.com/Zcross091/freellmapi-free-api/actions) (`Android release` for the APK, `Desktop release` for desktop installers).
-
-### Launch Video — FreeLLMAPI v2.0.4 (Android + Desktop)
-
-<p align="center">
-  <video src="assets/brag-launch.mp4" poster="assets/brag-launch.jpg" autoplay loop muted playsinline controls width="100%"></video>
-</p>
-
-<p align="center">
-  <a href="assets/brag-launch.mp4">
-    <img src="assets/brag-launch.jpg" alt="FreeLLMAPI v2.0.4 free LLM API router running on Android APK and Windows, Linux Desktop" width="100%" />
-  </a>
-</p>
-
-<p align="center">
-  <img src="assets/brag-launch.gif" alt="FreeLLMAPI v2.0.4 animated launch preview — free LLM API router on Android and Desktop" width="100%" />
-</p>
-
-> Watch [`assets/brag-launch.mp4`](assets/brag-launch.mp4) (poster: [`assets/brag-launch.jpg`](assets/brag-launch.jpg)) or view the looping fallback [`assets/brag-launch.gif`](assets/brag-launch.gif) on clients that do not autoplay `<video>`.
-
 ## Contents
 
-- [This fork (Zcross091/freellmapi-free-api)](#this-fork-zcross091freellmapi-free-api)
 - [Why this exists](#why-this-exists)
 - [Supported providers](#supported-providers)
 - [Compatible CLIs & coding agents](#compatible-clis--coding-agents)
@@ -83,7 +56,7 @@ This fork builds on upstream [tashfeenahmed/freellmapi](https://github.com/tashf
 - [Contributing](#contributing)
 - [Disclaimer](#disclaimer)
 
-**Guides:** [Install & deploy](docs/en/install/01-install.md) · [API reference](docs/en/api/01-rest-api.md) · [Clients & coding agents](docs/en/clients/01-agent-clients.md) · [Prompt compression](docs/en/compression/01-compression-pipeline.md) · [Architecture & internals](docs/en/architecture/00-high-level-index.md) · [Documentation index](docs/en/README.md) · [Contributor guide](CONTRIBUTING.md)
+**Guides:** [Install & deploy](docs/en/install/01-install.md) · [API reference](docs/en/api/01-rest-api.md) · [Clients & coding agents](docs/en/clients/01-agent-clients.md) · [Claude Code plugins & skills](docs/en/clients/04-claude-code-plugins.md) · [Prompt compression](docs/en/compression/01-compression-pipeline.md) · [Architecture & internals](docs/en/architecture/00-high-level-index.md) · [Documentation index](docs/en/README.md) · [Contributor guide](CONTRIBUTING.md)
 
 ## Why this exists
 
@@ -157,7 +130,7 @@ Most agents configure themselves with one command that reads your live catalog, 
 npx freellmapi setup-claude --url http://localhost:3001 --api-key <unified-key>
 ```
 
-**[All supported agents and their setup commands →](docs/en/clients/02-supported-agents.md)** · [Per-tool recipes, MCP server and URL tokens →](docs/en/clients/01-agent-clients.md)
+**[All supported agents and their setup commands →](docs/en/clients/02-supported-agents.md)** · [Let your agent set it up (MCP) →](docs/en/clients/03-setup-mcp.md) · [Per-tool recipes, MCP server and URL tokens →](docs/en/clients/01-agent-clients.md) · [Claude Code plugins & skills →](docs/en/clients/04-claude-code-plugins.md)
 
 ## How it compares
 
@@ -191,6 +164,15 @@ The scope is deliberately narrow — see [what's not supported yet](docs/en/arch
 
 ## Quick start
 
+**Let your agent do it.** Add the setup MCP server, then say "Set up FreeLLMAPI for me". The agent installs the router, opens the page where you add free provider keys, and tests it. You approve each step, and your keys never go into the chat.
+
+```bash
+claude mcp add --scope user freellmapi -- npx -y freellmapi mcp   # Claude Code
+codex mcp add freellmapi -- npx -y freellmapi mcp                 # Codex CLI
+```
+
+[Other agents and all tools →](docs/en/clients/03-setup-mcp.md) Or install it yourself:
+
 **One-liner** (Docker required — sets up `~/freellmapi`, generates an encryption key, pulls the image, and starts the container):
 
 ```bash
@@ -221,7 +203,7 @@ For macOS 12 Monterey or later, choose **arm64 (Apple Silicon)** or **x64 (Intel
 
 ## Works with OpenAI-compatible clients
 
-Anything that can target an OpenAI-compatible base URL works: set it to `http://localhost:3001/v1` with the unified key from the dashboard. Every generator supports `--dry-run`; `npx freellmapi launch` (Claude Code) and `launch-codex` (Codex) keep credentials out of config files entirely. The router also doubles as an MCP server your agents can introspect mid-session.
+Anything that can target an OpenAI-compatible base URL works: set it to `http://localhost:3001/v1` with the unified key from the dashboard. Every generator supports `--dry-run`; `npx freellmapi launch` (Claude Code) and `launch-codex` (Codex) keep credentials out of config files entirely. The router also has [its own MCP server](docs/en/clients/01-agent-clients.md#mcp-server) at `/mcp`.
 
 **ChatGPT** connects to the same local router through a private Secure MCP Tunnel. The
 `ask_freellmapi` MCP tool routes a ChatGPT-requested task through `/v1/chat/completions` and
@@ -605,20 +587,6 @@ Contributors very welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for the dev lo
 <a href="https://github.com/mugursan"><img src="https://images.weserv.nl/?url=github.com/mugursan.png&w=40&h=40&fit=cover&mask=circle" width="40" alt="@mugursan" /></a>
 <a href="https://github.com/HazemKhaled"><img src="https://images.weserv.nl/?url=github.com/HazemKhaled.png&w=40&h=40&fit=cover&mask=circle" width="40" alt="@HazemKhaled" /></a>
 <a href="https://github.com/lesbekm"><img src="https://images.weserv.nl/?url=github.com/lesbekm.png&w=40&h=40&fit=cover&mask=circle" width="40" alt="@lesbekm" /></a>
-
-## FAQ — Free LLM API & Self-Hosting
-
-**What is FreeLLMAPI?**
-FreeLLMAPI is an open-source, self-hosted **free LLM API router** that combines free tiers from **87 AI providers** and **1,313 free model endpoints** (~10.1 billion free tokens/month) behind one OpenAI-compatible (`/v1/chat/completions`, `/v1/responses`, `/v1/embeddings`, `/v1/images/generations`) and Anthropic-compatible (`/v1/messages`) endpoint.
-
-**Is FreeLLMAPI a free OpenAI API alternative for coding agents?**
-Yes. You can point **Claude Code**, **Codex CLI**, **Gemini CLI**, **Continue**, and any OpenAI-compatible SDK to `http://localhost:3001/v1` (or run `npx freellmapi launch`). When one provider hits a rate limit (`429`), the router automatically fails over to another healthy free-tier provider.
-
-**Can I run FreeLLMAPI on Android or Windows/macOS/Linux without Docker?**
-Yes. This fork publishes both an **on-device Android APK** (embedded Node.js + SQLite + Keystore) and **Desktop installers** for Windows, macOS, and Linux directly from GitHub CI on the [Releases page](https://github.com/Zcross091/freellmapi-free-api/releases).
-
-**Are my upstream provider API keys safe?**
-Keys are stored encrypted locally (and backed by Android Keystore on mobile). Requests go directly from your device/self-hosted instance to the upstream providers you configure.
 
 ## Disclaimer
 
