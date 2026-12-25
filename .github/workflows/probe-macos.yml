@@ -1,0 +1,12 @@
+name: Probe macOS runners
+on:
+  workflow_dispatch:
+jobs:
+  probe-26-intel:
+    runs-on: macos-26-intel
+    steps:
+      - run: uname -a && sw_vers
+  probe-13:
+    runs-on: macos-13
+    steps:
+      - run: uname -a && sw_vers
