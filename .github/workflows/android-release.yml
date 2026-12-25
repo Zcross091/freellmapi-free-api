@@ -66,6 +66,29 @@ jobs:
       - name: Make Gradle Wrapper Executable
         run: chmod +x android/gradlew || true
 
+      - name: Configure Android Release Signing
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -n "${ANDROID_KEYSTORE_BASE64:-}" ]; then
+            KS_PATH="$RUNNER_TEMP/freellmapi-release.keystore"
+            printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$KS_PATH"
+            chmod 600 "$KS_PATH"
+            {
+              echo "ANDROID_KEYSTORE_PATH=$KS_PATH"
+              echo "ANDROID_KEYSTORE_PASSWORD=$ANDROID_KEYSTORE_PASSWORD"
+              echo "ANDROID_KEY_ALIAS=${ANDROID_KEY_ALIAS:-freellmapi}"
+              echo "ANDROID_KEY_PASSWORD=${ANDROID_KEY_PASSWORD:-$ANDROID_KEYSTORE_PASSWORD}"
+            } >> "$GITHUB_ENV"
+            echo "Configured Android release signing keystore."
+          else
+            echo "::warning::ANDROID_KEYSTORE_BASE64 is not set; the release APK will be debug-signed."
+          fi
+
       - name: Prepare Native Android Dependencies (nodejs-mobile & sqlite3)
         run: node android/scripts/prepare-deps.mjs
 
@@ -82,7 +105,10 @@ jobs:
         id: package_apk
         run: |
           set -euo pipefail
-          APK_PATH=$(find android/app/build/outputs/apk/release -name "*.apk" | head -n 1)
+          APK_PATH="android/app/build/outputs/apk/release/app-release.apk"
+          if [ ! -f "$APK_PATH" ]; then
+            APK_PATH=$(find android/app/build/outputs/apk/release -name "*.apk" | head -n 1)
+          fi
           if [ -z "$APK_PATH" ]; then
             echo "Release APK not found, checking debug build fallback..."
             APK_PATH=$(find android/app/build/outputs/apk/debug -name "*.apk" | head -n 1)
@@ -104,6 +130,17 @@ jobs:
           
           echo "apk_path=$TARGET_APK" >> "$GITHUB_OUTPUT"
           echo "checksum_path=dist-android/freellmapi-android-universal.apk.sha256" >> "$GITHUB_OUTPUT"
+
+      - name: Verify APK Signature
+        run: |
+          set -euo pipefail
+          APK="dist-android/freellmapi-android-universal.apk"
+          APKSIGNER=$(find "${ANDROID_HOME:-/usr/local/lib/android/sdk}/build-tools" -name apksigner -type f | sort -V | tail -n 1)
+          if [ -z "$APKSIGNER" ]; then
+            echo "ERROR: apksigner not found in Android SDK build-tools."
+            exit 1
+          fi
+          "$APKSIGNER" verify --verbose --print-certs "$APK"
 
       - name: Upload APK Artifact to Actions
         uses: actions/upload-artifact@v4

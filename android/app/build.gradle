@@ -2,16 +2,33 @@ plugins {
     id 'com.android.application'
 }
 
+// CI exports ANDROID_KEYSTORE_PATH and its credentials from GitHub Actions
+// secrets. Without them (forks/local builds) fall back to debug signing so the
+// release APK is still installable instead of shipping unsigned.
+def releaseKeystorePath = System.getenv("ANDROID_KEYSTORE_PATH")
+def hasReleaseKeystore = releaseKeystorePath != null && releaseKeystorePath.trim() && file(releaseKeystorePath).exists()
+
 android {
     namespace 'com.freellmapi.app'
     compileSdk 34
+
+    signingConfigs {
+        if (hasReleaseKeystore) {
+            release {
+                storeFile file(releaseKeystorePath)
+                storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("ANDROID_KEY_ALIAS")
+                keyPassword System.getenv("ANDROID_KEY_PASSWORD")
+            }
+        }
+    }
 
     defaultConfig {
         applicationId "com.freellmapi.app"
         minSdk 24
         targetSdk 34
-        versionCode 208
-        versionName "2.0.8"
+        versionCode 209
+        versionName "2.0.9"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 
@@ -53,6 +70,7 @@ android {
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig hasReleaseKeystore ? signingConfigs.release : signingConfigs.debug
         }
         debug {
             debuggable true
