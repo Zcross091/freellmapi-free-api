@@ -10,9 +10,9 @@ jobs:
           set -euo pipefail
           mkdir -p /tmp/probe-home
           cat > /tmp/probe-home/test.command <<'CMD'
-#!/bin/sh
-date > /tmp/probe-home/ran
-CMD
+          #!/bin/sh
+          date > /tmp/probe-home/ran
+          CMD
           chmod +x /tmp/probe-home/test.command
           /usr/bin/open -b com.apple.Terminal /tmp/probe-home/test.command
           for i in $(seq 1 40); do
