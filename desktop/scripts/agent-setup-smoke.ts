@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { promisify } from 'node:util';
@@ -27,8 +28,13 @@ async function smoke() {
     additionalArguments: ['--freeapi-token=' + process.env.AGENT_TEST_TOKEN],
   } });
   // Run the generated .command file and its credential handoff without leaving
-  // Terminal windows on a developer's Mac. CI exercises Terminal.app itself.
-  const launch = process.platform === 'darwin' && process.env.GITHUB_ACTIONS !== 'true'
+  // Terminal windows on a developer's Mac. CI exercises Terminal.app itself on
+  // macOS 15 and older; the macOS 26 Intel runner is headless and never runs
+  // .command files opened in Terminal, so execute the file directly there.
+  const macosMajor = process.platform === 'darwin' ? Number(os.release().split('.')[0]) : 0;
+  const directCommand = process.platform === 'darwin'
+    && (process.env.GITHUB_ACTIONS !== 'true' || macosMajor >= 25);
+  const launch = directCommand
     ? (executable: string, apiKey: string) => launchMacTerminal(executable, apiKey, async command => {
       await promisify(execFile)(command, { timeout: 15_000 });
     })
