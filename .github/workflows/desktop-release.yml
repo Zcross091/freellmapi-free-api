@@ -57,12 +57,11 @@ jobs:
               desktop/dist-electron/latest.yml
           # Apple Silicon (arm64) macOS runners stay queued indefinitely for
           # this account — both `macos-latest` and `macos-15` never receive a
-          # runner and get cancelled after 15 minutes, which also blocks the
-          # Intel job behind the single macOS runner slot. The Intel runner
-          # provisions immediately, so ship the x64 DMG/ZIP from it; the
+          # runner and get cancelled after 15 minutes. Use the Intel runner,
+          # which provisions immediately, so ship the x64 DMG/ZIP from it; the
           # macos-release job tolerates an absent arm64 artifact set.
           # Build and exercise better-sqlite3 natively on Intel (#1232).
-          - os: macos-15-intel
+          - os: macos-26-intel
             arch: x64
             ebArgs: --mac --x64
             artifact: macos-installer-x64
@@ -100,7 +99,7 @@ jobs:
           node --test desktop/scripts/retry-network-step.checks.mjs desktop/scripts/msstore-gate.checks.mjs
 
       # better-sqlite3 is rebuilt for Electron with node-gyp, which still
-      # imports Python's distutils (removed in 3.12). Some macos-15-intel images
+      # imports Python's distutils (removed in 3.12). Some macOS images
       # default to a Python without it, so the rebuild failed there
       # intermittently ("No module named 'distutils'"). Pin a Python that has
       # it on the macOS hosts instead of taking whatever the image ships.
@@ -288,7 +287,7 @@ jobs:
       # the DMG step use stapler. Keep all ticket/Gatekeeper checks intact.
       # Remove when https://github.com/actions/runner-images/issues/14924 is fixed.
       - name: Use TCP for Apple notarization on Intel macOS
-        if: matrix.os == 'macos-15-intel' && steps.maccreds.outputs.signed == 'true'
+        if: matrix.os == 'macos-26-intel' && steps.maccreds.outputs.signed == 'true'
         shell: bash
         run: |
           set -euo pipefail

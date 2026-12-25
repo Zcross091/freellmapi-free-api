@@ -15,7 +15,7 @@ const mitigation = steps.find(step => step.name === 'Use TCP for Apple notarizat
 
 describe('Intel notarization network workaround', () => {
   it('only applies to signed Intel builds, before app and DMG notarization', () => {
-    expect(mitigation.if).toBe("matrix.os == 'macos-15-intel' && steps.maccreds.outputs.signed == 'true'");
+    expect(mitigation.if).toBe("matrix.os == 'macos-26-intel' && steps.maccreds.outputs.signed == 'true'");
     expect(mitigation.shell).toBe('bash');
     const index = steps.indexOf(mitigation);
     expect(index).toBeGreaterThan(steps.findIndex(step => step.name === 'Validate macOS signing credentials'));
