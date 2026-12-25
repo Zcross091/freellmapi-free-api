@@ -1,0 +1,22 @@
+name: Probe mac Terminal
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: macos-26-intel
+    steps:
+      - name: Test open Terminal command
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/probe-home
+          cat > /tmp/probe-home/test.command <<'CMD'
+#!/bin/sh
+date > /tmp/probe-home/ran
+CMD
+          chmod +x /tmp/probe-home/test.command
+          /usr/bin/open -b com.apple.Terminal /tmp/probe-home/test.command
+          for i in $(seq 1 40); do
+            if [ -f /tmp/probe-home/ran ]; then echo "ran after ${i}s"; cat /tmp/probe-home/ran; exit 0; fi
+            sleep 1
+          done
+          echo "NOT RUN"; pgrep -fl Terminal || true; exit 1
