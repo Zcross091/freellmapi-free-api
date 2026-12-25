@@ -608,6 +608,20 @@ jobs:
             echo "::error::no installers matched the patterns for this platform"
             exit 1
           fi
+          # Release software only: drop update manifests, blockmaps and
+          # checksum sidecars even though electron-builder still generates them.
+          release_files=()
+          for f in "${files[@]}"; do
+            case "$(basename "$f")" in
+              *.blockmap|*.yml|*.yaml|*.sha256|SHA256SUMS.txt) continue ;;
+            esac
+            release_files+=("$f")
+          done
+          files=("${release_files[@]}")
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "::error::no software installers matched the patterns for this platform"
+            exit 1
+          fi
           printf 'attaching %s\n' "${files[@]}"
           # The release is created before the tag is pushed (see the release
           # recipe), so it exists by now; create it rather than dropping the
@@ -748,12 +762,6 @@ jobs:
           empty_arm64="$(mktemp -d)"
           node desktop/scripts/merge-mac-update-metadata.mjs \
             "$empty_arm64" artifacts artifacts/latest-mac.yml
-      - name: Upload combined update metadata
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: macos-update-metadata
-          path: artifacts/latest-mac.yml
-          if-no-files-found: error
       - name: Attach macOS installers to release
         if: startsWith(github.ref, 'refs/tags/')
         env:
@@ -765,54 +773,19 @@ jobs:
           if ! gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
             gh release create "$GITHUB_REF_NAME" --draft --title "$GITHUB_REF_NAME" --generate-notes
           fi
-          # Upload payloads first, then the manifest that advertises them.
+          # Software installers only (no blockmaps or update YAML manifests).
           gh release upload "$GITHUB_REF_NAME" \
             artifacts/*.dmg \
-            artifacts/*.zip \
-            artifacts/*.blockmap --clobber
-          gh release upload "$GITHUB_REF_NAME" artifacts/latest-mac.yml --clobber
+            artifacts/*.zip --clobber
 
   # Only once every platform has attached its installers does the release go
-  # public. Also computes SHA-256 checksums for every downloadable installer,
-  # attaches SHA256SUMS.txt, and adds the checksums table to the release notes.
-  # A release created published (the old recipe) is left alone.
+  # public. A release created published (the old recipe) is left alone.
   publish:
     name: Publish release
     if: startsWith(github.ref, 'refs/tags/')
     needs: [build, macos-release]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          sparse-checkout: desktop/scripts
-
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: '20'
-
-      - name: Download platform installers for checksums
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          pattern: '*-installer*'
-          path: release-artifacts
-
-      - name: Attach SHA-256 checksums and update release notes
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_REPO: ${{ github.repository }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          gh release view "$GITHUB_REF_NAME" --json body --jq '.body // ""' > "$RUNNER_TEMP/notes-in.md"
-          node desktop/scripts/release-checksums.mjs \
-            --dir release-artifacts \
-            --sums-out "$RUNNER_TEMP/SHA256SUMS.txt" \
-            --notes-in "$RUNNER_TEMP/notes-in.md" \
-            --notes-out "$RUNNER_TEMP/notes-out.md"
-          cat "$RUNNER_TEMP/SHA256SUMS.txt"
-          gh release upload "$GITHUB_REF_NAME" "$RUNNER_TEMP/SHA256SUMS.txt" --clobber
-          gh release edit "$GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes-out.md"
-
       - name: Publish the draft once installers are attached
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -3,7 +3,7 @@
   "name": "io.github.tashfeenahmed/freellmapi",
   "title": "FreeLLMAPI",
   "description": "Set up FreeLLMAPI and use free LLM models from many providers through one self-hosted router.",
-  "version": "2.0.9",
+  "version": "2.0.10",
   "repository": {
     "url": "https://github.com/tashfeenahmed/freellmapi",
     "source": "github",
@@ -14,7 +14,7 @@
     {
       "registryType": "npm",
       "identifier": "freellmapi",
-      "version": "2.0.9",
+      "version": "2.0.10",
       "runtimeHint": "npx",
       "transport": {
         "type": "stdio"

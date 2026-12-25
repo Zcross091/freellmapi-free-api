@@ -123,13 +123,7 @@ jobs:
           TARGET_APK="dist-android/freellmapi-android-universal.apk"
           cp "$APK_PATH" "$TARGET_APK"
           
-          # Generate SHA-256 checksum
-          cd dist-android
-          sha256sum freellmapi-android-universal.apk > freellmapi-android-universal.apk.sha256
-          cd ..
-          
           echo "apk_path=$TARGET_APK" >> "$GITHUB_OUTPUT"
-          echo "checksum_path=dist-android/freellmapi-android-universal.apk.sha256" >> "$GITHUB_OUTPUT"
 
       - name: Verify APK Signature
         run: |
@@ -146,9 +140,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: freellmapi-android-universal
-          path: |
-            dist-android/freellmapi-android-universal.apk
-            dist-android/freellmapi-android-universal.apk.sha256
+          path: dist-android/freellmapi-android-universal.apk
 
       - name: Publish GitHub Release
         if: startsWith(github.ref, 'refs/tags/') || github.event.inputs.tag_name != ''
@@ -157,9 +149,7 @@ jobs:
           tag_name: ${{ github.event.inputs.tag_name || github.ref_name }}
           name: FreeLLM API Android Universal (${{ github.event.inputs.tag_name || github.ref_name }})
           prerelease: ${{ github.event.inputs.is_prerelease || false }}
-          files: |
-            dist-android/freellmapi-android-universal.apk
-            dist-android/freellmapi-android-universal.apk.sha256
+          files: dist-android/freellmapi-android-universal.apk
           body: |
             ## FreeLLM API Universal Android Release
             
@@ -171,7 +161,6 @@ jobs:
             
             ### Included Assets
             - `freellmapi-android-universal.apk` (Full universal package)
-            - `freellmapi-android-universal.apk.sha256` (SHA-256 verification hash)
             
             ### Installation
             1. Download `freellmapi-android-universal.apk`.
