@@ -50,7 +50,7 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
 // node_modules/dotenv/lib/main.js
 var require_main = __commonJS({
   "node_modules/dotenv/lib/main.js"(exports, module) {
-    var fs7 = __require("fs");
+    var fs8 = __require("fs");
     var path12 = __require("path");
     var os2 = __require("os");
     var crypto25 = __require("crypto");
@@ -182,7 +182,7 @@ var require_main = __commonJS({
       if (options && options.path && options.path.length > 0) {
         if (Array.isArray(options.path)) {
           for (const filepath of options.path) {
-            if (fs7.existsSync(filepath)) {
+            if (fs8.existsSync(filepath)) {
               possibleVaultPath = filepath.endsWith(".vault") ? filepath : `${filepath}.vault`;
             }
           }
@@ -192,7 +192,7 @@ var require_main = __commonJS({
       } else {
         possibleVaultPath = path12.resolve(process.cwd(), ".env.vault");
       }
-      if (fs7.existsSync(possibleVaultPath)) {
+      if (fs8.existsSync(possibleVaultPath)) {
         return possibleVaultPath;
       }
       return null;
@@ -245,7 +245,7 @@ var require_main = __commonJS({
       const parsedAll = {};
       for (const path13 of optionPaths) {
         try {
-          const parsed = DotenvModule.parse(fs7.readFileSync(path13, { encoding }));
+          const parsed = DotenvModule.parse(fs8.readFileSync(path13, { encoding }));
           DotenvModule.populate(parsedAll, parsed, options);
         } catch (e2) {
           if (debug2) {
@@ -501,12 +501,12 @@ var require_common = __commonJS({
       createDebug2.skips = [];
       createDebug2.formatters = {};
       function selectColor(namespace) {
-        let hash3 = 0;
+        let hash4 = 0;
         for (let i = 0; i < namespace.length; i++) {
-          hash3 = (hash3 << 5) - hash3 + namespace.charCodeAt(i);
-          hash3 |= 0;
+          hash4 = (hash4 << 5) - hash4 + namespace.charCodeAt(i);
+          hash4 |= 0;
         }
-        return createDebug2.colors[Math.abs(hash3) % createDebug2.colors.length];
+        return createDebug2.colors[Math.abs(hash4) % createDebug2.colors.length];
       }
       createDebug2.selectColor = selectColor;
       function createDebug2(namespace) {
@@ -20181,7 +20181,7 @@ var require_view = __commonJS({
     "use strict";
     var debug2 = require_src()("express:view");
     var path12 = __require("node:path");
-    var fs7 = __require("node:fs");
+    var fs8 = __require("node:fs");
     var dirname = path12.dirname;
     var basename = path12.basename;
     var extname = path12.extname;
@@ -20261,7 +20261,7 @@ var require_view = __commonJS({
     function tryStat(path13) {
       debug2('stat "%s"', path13);
       try {
-        return fs7.statSync(path13);
+        return fs8.statSync(path13);
       } catch (e2) {
         return void 0;
       }
@@ -20385,9 +20385,9 @@ var require_etag = __commonJS({
       if (entity.length === 0) {
         return '"0-2jmj7l5rSw0yVb/vlWAYkK/YBwk"';
       }
-      var hash3 = crypto25.createHash("sha1").update(entity, "utf8").digest("base64").substring(0, 27);
+      var hash4 = crypto25.createHash("sha1").update(entity, "utf8").digest("base64").substring(0, 27);
       var len = typeof entity === "string" ? Buffer.byteLength(entity, "utf8") : entity.length;
-      return '"' + len.toString(16) + "-" + hash3 + '"';
+      return '"' + len.toString(16) + "-" + hash4 + '"';
     }
     function etag(entity, options) {
       if (entity == null) {
@@ -22124,11 +22124,11 @@ var require_router = __commonJS({
     var slice = Array.prototype.slice;
     var flatten = Array.prototype.flat;
     var methods = METHODS2.map((method) => method.toLowerCase());
-    module.exports = Router32;
+    module.exports = Router33;
     module.exports.Route = Route;
-    function Router32(options) {
-      if (!(this instanceof Router32)) {
-        return new Router32(options);
+    function Router33(options) {
+      if (!(this instanceof Router33)) {
+        return new Router33(options);
       }
       const opts = options || {};
       function router(req, res, next) {
@@ -22142,9 +22142,9 @@ var require_router = __commonJS({
       router.stack = [];
       return router;
     }
-    Router32.prototype = function() {
+    Router33.prototype = function() {
     };
-    Router32.prototype.param = function param(name, fn) {
+    Router33.prototype.param = function param(name, fn) {
       if (!name) {
         throw new TypeError("argument name is required");
       }
@@ -22164,7 +22164,7 @@ var require_router = __commonJS({
       params.push(fn);
       return this;
     };
-    Router32.prototype.handle = function handle(req, res, callback) {
+    Router33.prototype.handle = function handle(req, res, callback) {
       if (!callback) {
         throw new TypeError("argument callback is required");
       }
@@ -22291,7 +22291,7 @@ var require_router = __commonJS({
         }
       }
     };
-    Router32.prototype.use = function use(handler) {
+    Router33.prototype.use = function use(handler) {
       let offset = 0;
       let path12 = "/";
       if (typeof handler !== "function") {
@@ -22324,7 +22324,7 @@ var require_router = __commonJS({
       }
       return this;
     };
-    Router32.prototype.route = function route(path12) {
+    Router33.prototype.route = function route(path12) {
       const route2 = new Route(path12);
       const layer = new Layer(path12, {
         sensitive: this.caseSensitive,
@@ -22339,7 +22339,7 @@ var require_router = __commonJS({
       return route2;
     };
     methods.concat("all").forEach(function(method) {
-      Router32.prototype[method] = function(path12) {
+      Router33.prototype[method] = function(path12) {
         const route = this.route(path12);
         route[method].apply(route, slice.call(arguments, 1));
         return this;
@@ -22522,7 +22522,7 @@ var require_application = __commonJS({
     var compileTrust = require_utils3().compileTrust;
     var resolve = __require("node:path").resolve;
     var once = require_once();
-    var Router32 = require_router();
+    var Router33 = require_router();
     var slice = Array.prototype.slice;
     var flatten = Array.prototype.flat;
     var app = exports = module.exports = {};
@@ -22538,7 +22538,7 @@ var require_application = __commonJS({
         enumerable: true,
         get: function getrouter() {
           if (router === null) {
-            router = new Router32({
+            router = new Router33({
               caseSensitive: this.enabled("case sensitive routing"),
               strict: this.enabled("strict routing")
             });
@@ -24067,7 +24067,7 @@ var require_send = __commonJS({
     var escapeHtml = require_escape_html();
     var etag = require_etag();
     var fresh = require_fresh();
-    var fs7 = __require("fs");
+    var fs8 = __require("fs");
     var mime = require_mime_types();
     var ms = require_ms();
     var onFinished = require_on_finished();
@@ -24349,7 +24349,7 @@ var require_send = __commonJS({
       var i = 0;
       var self = this;
       debug2('stat "%s"', path13);
-      fs7.stat(path13, function onstat(err, stat) {
+      fs8.stat(path13, function onstat(err, stat) {
         var pathEndsWithSep = path13[path13.length - 1] === sep;
         if (err && err.code === "ENOENT" && !extname(path13) && !pathEndsWithSep) {
           return next(err);
@@ -24366,7 +24366,7 @@ var require_send = __commonJS({
         }
         var p = path13 + "." + self._extensions[i++];
         debug2('stat "%s"', p);
-        fs7.stat(p, function(err2, stat) {
+        fs8.stat(p, function(err2, stat) {
           if (err2) return next(err2);
           if (stat.isDirectory()) return next();
           self.emit("file", p, stat);
@@ -24384,7 +24384,7 @@ var require_send = __commonJS({
         }
         var p = join(path13, self._index[i]);
         debug2('stat "%s"', p);
-        fs7.stat(p, function(err2, stat) {
+        fs8.stat(p, function(err2, stat) {
           if (err2) return next(err2);
           if (stat.isDirectory()) return next();
           self.emit("file", p, stat);
@@ -24396,7 +24396,7 @@ var require_send = __commonJS({
     SendStream.prototype.stream = function stream(path13, options) {
       var self = this;
       var res = this.res;
-      var stream2 = fs7.createReadStream(path13, options);
+      var stream2 = fs8.createReadStream(path13, options);
       this.emit("stream", stream2);
       stream2.pipe(res);
       function cleanup() {
@@ -25160,7 +25160,7 @@ var require_serve_static = __commonJS({
       return '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>' + title + "</title>\n</head>\n<body>\n<pre>" + body + "</pre>\n</body>\n</html>\n";
     }
     function createNotFoundDirectoryListener() {
-      return function notFound3() {
+      return function notFound4() {
         this.error(404);
       };
     }
@@ -25195,7 +25195,7 @@ var require_express = __commonJS({
     var EventEmitter = __require("node:events").EventEmitter;
     var mixin = require_merge_descriptors();
     var proto = require_application();
-    var Router32 = require_router();
+    var Router33 = require_router();
     var req = require_request();
     var res = require_response();
     exports = module.exports = createApplication;
@@ -25217,8 +25217,8 @@ var require_express = __commonJS({
     exports.application = proto;
     exports.request = req;
     exports.response = res;
-    exports.Route = Router32.Route;
-    exports.Router = Router32;
+    exports.Route = Router33.Route;
+    exports.Router = Router33;
     exports.json = bodyParser.json;
     exports.raw = bodyParser.raw;
     exports.static = require_serve_static();
@@ -25944,12 +25944,12 @@ var require_debug = __commonJS({
     exports.formatters = {};
     var prevTime;
     function selectColor(namespace) {
-      var hash3 = 0, i;
+      var hash4 = 0, i;
       for (i in namespace) {
-        hash3 = (hash3 << 5) - hash3 + namespace.charCodeAt(i);
-        hash3 |= 0;
+        hash4 = (hash4 << 5) - hash4 + namespace.charCodeAt(i);
+        hash4 |= 0;
       }
-      return exports.colors[Math.abs(hash3) % exports.colors.length];
+      return exports.colors[Math.abs(hash4) % exports.colors.length];
     }
     function createDebug2(namespace) {
       function debug2() {
@@ -26204,8 +26204,8 @@ var require_node2 = __commonJS({
           }
           break;
         case "FILE":
-          var fs7 = __require("fs");
-          stream2 = new fs7.SyncWriteStream(fd2, { autoClose: false });
+          var fs8 = __require("fs");
+          stream2 = new fs8.SyncWriteStream(fd2, { autoClose: false });
           stream2._type = "fs";
           break;
         case "PIPE":
@@ -26897,8 +26897,42 @@ var require_lib3 = __commonJS({
   }
 });
 
+// server/src/lib/replace-file.ts
+import fs from "node:fs";
+function copyInto(source, target, flags) {
+  const content = fs.readFileSync(source);
+  const existed = fs.existsSync(target);
+  const fd = fs.openSync(target, flags, 384);
+  try {
+    let written = 0;
+    while (written < content.length) {
+      written += fs.writeSync(fd, content, written, content.length - written);
+    }
+    fs.fsyncSync(fd);
+  } catch (err) {
+    fs.closeSync(fd);
+    if (!existed) fs.rmSync(target, { force: true });
+    throw err;
+  }
+  fs.closeSync(fd);
+}
+function moveIntoPlace(tmp, target, opts = {}) {
+  try {
+    fs.renameSync(tmp, target);
+  } catch (err) {
+    if (err?.code !== "EXDEV") throw err;
+    copyInto(tmp, target, opts.keepExisting ? "wx" : "w");
+    fs.rmSync(tmp, { force: true });
+  }
+}
+var init_replace_file = __esm({
+  "server/src/lib/replace-file.ts"() {
+    "use strict";
+  }
+});
+
 // server/src/lib/file-permissions.ts
-import fs from "fs";
+import fs2 from "fs";
 import path2 from "path";
 import { execFileSync as nodeExecFileSync } from "node:child_process";
 function system32(binary) {
@@ -26938,13 +26972,13 @@ function restrict(target, kind, opts) {
   const platform = opts?.platform ?? process.platform;
   const exec = opts?.execFileSync ?? defaultExecFileSync;
   try {
-    if (!fs.existsSync(target)) return true;
+    if (!fs2.existsSync(target)) return true;
   } catch {
     return false;
   }
   if (platform !== "win32") {
     try {
-      fs.chmodSync(target, POSIX_MODE[kind]);
+      fs2.chmodSync(target, POSIX_MODE[kind]);
       return true;
     } catch {
       return false;
@@ -26998,7 +27032,7 @@ var init_file_permissions = __esm({
 
 // server/src/lib/crypto.ts
 import crypto2 from "crypto";
-import fs2 from "fs";
+import fs3 from "fs";
 import path3 from "path";
 function parseHexKey(value, source) {
   if (value.length !== KEY_HEX_LEN || !/^[0-9a-fA-F]+$/.test(value)) {
@@ -27025,9 +27059,17 @@ function keyFilePathFor(db2) {
 function writeKeyFileAtomic(keyFile, hex3) {
   const dir = path3.dirname(keyFile);
   const tmp = path3.join(dir, `${KEY_FILE_NAME}.tmp-${crypto2.randomBytes(6).toString("hex")}`);
-  fs2.writeFileSync(tmp, hex3, { mode: 384 });
-  restrictToOwner(tmp);
-  fs2.renameSync(tmp, keyFile);
+  try {
+    fs3.writeFileSync(tmp, hex3, { mode: 384 });
+    restrictToOwner(tmp);
+    moveIntoPlace(tmp, keyFile, { keepExisting: true });
+  } catch (err) {
+    try {
+      fs3.rmSync(tmp, { force: true });
+    } catch {
+    }
+    throw err;
+  }
   if (!restrictToOwner(keyFile)) {
     console.warn(`[crypto] could not restrict permissions on ${KEY_FILE_NAME} \u2014 it may be readable by other local accounts`);
   }
@@ -27054,8 +27096,8 @@ function initEncryptionKey(db2) {
     console.warn("[crypto] No ENCRYPTION_KEY set \u2014 generated an in-memory dev key. Set ENCRYPTION_KEY for production.");
     return;
   }
-  if (fs2.existsSync(keyFile)) {
-    const value = fs2.readFileSync(keyFile, "utf8").trim();
+  if (fs3.existsSync(keyFile)) {
+    const value = fs3.readFileSync(keyFile, "utf8").trim();
     cachedKey = parseHexKey(value, "file");
     console.warn(`[crypto] No ENCRYPTION_KEY set \u2014 using the auto-generated key at ${keyFile} (dev only). Set ENCRYPTION_KEY for production.`);
     return;
@@ -27138,6 +27180,7 @@ var ALGORITHM, cachedKey, KEY_BYTES, KEY_HEX_LEN, PLACEHOLDER_KEY, KEY_FILE_NAME
 var init_crypto = __esm({
   "server/src/lib/crypto.ts"() {
     "use strict";
+    init_replace_file();
     init_file_permissions();
     ALGORITHM = "aes-256-gcm";
     cachedKey = null;
@@ -30738,8 +30781,8 @@ function rebuild(db2, scoped) {
 }
 function up48(db2) {
   rebuild(db2, true);
-  const hasColumn32 = db2.prepare("PRAGMA table_info(requests)").all().some((c) => c.name === "media_model_db_id");
-  if (!hasColumn32) db2.exec("ALTER TABLE requests ADD COLUMN media_model_db_id INTEGER");
+  const hasColumn33 = db2.prepare("PRAGMA table_info(requests)").all().some((c) => c.name === "media_model_db_id");
+  if (!hasColumn33) db2.exec("ALTER TABLE requests ADD COLUMN media_model_db_id INTEGER");
   db2.exec(`
     CREATE INDEX IF NOT EXISTS idx_requests_media_model_db_id ON requests(media_model_db_id);
     UPDATE requests SET media_model_db_id = (
@@ -31409,8 +31452,42 @@ var init_tombstone_catalog_ack = __esm({
   }
 });
 
+// server/src/db/migrations/20261222_000001_provider_daily_caps.ts
+var provider_daily_caps_exports = {};
+__export(provider_daily_caps_exports, {
+  down: () => down65,
+  up: () => up65
+});
+function hasColumn32(db2, table, column) {
+  const columns2 = db2.prepare(`PRAGMA table_info(${table})`).all();
+  return columns2.some((col) => col.name === column);
+}
+function up65(db2) {
+  if (!hasColumn32(db2, "api_keys", "daily_request_cap")) {
+    db2.prepare("ALTER TABLE api_keys ADD COLUMN daily_request_cap INTEGER NOT NULL DEFAULT 0").run();
+  }
+  if (!hasColumn32(db2, "api_keys", "daily_token_cap")) {
+    db2.prepare("ALTER TABLE api_keys ADD COLUMN daily_token_cap INTEGER NOT NULL DEFAULT 0").run();
+  }
+}
+function down65(db2) {
+  for (const column of ["daily_request_cap", "daily_token_cap"]) {
+    if (hasColumn32(db2, "api_keys", column)) {
+      try {
+        db2.prepare(`ALTER TABLE api_keys DROP COLUMN ${column}`).run();
+      } catch {
+      }
+    }
+  }
+}
+var init_provider_daily_caps = __esm({
+  "server/src/db/migrations/20261222_000001_provider_daily_caps.ts"() {
+    "use strict";
+  }
+});
+
 // server/src/db/migrate/defaults.ts
-var LEGACY_BASELINE_FILENAME, CUSTOM_PROVIDER_MODALITIES_FILENAME, CATALOG_MODEL_STATE_FILENAME, REQUEST_AGGREGATES_FILENAME, GITHUB_GPT41_CONTEXT_FILENAME, REQUEST_CLIENT_INFO_FILENAME, CUSTOM_MODEL_TOOL_SUPPORT_FILENAME, PROFILE_CHAIN_BACKFILL_FILENAME, KEY_HEALTH_ERROR_FILENAME, COOLDOWN_PROBE_PROVENANCE_FILENAME, REQUEST_ATTEMPTS_FILENAME, MODEL_SOURCE_PROVENANCE_FILENAME, MEDIA_MODEL_META_FILENAME, REQUEST_SERVED_MODEL_FILENAME, ATTEMPT_ERROR_SUMMARY_FILENAME, AGENT_COMPATIBILITY_FILENAME, TOMBSTONE_PROVENANCE_FILENAME, CUSTOM_MODEL_ENDPOINT_IDENTITY_FILENAME, CUSTOM_ENDPOINT_HOST_LABELS_FILENAME, KEY_MODEL_SCOPE_FILENAME, CLIENT_PROFILES_FILENAME, API_KEY_PROXY_FILENAME, PLAYGROUND_CONVERSATIONS_FILENAME, CUSTOM_MODEL_TOMBSTONES_FILENAME, SERVER_LOGS_FILENAME, BACKUPS_TABLE_FILENAME, ATTEMPT_KEY_LABEL_FILENAME, PROFILE_AUTO_INCLUDE_FILENAME, IDEMPOTENCY_CLAIMS_FILENAME, QUOTA_OBSERVATION_LOOKUP_FILENAME, REQUEST_CALLER_FILENAME, ANALYTICS_LATENCY_PERCENTILE_INDEX_FILENAME, MCP_ENABLED_DEFAULT_FILENAME, RESPONSE_CACHE_FILENAME, KEY_MONTHLY_BUDGET_FILENAME, REQUEST_MODEL_ATTRIBUTION_FILENAME, CUSTOM_ENDPOINT_GROUP_LABEL_FILENAME, MODEL_PROBE_STATUS_FILENAME, KEY_MONTHLY_USAGE_FILENAME, QUOTA_SNAPSHOT_FRESHNESS_FILENAME, SEARCH_ENGINES_FILENAME, DECISION_REQUESTS_FILENAME, LLMTR_REENABLE_KEYS_FILENAME, REMOVE_GITHUB_PROVIDER_FILENAME, REQUEST_FAILURE_ATTRIBUTION_FILENAME, REMOVE_AURAY_PROVIDER_FILENAME, KEY_LAST_HEALTHY_AT_FILENAME, CLOUDFLARE_NEURON_USAGE_FILENAME, KEY_VERIFICATION_BASIS_FILENAME, MODEL_MONTHLY_USAGE_FILENAME, PROFILE_ROUTING_STRATEGY_FILENAME, EMBEDDING_RATE_LIMITS_FILENAME, CUSTOM_EMBEDDING_INPUT_TYPE_FILENAME, EMBEDDING_SOURCE_PROVENANCE_FILENAME, OIDC_IDENTITIES_FILENAME, MEDIA_SOURCE_PROVENANCE_FILENAME, CUSTOM_DECISION_FORMAT_FILENAME, REQUEST_ATTEMPTS_POINTER_FILENAME, CHAIN_RETIREMENT_MARK_FILENAME, CHAIN_KEYWORD_RULES_FILENAME, MODEL_EGRESS_FILENAME, PLAYGROUND_ATTACHMENTS_FILENAME, TOMBSTONE_CATALOG_ACK_FILENAME, DEFAULT_MIGRATIONS;
+var LEGACY_BASELINE_FILENAME, CUSTOM_PROVIDER_MODALITIES_FILENAME, CATALOG_MODEL_STATE_FILENAME, REQUEST_AGGREGATES_FILENAME, GITHUB_GPT41_CONTEXT_FILENAME, REQUEST_CLIENT_INFO_FILENAME, CUSTOM_MODEL_TOOL_SUPPORT_FILENAME, PROFILE_CHAIN_BACKFILL_FILENAME, KEY_HEALTH_ERROR_FILENAME, COOLDOWN_PROBE_PROVENANCE_FILENAME, REQUEST_ATTEMPTS_FILENAME, MODEL_SOURCE_PROVENANCE_FILENAME, MEDIA_MODEL_META_FILENAME, REQUEST_SERVED_MODEL_FILENAME, ATTEMPT_ERROR_SUMMARY_FILENAME, AGENT_COMPATIBILITY_FILENAME, TOMBSTONE_PROVENANCE_FILENAME, CUSTOM_MODEL_ENDPOINT_IDENTITY_FILENAME, CUSTOM_ENDPOINT_HOST_LABELS_FILENAME, KEY_MODEL_SCOPE_FILENAME, CLIENT_PROFILES_FILENAME, API_KEY_PROXY_FILENAME, PLAYGROUND_CONVERSATIONS_FILENAME, CUSTOM_MODEL_TOMBSTONES_FILENAME, SERVER_LOGS_FILENAME, BACKUPS_TABLE_FILENAME, ATTEMPT_KEY_LABEL_FILENAME, PROFILE_AUTO_INCLUDE_FILENAME, IDEMPOTENCY_CLAIMS_FILENAME, QUOTA_OBSERVATION_LOOKUP_FILENAME, REQUEST_CALLER_FILENAME, ANALYTICS_LATENCY_PERCENTILE_INDEX_FILENAME, MCP_ENABLED_DEFAULT_FILENAME, RESPONSE_CACHE_FILENAME, KEY_MONTHLY_BUDGET_FILENAME, REQUEST_MODEL_ATTRIBUTION_FILENAME, CUSTOM_ENDPOINT_GROUP_LABEL_FILENAME, MODEL_PROBE_STATUS_FILENAME, KEY_MONTHLY_USAGE_FILENAME, QUOTA_SNAPSHOT_FRESHNESS_FILENAME, SEARCH_ENGINES_FILENAME, DECISION_REQUESTS_FILENAME, LLMTR_REENABLE_KEYS_FILENAME, REMOVE_GITHUB_PROVIDER_FILENAME, REQUEST_FAILURE_ATTRIBUTION_FILENAME, REMOVE_AURAY_PROVIDER_FILENAME, KEY_LAST_HEALTHY_AT_FILENAME, CLOUDFLARE_NEURON_USAGE_FILENAME, KEY_VERIFICATION_BASIS_FILENAME, MODEL_MONTHLY_USAGE_FILENAME, PROFILE_ROUTING_STRATEGY_FILENAME, EMBEDDING_RATE_LIMITS_FILENAME, CUSTOM_EMBEDDING_INPUT_TYPE_FILENAME, EMBEDDING_SOURCE_PROVENANCE_FILENAME, OIDC_IDENTITIES_FILENAME, MEDIA_SOURCE_PROVENANCE_FILENAME, CUSTOM_DECISION_FORMAT_FILENAME, REQUEST_ATTEMPTS_POINTER_FILENAME, CHAIN_RETIREMENT_MARK_FILENAME, CHAIN_KEYWORD_RULES_FILENAME, MODEL_EGRESS_FILENAME, PLAYGROUND_ATTACHMENTS_FILENAME, TOMBSTONE_CATALOG_ACK_FILENAME, PROVIDER_DAILY_CAPS_FILENAME, DEFAULT_MIGRATIONS;
 var init_defaults = __esm({
   "server/src/db/migrate/defaults.ts"() {
     "use strict";
@@ -31478,6 +31555,7 @@ var init_defaults = __esm({
     init_model_egress();
     init_playground_attachments();
     init_tombstone_catalog_ack();
+    init_provider_daily_caps();
     LEGACY_BASELINE_FILENAME = "20260101_000000_legacy_baseline.ts";
     CUSTOM_PROVIDER_MODALITIES_FILENAME = "20260627_000001_custom_provider_modalities.ts";
     CATALOG_MODEL_STATE_FILENAME = "20260627_000002_catalog_model_state.ts";
@@ -31541,6 +31619,7 @@ var init_defaults = __esm({
     MODEL_EGRESS_FILENAME = "20261209_000002_model_egress.ts";
     PLAYGROUND_ATTACHMENTS_FILENAME = "20261211_000001_playground_attachments.ts";
     TOMBSTONE_CATALOG_ACK_FILENAME = "20261216_000001_tombstone_catalog_ack.ts";
+    PROVIDER_DAILY_CAPS_FILENAME = "20261222_000001_provider_daily_caps.ts";
     DEFAULT_MIGRATIONS = [
       { filename: LEGACY_BASELINE_FILENAME, module: legacy_baseline_exports },
       { filename: CUSTOM_PROVIDER_MODALITIES_FILENAME, module: custom_provider_modalities_exports },
@@ -31605,7 +31684,8 @@ var init_defaults = __esm({
       { filename: CHAIN_KEYWORD_RULES_FILENAME, module: chain_keyword_rules_exports },
       { filename: MODEL_EGRESS_FILENAME, module: model_egress_exports },
       { filename: PLAYGROUND_ATTACHMENTS_FILENAME, module: playground_attachments_exports },
-      { filename: TOMBSTONE_CATALOG_ACK_FILENAME, module: tombstone_catalog_ack_exports }
+      { filename: TOMBSTONE_CATALOG_ACK_FILENAME, module: tombstone_catalog_ack_exports },
+      { filename: PROVIDER_DAILY_CAPS_FILENAME, module: provider_daily_caps_exports }
     ];
   }
 });
@@ -31779,7 +31859,7 @@ var init_node_sqlite = __esm({
 
 // server/src/db/index.ts
 import crypto4 from "crypto";
-import fs3 from "fs";
+import fs4 from "fs";
 import path5 from "path";
 import { createRequire as createRequire2 } from "node:module";
 import { fileURLToPath as fileURLToPath3 } from "url";
@@ -31840,8 +31920,8 @@ function connectDb(dbPath, opts) {
   if (!isMemory && ensureDir) {
     const dataDir2 = path5.dirname(resolvedPath);
     let created = false;
-    if (!fs3.existsSync(dataDir2)) {
-      fs3.mkdirSync(dataDir2, { recursive: true });
+    if (!fs4.existsSync(dataDir2)) {
+      fs4.mkdirSync(dataDir2, { recursive: true });
       created = true;
     }
     restrictDataDir(dataDir2, created);
@@ -31949,6 +32029,9 @@ function setSetting(key, value) {
     INSERT INTO settings (key, value) VALUES (?, ?)
     ON CONFLICT(key) DO UPDATE SET value = excluded.value
   `).run(key, value);
+}
+function deleteSetting(key) {
+  getDb().prepare("DELETE FROM settings WHERE key = ?").run(key);
 }
 var __dirname3, DB_PATH, runtimeRequire2, db, warnedUnhardenedDataDir, keyStoreDecryptable;
 var init_db = __esm({
@@ -35959,7 +36042,7 @@ var require_util2 = __commonJS({
     try {
       crypto25 = __require("node:crypto");
       const possibleRelevantHashes = ["sha256", "sha384", "sha512"];
-      supportedHashes = crypto25.getHashes().filter((hash3) => possibleRelevantHashes.includes(hash3));
+      supportedHashes = crypto25.getHashes().filter((hash4) => possibleRelevantHashes.includes(hash4));
     } catch {
     }
     function responseURL(response) {
@@ -38210,9 +38293,9 @@ var require_client_h1 = __commonJS({
         client2[kHTTPContext] = null;
         if (client2.destroyed) {
           assert2(client2[kPending] === 0);
-          const requests2 = client2[kQueue].splice(client2[kRunningIdx]);
-          for (let i = 0; i < requests2.length; i++) {
-            const request2 = requests2[i];
+          const requests3 = client2[kQueue].splice(client2[kRunningIdx]);
+          for (let i = 0; i < requests3.length; i++) {
+            const request2 = requests3[i];
             util.errorRequest(client2, request2, err);
           }
         } else if (client2[kRunning] > 0 && err.code !== "UND_ERR_INFO") {
@@ -38837,9 +38920,9 @@ var require_client_h2 = __commonJS({
         client2[kHTTP2Session] = null;
         if (client2.destroyed) {
           assert2(client2[kPending] === 0);
-          const requests2 = client2[kQueue].splice(client2[kRunningIdx]);
-          for (let i = 0; i < requests2.length; i++) {
-            const request2 = requests2[i];
+          const requests3 = client2[kQueue].splice(client2[kRunningIdx]);
+          for (let i = 0; i < requests3.length; i++) {
+            const request2 = requests3[i];
             util.errorRequest(client2, request2, err);
           }
         }
@@ -39777,9 +39860,9 @@ var require_client = __commonJS({
       }
       async [kDestroy](err) {
         return new Promise((resolve) => {
-          const requests2 = this[kQueue].splice(this[kPendingIdx]);
-          for (let i = 0; i < requests2.length; i++) {
-            const request2 = requests2[i];
+          const requests3 = this[kQueue].splice(this[kPendingIdx]);
+          for (let i = 0; i < requests3.length; i++) {
+            const request2 = requests3[i];
             util.errorRequest(this, request2, err);
           }
           const callback = () => {
@@ -39803,9 +39886,9 @@ var require_client = __commonJS({
     function onError(client, err) {
       if (client[kRunning] === 0 && err.code !== "UND_ERR_INFO" && err.code !== "UND_ERR_SOCKET") {
         assert2(client[kPendingIdx] === client[kRunningIdx]);
-        const requests2 = client[kQueue].splice(client[kRunningIdx]);
-        for (let i = 0; i < requests2.length; i++) {
-          const request2 = requests2[i];
+        const requests3 = client[kQueue].splice(client[kRunningIdx]);
+        for (let i = 0; i < requests3.length; i++) {
+          const request2 = requests3[i];
           util.errorRequest(client, request2, err);
         }
         assert2(client[kSize] === 0);
@@ -47377,17 +47460,17 @@ var require_cache = __commonJS({
         const prefix = "Cache.add";
         webidl.argumentLengthCheck(arguments, 1, prefix);
         request2 = webidl.converters.RequestInfo(request2, prefix, "request");
-        const requests2 = [request2];
-        const responseArrayPromise = this.addAll(requests2);
+        const requests3 = [request2];
+        const responseArrayPromise = this.addAll(requests3);
         return await responseArrayPromise;
       }
-      async addAll(requests2) {
+      async addAll(requests3) {
         webidl.brandCheck(this, _Cache);
         const prefix = "Cache.addAll";
         webidl.argumentLengthCheck(arguments, 1, prefix);
         const responsePromises = [];
         const requestList = [];
-        for (let request2 of requests2) {
+        for (let request2 of requests3) {
           if (request2 === void 0) {
             throw webidl.errors.conversionFailed({
               prefix,
@@ -47408,7 +47491,7 @@ var require_cache = __commonJS({
           }
         }
         const fetchControllers = [];
-        for (const request2 of requests2) {
+        for (const request2 of requests3) {
           const r = new Request2(request2)[kState];
           if (!urlIsHttpHttpsScheme(r.url)) {
             throw webidl.errors.exception({
@@ -47630,20 +47713,20 @@ var require_cache = __commonJS({
           }
         }
         const promise2 = createDeferredPromise();
-        const requests2 = [];
+        const requests3 = [];
         if (request2 === void 0) {
           for (const requestResponse of this.#relevantRequestResponseList) {
-            requests2.push(requestResponse[0]);
+            requests3.push(requestResponse[0]);
           }
         } else {
           const requestResponses = this.#queryCache(r, options);
           for (const requestResponse of requestResponses) {
-            requests2.push(requestResponse[0]);
+            requests3.push(requestResponse[0]);
           }
         }
         queueMicrotask(() => {
           const requestList = [];
-          for (const request3 of requests2) {
+          for (const request3 of requests3) {
             const requestObject = fromInnerRequest(
               request3,
               new AbortController().signal,
@@ -69651,7 +69734,7 @@ var require_make_middleware = __commonJS({
 // node_modules/multer/storage/disk.js
 var require_disk = __commonJS({
   "node_modules/multer/storage/disk.js"(exports, module) {
-    var fs7 = __require("fs");
+    var fs8 = __require("fs");
     var os2 = __require("os");
     var path12 = __require("path");
     var crypto25 = __require("crypto");
@@ -69678,7 +69761,7 @@ var require_disk = __commonJS({
       this.getFilename = opts.filename || getFilename;
       this.flush = opts.flush;
       if (typeof opts.destination === "string") {
-        fs7.mkdirSync(opts.destination, { recursive: true });
+        fs8.mkdirSync(opts.destination, { recursive: true });
         this.getDestination = function($0, $1, cb) {
           cb(null, opts.destination);
         };
@@ -69694,7 +69777,7 @@ var require_disk = __commonJS({
           if (err2) return cb(err2);
           var finalPath = path12.join(destination, filename);
           if (file2.stream.destroyed) return cb(new MulterError("STREAM_DESTROYED"));
-          var outStream = fs7.createWriteStream(finalPath);
+          var outStream = fs8.createWriteStream(finalPath);
           file2.path = finalPath;
           openStreams.set(file2, outStream);
           outStream.once("close", function() {
@@ -69716,13 +69799,13 @@ var require_disk = __commonJS({
               });
             };
             if (!that.flush) return done();
-            fs7.open(finalPath, "r+", function(err4, fd) {
+            fs8.open(finalPath, "r+", function(err4, fd) {
               if (err4) {
                 endFlush(file2);
                 return done(err4);
               }
-              fs7.fsync(fd, function(syncErr) {
-                fs7.close(fd, function(closeErr) {
+              fs8.fsync(fd, function(syncErr) {
+                fs8.close(fd, function(closeErr) {
                   endFlush(file2);
                   done(syncErr || closeErr);
                 });
@@ -69739,9 +69822,9 @@ var require_disk = __commonJS({
       delete file2.path;
       function unlink() {
         var flush = flushingFiles.get(file2);
-        if (!flush) return fs7.unlink(path13, cb);
+        if (!flush) return fs8.unlink(path13, cb);
         flush.onClosed = function() {
-          fs7.unlink(path13, cb);
+          fs8.unlink(path13, cb);
         };
       }
       var outStream = openStreams.get(file2);
@@ -70935,10 +71018,10 @@ var require_util10 = __commonJS({
     var codegen_1 = require_codegen();
     var code_1 = require_code();
     function toHash(arr) {
-      const hash3 = {};
+      const hash4 = {};
       for (const item of arr)
-        hash3[item] = true;
-      return hash3;
+        hash4[item] = true;
+      return hash4;
     }
     exports.toHash = toHash;
     function alwaysValidSchema(it, schema2) {
@@ -72671,16 +72754,16 @@ var require_validate = __commonJS({
         const matches3 = RELATIVE_JSON_POINTER.exec($data);
         if (!matches3)
           throw new Error(`Invalid JSON-pointer: ${$data}`);
-        const up65 = +matches3[1];
+        const up66 = +matches3[1];
         jsonPointer = matches3[2];
         if (jsonPointer === "#") {
-          if (up65 >= dataLevel)
-            throw new Error(errorMsg("property/index", up65));
-          return dataPathArr[dataLevel - up65];
+          if (up66 >= dataLevel)
+            throw new Error(errorMsg("property/index", up66));
+          return dataPathArr[dataLevel - up66];
         }
-        if (up65 > dataLevel)
-          throw new Error(errorMsg("data", up65));
-        data = dataNames[dataLevel - up65];
+        if (up66 > dataLevel)
+          throw new Error(errorMsg("data", up66));
+        data = dataNames[dataLevel - up66];
         if (!jsonPointer)
           return data;
       }
@@ -72693,8 +72776,8 @@ var require_validate = __commonJS({
         }
       }
       return expr;
-      function errorMsg(pointerType, up65) {
-        return `Cannot access ${pointerType} ${up65} levels up, current level is ${dataLevel}`;
+      function errorMsg(pointerType, up66) {
+        return `Cannot access ${pointerType} ${up66} levels up, current level is ${dataLevel}`;
       }
     }
     exports.getData = getData;
@@ -77055,13 +77138,13 @@ var __dirname = path.dirname(fileURLToPath(import.meta.url));
 import_dotenv.default.config({ path: process.env.FREEAPI_ENV_PATH ?? path.resolve(__dirname, "../../.env") });
 
 // android/runtime-src/android-server.ts
-var import_express34 = __toESM(require_express2());
+var import_express35 = __toESM(require_express2());
 import crypto24 from "node:crypto";
-import fs6 from "node:fs";
+import fs7 from "node:fs";
 import path11 from "node:path";
 
 // server/src/app.ts
-var import_express32 = __toESM(require_express2(), 1);
+var import_express33 = __toESM(require_express2(), 1);
 var import_compression = __toESM(require_compression(), 1);
 var import_cors = __toESM(require_lib3(), 1);
 
@@ -77614,6 +77697,380 @@ import { fileURLToPath as fileURLToPath5 } from "url";
 // server/src/providers/base.ts
 init_proxy();
 
+// server/src/lib/error-classify.ts
+function isRetryableError(err) {
+  const msg = (err.message ?? "").toLowerCase();
+  if (err?.status === 400 && (err?.providerRejection === "upstream" || err?.providerRejection === "request" || err?.providerRejection === "model")) return true;
+  const status = typeof err?.status === "number" ? err.status : 0;
+  if (isMethodNotAllowedError(err)) return true;
+  if (status === 404 || status === 408 || status === 409 || status === 410 || status === 413 || status === 422 || status === 429 || status >= 500) return true;
+  const codeInMessage = status === 0 && /\b(?:404|410|413|429|500|503)\b/.test(msg);
+  return codeInMessage || msg.includes("rate limit") || msg.includes("too many requests") || msg.includes("quota") || msg.includes("resource_exhausted") || msg.includes("aborted") || msg.includes("timeout") || msg.includes("etimedout") || msg.includes("econnrefused") || msg.includes("econnreset") || msg.includes("fetch failed") || msg.includes("unavailable") || msg.includes("degraded") || msg.includes("internal server error") || msg.includes("payload too large") || msg.includes("request body too large") || msg.includes("request entity too large") || msg.includes("content too large") || isContextTooLargeError(err) || msg.includes("not found") || msg.includes("no endpoints found") || msg.includes("gone") || isModelAccessForbiddenError(err) || msg.includes("api error 400") || msg.includes("api error 422") || msg.includes("unprocessable entity") || isPaymentRequiredError(err) || msg.includes("empty completion") || msg.includes("ignored response_format") || msg.includes("truncated json") || msg.includes("in-band provider error") || msg.includes("stream ended unexpectedly") || msg.includes("stream stalled") || msg.includes("no first byte") || msg.includes("unparseable inline tool-call dialect") || msg.includes("invalid tool arguments") || isTransportError(err);
+}
+function isMethodNotAllowedError(err) {
+  if (typeof err?.status === "number" && err.status === 405) return true;
+  if (typeof err?.status === "number" && err.status !== 0) return false;
+  const msg = String(err?.message ?? "");
+  return /(?:api error|status|http)\s*:?\s*405\b/i.test(msg) || /method not allowed/i.test(msg);
+}
+var TRANSPORT_CAUSE_MAX_DEPTH = 5;
+var TRANSPORT_ERROR_CODES = /* @__PURE__ */ new Set([
+  // Node socket-level codes. A dead/refused/unreachable host is transient from
+  // the chain's point of view either way: the next candidate is a DIFFERENT
+  // host, so even a permanently bad one here is worth failing over rather than
+  // 502-ing the caller.
+  "ECONNRESET",
+  "ECONNREFUSED",
+  "ECONNABORTED",
+  "EPIPE",
+  "ETIMEDOUT",
+  "EAI_AGAIN",
+  "ENOTFOUND",
+  "EHOSTUNREACH",
+  "ENETUNREACH",
+  "EADDRNOTAVAIL"
+]);
+var UNDICI_ERROR_CODE_PREFIX = "UND_ERR_";
+var TRANSPORT_MESSAGE_HINTS = [
+  "socket hang up",
+  "premature close",
+  "other side closed",
+  // A socket dropped before the TLS handshake finished — undici's full wording
+  // is "Client network socket disconnected before secure TLS connection was
+  // established". The peer closed the TCP connection mid-handshake; transient.
+  "client network socket disconnected",
+  // The same codes as above, for the links that carry them in text only (an
+  // error stringified across a boundary keeps the code in its message but
+  // loses the `code` property).
+  "econnreset",
+  "econnrefused",
+  "epipe",
+  "etimedout",
+  "eai_again"
+];
+function errorChainLinks(err) {
+  const links = [];
+  const seen = /* @__PURE__ */ new Set();
+  let cur = err;
+  for (let depth = 0; cur != null && depth <= TRANSPORT_CAUSE_MAX_DEPTH; depth++) {
+    if (typeof cur !== "object" && typeof cur !== "function") break;
+    if (seen.has(cur)) break;
+    seen.add(cur);
+    links.push({
+      code: typeof cur.code === "string" ? cur.code : "",
+      message: typeof cur.message === "string" ? cur.message : ""
+    });
+    cur = cur.cause;
+  }
+  return links;
+}
+function isTransportError(err) {
+  if (err == null) return false;
+  if (isClientAbortError(err) || isHedgeAbortError(err)) return false;
+  for (const { code, message } of errorChainLinks(err)) {
+    if (code && (TRANSPORT_ERROR_CODES.has(code) || code.startsWith(UNDICI_ERROR_CODE_PREFIX))) return true;
+    const msg = message.toLowerCase();
+    if (!msg) continue;
+    if (TRANSPORT_MESSAGE_HINTS.some((hint) => msg.includes(hint))) return true;
+    if (msg.trim() === "terminated") return true;
+  }
+  return false;
+}
+var HOST_CONNECTION_ERROR_CODES = /* @__PURE__ */ new Set([
+  "ECONNRESET",
+  "ECONNREFUSED",
+  "ECONNABORTED",
+  "EPIPE",
+  "EAI_AGAIN",
+  "ENOTFOUND",
+  "EHOSTUNREACH",
+  "ENETUNREACH",
+  "EADDRNOTAVAIL",
+  "UND_ERR_SOCKET",
+  "UND_ERR_CONNECT_TIMEOUT",
+  "UND_ERR_CLOSED"
+]);
+var HOST_CONNECTION_MESSAGE_HINTS = [
+  "econnreset",
+  "econnrefused",
+  "enotfound",
+  "eai_again",
+  "ehostunreach",
+  "enetunreach",
+  "socket hang up",
+  "other side closed",
+  "client network socket disconnected"
+];
+function isHostConnectionError(err) {
+  if (err == null) return false;
+  if (typeof err.status === "number" && err.status > 0) return false;
+  if (isClientAbortError(err) || isHedgeAbortError(err)) return false;
+  for (const { code, message } of errorChainLinks(err)) {
+    if (code && HOST_CONNECTION_ERROR_CODES.has(code)) return true;
+    const msg = message.toLowerCase();
+    if (!msg) continue;
+    if (msg === "fetch failed" || msg.startsWith("fetch failed (")) return true;
+    if (HOST_CONNECTION_MESSAGE_HINTS.some((hint) => msg.includes(hint))) return true;
+  }
+  return false;
+}
+function isRateLimitSignal(err) {
+  const status = typeof err?.status === "number" ? err.status : 0;
+  if (status !== 0) return status === 429;
+  const msg = (err?.message ?? "").toLowerCase();
+  return msg.includes("429") || msg.includes("rate limit") || msg.includes("too many requests") || msg.includes("quota") || msg.includes("resource_exhausted");
+}
+var TIMEOUT_ERROR_MARKERS = ["timeout", "stalled", "etimedout", "aborted"];
+function isTimeoutErrorText(message) {
+  const msg = (typeof message === "string" ? message : String(message ?? "")).toLowerCase();
+  return TIMEOUT_ERROR_MARKERS.some((marker2) => msg.includes(marker2));
+}
+function newClientAbortError() {
+  const err = new Error("client disconnected \u2014 upstream request canceled");
+  err.clientAbort = true;
+  return err;
+}
+function isClientAbortError(err) {
+  if (err?.clientAbort === true) return true;
+  if (err?.cause && err.cause.clientAbort === true) return true;
+  const msg = (err?.message ?? "").toLowerCase();
+  return msg.includes("client disconnected");
+}
+function newHedgeAbortError() {
+  const err = new Error("fallback time budget expired \u2014 upstream request canceled");
+  err.hedgeAbort = true;
+  return err;
+}
+function isHedgeAbortError(err) {
+  if (err?.hedgeAbort === true) return true;
+  if (err?.cause && err.cause.hedgeAbort === true) return true;
+  const msg = (err?.message ?? "").toLowerCase();
+  return msg.includes("fallback time budget expired");
+}
+function isAbortLikeError(err) {
+  if (isClientAbortError(err)) return true;
+  const name = err?.name;
+  return name === "AbortError" || name === "TimeoutError" || /\baborted\b/i.test(err?.message ?? "");
+}
+function isKeyAuthError(err) {
+  const status = typeof err?.status === "number" ? err.status : 0;
+  if (status === 401) return true;
+  const msg = (err?.message ?? "").toLowerCase();
+  const keySpecific = msg.includes("api key not valid") || msg.includes("api key expired") || msg.includes("api_key_invalid");
+  if (status === 400) return keySpecific;
+  const keyInvalid = keySpecific || msg.includes("invalid api key") || msg.includes("invalid_api_key") || msg.includes("incorrect api key");
+  if (status === 403) return keyInvalid;
+  if (status !== 0) return false;
+  return keyInvalid || msg.includes("401") || msg.includes("unauthorized") || msg.includes("authentication failed");
+}
+var UPGRADE_UPSELL = /\bupgrade to [^.?!]*?\btoday\b/g;
+function isDailyQuotaExhaustedError(err) {
+  if (err?.dailyQuotaExhausted === true) return true;
+  if (isContextTooLargeError(err)) return false;
+  const msg = (err?.message ?? "").toLowerCase().replace(UPGRADE_UPSELL, "");
+  if (!/daily|per[ -_]?day|\btoday\b/.test(msg)) return false;
+  return /allocation|quota|limit|exhaust|used up/.test(msg);
+}
+function isProviderDegradedError(err) {
+  const msg = (err?.message ?? "").toLowerCase();
+  return msg.includes("degraded");
+}
+var MODEL_SCOPED_OVERLOAD = /\b(?:this|the) model is (?:currently )?(?:experiencing high demand|overloaded)\b/;
+function isModelScopedOverloadError(err) {
+  return typeof err?.status === "number" && err.status >= 500 && MODEL_SCOPED_OVERLOAD.test((err?.message ?? "").toLowerCase());
+}
+function isProviderLevelError(err) {
+  if (err?.skipModelForRequest === true) return false;
+  const status = typeof err?.status === "number" ? err.status : 0;
+  if (status >= 500) return !isModelScopedOverloadError(err);
+  if (isProviderDegradedError(err)) return true;
+  if (status !== 0) return false;
+  const msg = (err?.message ?? "").toLowerCase();
+  return isTimeoutErrorText(msg) || msg.includes("econnrefused") || msg.includes("econnreset") || msg.includes("fetch failed");
+}
+function isProviderMomentFailure(err) {
+  if (isClientAbortError(err) || isHedgeAbortError(err)) return false;
+  if (err?.skipModelForRequest === true) return false;
+  const status = typeof err?.status === "number" ? err.status : 0;
+  if (status === 429 || status >= 500) return true;
+  if (isProviderDegradedError(err)) return true;
+  if (isTransportError(err)) return true;
+  if (isStreamTruncatedError(err)) return true;
+  const msg = (err?.message ?? "").toLowerCase();
+  if (isTimeoutErrorText(msg)) return true;
+  if (status === 0 && (msg.includes("rate limit") || msg.includes("too many requests"))) return true;
+  return false;
+}
+var CLASSIFICATION_RELAY_PLATFORMS = /* @__PURE__ */ new Set(["kilo"]);
+var IN_BAND_QUOTA_NOTICE = /^(?:sorry[\s,.!:;-]*)?(?:to prevent abuse of free resources|accounts that have not been recharged)\b/i;
+var IN_BAND_QUOTA_NOTICE_MAX_LEN = 600;
+function isInBandQuotaNotice(text) {
+  const t = (typeof text === "string" ? text : "").trim();
+  if (t.length === 0 || t.length > IN_BAND_QUOTA_NOTICE_MAX_LEN) return false;
+  return IN_BAND_QUOTA_NOTICE.test(t);
+}
+function isUpstreamClassificationOutput(text, platform) {
+  if (isInBandQuotaNotice(text)) return true;
+  if (!platform || !CLASSIFICATION_RELAY_PLATFORMS.has(platform.toLowerCase())) return false;
+  const t = (typeof text === "string" ? text : "").trim().toLowerCase();
+  return t === "safe" || t === "unsafe";
+}
+function isProviderBadRequestError(err) {
+  if (isProviderDegradedError(err)) return false;
+  const status = typeof err?.status === "number" ? err.status : 0;
+  const msg = (err?.message ?? "").toLowerCase();
+  if (status === 400) return err?.providerRejection === "upstream" || err?.providerRejection === "request" || msg.includes("api error 400");
+  if (status === 422) return msg.includes("api error 422") || msg.includes("unprocessable entity");
+  if (status !== 0) return false;
+  return msg.includes("api error 400") || msg.includes("api error 422") || msg.includes("unprocessable entity");
+}
+var INPUT_TOKEN_CAP = /\blimit:?\s*(?:of\s+)?([\d,]+)\s+input tokens?\b(?!\s*(?:per\b|\/))/i;
+var INPUT_THROUGHPUT_WORDING = /per (?:minute|min|hour|day)\b|\bi?tp[md]\b|rate.?limit|too many/i;
+function isContextTooLargeError(err) {
+  if (err?.status === 413) return true;
+  if (typeof err?.code === "string" && err.code.toLowerCase() === "context_length_exceeded") return true;
+  const msg = (err?.message ?? "").toLowerCase();
+  return msg.includes("context_length_exceeded") || msg.includes("contextwindowexceeded") || msg.includes("maximum context length") || msg.includes("context length exceeded") || /exceeds[^.]*context (length|window|size)/.test(msg) || msg.includes("prompt is too long") || msg.includes("input is too long") || /input token count[^.]*exceeds/.test(msg) || /input[^.]*longer than (the )?(max|maximum)/.test(msg) || msg.includes("exceeds the maximum number of tokens") || msg.includes("request too large") || msg.includes("request is too large") || !INPUT_THROUGHPUT_WORDING.test(msg) && (msg.includes("request is too long") || INPUT_TOKEN_CAP.test(msg)) || msg.includes("payload too large") || msg.includes("request entity too large") || msg.includes("request body too large") || msg.includes("content too large") || msg.includes("exceeds max length") || msg.includes("api error 413");
+}
+var BYTE_SIZE_AMOUNT = /\b\d[\d,.]*\s*(?:bytes?|[kmg]i?b)\b/i;
+var BODY_SIZE_WORDING = /request body|body (?:size|exceeds)|payload|request entity|content too large/i;
+function isBodySizeLimitMessage(message) {
+  const msg = typeof message === "string" ? message : "";
+  if (/token|context/i.test(msg)) return false;
+  return BYTE_SIZE_AMOUNT.test(msg) || BODY_SIZE_WORDING.test(msg);
+}
+function isBodySizeLimitError(err) {
+  return isContextTooLargeError(err) && isBodySizeLimitMessage(err?.message);
+}
+var STATED_STATUS = /\bapi error (\d{3})\b|\(http (\d{3})\)/;
+var STANDALONE_402 = /(?<![\w.])402(?![\w.])/;
+function isPaymentRequiredError(err) {
+  const msg = String(err?.message ?? "").toLowerCase();
+  if (msg.includes("payment required") || msg.includes("insufficient_quota") || msg.includes("insufficient credit") || msg.includes("insufficient balance") || msg.includes("insufficient user quota") || msg.includes("\u4F59\u989D\u4E0D\u8DB3") || msg.includes("\u989D\u5EA6\u4E0D\u8DB3")) return true;
+  const stated = msg.match(STATED_STATUS);
+  const status = typeof err?.status === "number" ? err.status : Number(stated?.[1] ?? stated?.[2]);
+  if (Number.isFinite(status)) return status === 402;
+  return STANDALONE_402.test(msg);
+}
+var MODEL_ID_DOES_NOT_EXIST = /\bmodel\b\s+['"`]?[^\s'"`]{1,200}['"`]?\s+(?:does\s+not|doesn't)\s+exist\b/;
+function isModelNotFoundError(err) {
+  if (err?.status === 404 || err?.status === 410) return true;
+  const msg = (err?.message ?? "").toLowerCase();
+  let status = typeof err?.status === "number" ? err.status : 0;
+  if (status === 0) {
+    const stated = msg.match(STATED_STATUS);
+    if (stated) status = Number(stated[1] ?? stated[2]);
+  }
+  if (status === 404 || status === 410) return true;
+  if (status !== 0 && (status < 400 || status >= 500 || status === 429)) return false;
+  return status === 0 && /\b(?:404|410)\b/.test(msg) || msg.includes("not found") || msg.includes("no endpoints found") || msg.includes("no model found") || msg.includes("model not found") || msg.includes("unknown model") || msg.includes("model does not exist") || msg.includes("no such model") || msg.includes("has no provider supported") || MODEL_ID_DOES_NOT_EXIST.test(msg) || msg.includes("not supported for chat completions") || err?.status === 400 && err?.providerRejection === "model";
+}
+var SUSPENDED_SUBJECT = String.raw`(?:plan|account|subscription|organi[sz]ation|org|(?:api[ _-]?)?key|consumer(?:\s+['"\x60][^'"\x60\s]{1,200}['"\x60])?)`;
+var SUSPENDED_ANY = new RegExp(
+  String.raw`\b${SUSPENDED_SUBJECT}\s+(?:is|has\s+been|was)\s+(?:temporarily\s+|permanently\s+)?(?:disabled|suspended|banned|deactivated)\b` + String.raw`|\bapi[ _-]?key\s+(?:suspended|banned|deactivated)\b`
+);
+var SUSPENDED_STRONG = new RegExp(
+  String.raw`\b${SUSPENDED_SUBJECT}\s+has\s+been\s+(?:temporarily\s+|permanently\s+)?(?:disabled|suspended|banned|deactivated|restricted|terminated)\b`
+);
+var SUSPENDED_CODES = /\b(?:consumer_suspended|organization_restricted|account_deactivated|account_suspended)\b/;
+function isAccountSuspendedError(err) {
+  let status = typeof err?.status === "number" ? err.status : 0;
+  const msg = String(err?.message ?? "").toLowerCase();
+  if (status === 0) {
+    const stated = msg.match(STATED_STATUS);
+    if (stated) status = Number(stated[1] ?? stated[2]);
+    else if (msg.includes("403")) status = 403;
+  }
+  if (status === 403) {
+    return SUSPENDED_ANY.test(msg) || SUSPENDED_STRONG.test(msg) || SUSPENDED_CODES.test(msg) || msg.includes("due to abuse");
+  }
+  if (status === 400) return SUSPENDED_STRONG.test(msg) || SUSPENDED_CODES.test(msg);
+  return false;
+}
+function isKeyScopedFailure(err) {
+  return isPaymentRequiredError(err) || isAccountSuspendedError(err) || isKeyAuthError(err) || isAccountScopedModelNotFound(err);
+}
+var ACCOUNT_SCOPED_MODEL_ACCESS = /\bavailable (?:to|for) new (?:users|projects|accounts|customers)\b|\brequires prior\b.{0,80}?\busage\b/;
+function isAccountScopedModelNotFound(err) {
+  return isModelNotFoundError(err) && ACCOUNT_SCOPED_MODEL_ACCESS.test(String(err?.message ?? "").toLowerCase());
+}
+var STANDALONE_403 = /(?<![\w.])403(?![\w.])/;
+function isModelAccessForbiddenError(err) {
+  let status = typeof err?.status === "number" ? err.status : 0;
+  if (status === 403) return true;
+  if (status !== 0 && status !== 400 && status !== 401) return false;
+  const msg = (err?.message ?? "").toLowerCase();
+  if (status === 0) {
+    const stated = msg.match(STATED_STATUS);
+    if (stated) {
+      status = Number(stated[1] ?? stated[2]);
+      if (status === 403) return true;
+      if (status !== 400 && status !== 401) return false;
+    } else if (STANDALONE_403.test(msg)) {
+      return true;
+    }
+  }
+  if (msg.includes("forbidden")) return true;
+  return MODEL_ACCESS_DENIED_PHRASES.some((phrase) => msg.includes(phrase));
+}
+function isReasonlessForbiddenText(text) {
+  const rest = text.toLowerCase().replace(/\(?\brequest[ _-]?id\s*[:=]\s*[\w-]+\)?/g, " ").replace(/[^a-zA-Z0-9\u00C0-\u024F\u0370-\u03FF\u0400-\u04FF\u0590-\u06FF\u0900-\u097F\u0E00-\u0E7F\u1100-\u11FF\u3040-\u30FF\u3130-\u318F\u4E00-\u9FFF\uAC00-\uD7AF]+/gu, " ").trim();
+  return /^(?:(?:http|error|status|code|403|forbidden|access (?:denied|forbidden))(?: |$))*$/.test(rest);
+}
+function isBareForbiddenError(err) {
+  if (err?.status !== 403 || err.forbiddenReason === true || err.retryAfterMs !== void 0) return false;
+  if (isKeyScopedFailure(err)) return false;
+  return isReasonlessForbiddenText(String(err.message ?? "").replace(/^.*?\bAPI error\b/i, ""));
+}
+var MODEL_ACCESS_DENIED_PHRASES = [
+  "not allowed to access",
+  "not allowed to use",
+  "not authorized to access",
+  "not authorized to use",
+  "unauthorized to access",
+  "not permitted to access",
+  "not permitted to use",
+  "do not have access to",
+  "does not have access to",
+  "no access to model",
+  "no access to this model",
+  "model access denied",
+  "access to this model is restricted",
+  // Plan/subscription gates the provider words as a limit rather than a denial.
+  "action plan limited"
+];
+var END_OF_LIFE_PHRASES = [
+  "end of life",
+  "end-of-life",
+  "has been retired",
+  "has been decommissioned",
+  "has been sunset"
+];
+var MODEL_GONE_PHRASES = [
+  "no longer available",
+  "no longer offered",
+  "no longer supported",
+  "has been removed",
+  "was removed",
+  "has been discontinued",
+  "has been deprecated",
+  "is deprecated"
+];
+function modelRetirementSignal(err) {
+  const msg = (err?.message ?? "").toLowerCase();
+  const status = typeof err?.status === "number" ? err.status : 0;
+  const gone = status === 410 || /\berror 410\b/.test(msg) || /\b410 gone\b/.test(msg);
+  if (gone) return "definitive";
+  if (isAccountScopedModelNotFound(err)) return null;
+  if (isModelNotFoundError(err) && END_OF_LIFE_PHRASES.some((phrase) => msg.includes(phrase))) return "definitive";
+  if (!isModelNotFoundError(err)) return null;
+  return MODEL_GONE_PHRASES.some((phrase) => msg.includes(phrase)) ? "probable" : null;
+}
+function isStreamTruncatedError(err) {
+  const msg = (err?.message ?? "").toLowerCase();
+  return msg.includes("stream ended unexpectedly") || msg.includes("no [done], no finish_reason") || msg === "terminated";
+}
+
 // server/src/lib/provider-timeout.ts
 var warned = /* @__PURE__ */ new Set();
 function warnOnce(name, message) {
@@ -77881,12 +78338,35 @@ function safeStringify(value) {
     return "";
   }
 }
+async function readErrorBody(res) {
+  const type = res.headers?.get("content-type");
+  if (res.status !== 403 || !type || type.includes("json")) return res.json().catch(() => ({}));
+  const rawText = await res.text().catch(() => null);
+  if (rawText === null) return {};
+  try {
+    return JSON.parse(rawText);
+  } catch {
+    return { rawText };
+  }
+}
+var FORBIDDEN_REASON_CODE = /model|plan|tier|subscription|region|country|location|quota|limit|content|policy|moderation|waf|captcha|challenge/i;
+function statesForbiddenReason(res, body) {
+  if (res.headers?.get("cf-mitigated")) return true;
+  if (body === null || typeof body !== "object") return true;
+  const type = res.headers?.get("content-type");
+  if (type && !type.includes("json") && Object.keys(body).length === 0) return true;
+  const e2 = body.error;
+  const texts = [body.rawText, e2, e2?.message, e2?.detail, body.message, body.msg, body.detail, body.title, body.errors?.[0]?.message];
+  if (texts.some((t) => typeof t === "string" && !isReasonlessForbiddenText(t))) return true;
+  return [e2?.code, e2?.type, body.code, body.type].some((c) => typeof c === "string" && FORBIDDEN_REASON_CODE.test(c));
+}
 function providerHttpError(res, message, body) {
   const err = new Error(message);
   err.status = res.status;
   err.providerRejection = "upstream";
   const retryAfterMs = parseRetryAfterMs(res.headers?.get("retry-after")) ?? parseStatedRetryMs(body);
   if (retryAfterMs !== void 0) err.retryAfterMs = retryAfterMs;
+  if (res.status === 403 && statesForbiddenReason(res, body)) err.forbiddenReason = true;
   return err;
 }
 function providerRequestError(message, kind) {
@@ -78164,6 +78644,7 @@ function nyckelCredentials(value) {
   return parts ? { client_id: parts[1], client_secret: parts[2], functionId: parts[3] } : null;
 }
 function specialistKeyError(platform, value) {
+  if (platform === "apiverve" && !/^apv_[a-zA-Z0-9_-]{16,128}$/.test(value)) return "Expected an APIVerve apv_ API key";
   if (platform === "cloudinary" && !cloudinaryCredentials(value)) return "Expected cloudinary://API_KEY:API_SECRET@CLOUD_NAME";
   if (platform === "replicavox" && !/^sk_[A-Za-z0-9_-]{16,160}$/.test(value)) return "Expected a personal Replicavox sk_ API key";
   if (platform === "nyckel" && !nyckelCredentials(value)) return "Expected clientId:clientSecret:sentimentFunctionId";
@@ -79707,10 +80188,10 @@ function $constructor(name, initializer3, proto, params) {
     if (initialized) {
       const own2 = Object.getPrototypeOf(inst);
       const ctorProto = inst._zod.constr.prototype;
-      let up65 = own2;
-      while (up65 && up65 !== ctorProto)
-        up65 = Object.getPrototypeOf(up65);
-      const target = up65 ?? own2;
+      let up66 = own2;
+      while (up66 && up66 !== ctorProto)
+        up66 = Object.getPrototypeOf(up66);
+      const target = up66 ?? own2;
       if (!initialized.has(target)) {
         initialized.add(target);
         members(target, protoMembers);
@@ -100412,369 +100893,6 @@ function invalidToolCallReasons(calls, schemas) {
   return reasons;
 }
 
-// server/src/lib/error-classify.ts
-function isRetryableError(err) {
-  const msg = (err.message ?? "").toLowerCase();
-  if (err?.status === 400 && (err?.providerRejection === "upstream" || err?.providerRejection === "request" || err?.providerRejection === "model")) return true;
-  const status = typeof err?.status === "number" ? err.status : 0;
-  if (isMethodNotAllowedError(err)) return true;
-  if (status === 404 || status === 408 || status === 409 || status === 410 || status === 413 || status === 422 || status === 429 || status >= 500) return true;
-  const codeInMessage = status === 0 && /\b(?:404|410|413|429|500|503)\b/.test(msg);
-  return codeInMessage || msg.includes("rate limit") || msg.includes("too many requests") || msg.includes("quota") || msg.includes("resource_exhausted") || msg.includes("aborted") || msg.includes("timeout") || msg.includes("etimedout") || msg.includes("econnrefused") || msg.includes("econnreset") || msg.includes("fetch failed") || msg.includes("unavailable") || msg.includes("degraded") || msg.includes("internal server error") || msg.includes("payload too large") || msg.includes("request body too large") || msg.includes("request entity too large") || msg.includes("content too large") || isContextTooLargeError(err) || msg.includes("not found") || msg.includes("no endpoints found") || msg.includes("gone") || isModelAccessForbiddenError(err) || msg.includes("api error 400") || msg.includes("api error 422") || msg.includes("unprocessable entity") || isPaymentRequiredError(err) || msg.includes("empty completion") || msg.includes("ignored response_format") || msg.includes("truncated json") || msg.includes("in-band provider error") || msg.includes("stream ended unexpectedly") || msg.includes("stream stalled") || msg.includes("no first byte") || msg.includes("unparseable inline tool-call dialect") || msg.includes("invalid tool arguments") || isTransportError(err);
-}
-function isMethodNotAllowedError(err) {
-  if (typeof err?.status === "number" && err.status === 405) return true;
-  if (typeof err?.status === "number" && err.status !== 0) return false;
-  const msg = String(err?.message ?? "");
-  return /(?:api error|status|http)\s*:?\s*405\b/i.test(msg) || /method not allowed/i.test(msg);
-}
-var TRANSPORT_CAUSE_MAX_DEPTH = 5;
-var TRANSPORT_ERROR_CODES = /* @__PURE__ */ new Set([
-  // Node socket-level codes. A dead/refused/unreachable host is transient from
-  // the chain's point of view either way: the next candidate is a DIFFERENT
-  // host, so even a permanently bad one here is worth failing over rather than
-  // 502-ing the caller.
-  "ECONNRESET",
-  "ECONNREFUSED",
-  "ECONNABORTED",
-  "EPIPE",
-  "ETIMEDOUT",
-  "EAI_AGAIN",
-  "ENOTFOUND",
-  "EHOSTUNREACH",
-  "ENETUNREACH",
-  "EADDRNOTAVAIL"
-]);
-var UNDICI_ERROR_CODE_PREFIX = "UND_ERR_";
-var TRANSPORT_MESSAGE_HINTS = [
-  "socket hang up",
-  "premature close",
-  "other side closed",
-  // A socket dropped before the TLS handshake finished — undici's full wording
-  // is "Client network socket disconnected before secure TLS connection was
-  // established". The peer closed the TCP connection mid-handshake; transient.
-  "client network socket disconnected",
-  // The same codes as above, for the links that carry them in text only (an
-  // error stringified across a boundary keeps the code in its message but
-  // loses the `code` property).
-  "econnreset",
-  "econnrefused",
-  "epipe",
-  "etimedout",
-  "eai_again"
-];
-function errorChainLinks(err) {
-  const links = [];
-  const seen = /* @__PURE__ */ new Set();
-  let cur = err;
-  for (let depth = 0; cur != null && depth <= TRANSPORT_CAUSE_MAX_DEPTH; depth++) {
-    if (typeof cur !== "object" && typeof cur !== "function") break;
-    if (seen.has(cur)) break;
-    seen.add(cur);
-    links.push({
-      code: typeof cur.code === "string" ? cur.code : "",
-      message: typeof cur.message === "string" ? cur.message : ""
-    });
-    cur = cur.cause;
-  }
-  return links;
-}
-function isTransportError(err) {
-  if (err == null) return false;
-  if (isClientAbortError(err) || isHedgeAbortError(err)) return false;
-  for (const { code, message } of errorChainLinks(err)) {
-    if (code && (TRANSPORT_ERROR_CODES.has(code) || code.startsWith(UNDICI_ERROR_CODE_PREFIX))) return true;
-    const msg = message.toLowerCase();
-    if (!msg) continue;
-    if (TRANSPORT_MESSAGE_HINTS.some((hint) => msg.includes(hint))) return true;
-    if (msg.trim() === "terminated") return true;
-  }
-  return false;
-}
-var HOST_CONNECTION_ERROR_CODES = /* @__PURE__ */ new Set([
-  "ECONNRESET",
-  "ECONNREFUSED",
-  "ECONNABORTED",
-  "EPIPE",
-  "EAI_AGAIN",
-  "ENOTFOUND",
-  "EHOSTUNREACH",
-  "ENETUNREACH",
-  "EADDRNOTAVAIL",
-  "UND_ERR_SOCKET",
-  "UND_ERR_CONNECT_TIMEOUT",
-  "UND_ERR_CLOSED"
-]);
-var HOST_CONNECTION_MESSAGE_HINTS = [
-  "econnreset",
-  "econnrefused",
-  "enotfound",
-  "eai_again",
-  "ehostunreach",
-  "enetunreach",
-  "socket hang up",
-  "other side closed",
-  "client network socket disconnected"
-];
-function isHostConnectionError(err) {
-  if (err == null) return false;
-  if (typeof err.status === "number" && err.status > 0) return false;
-  if (isClientAbortError(err) || isHedgeAbortError(err)) return false;
-  for (const { code, message } of errorChainLinks(err)) {
-    if (code && HOST_CONNECTION_ERROR_CODES.has(code)) return true;
-    const msg = message.toLowerCase();
-    if (!msg) continue;
-    if (msg === "fetch failed" || msg.startsWith("fetch failed (")) return true;
-    if (HOST_CONNECTION_MESSAGE_HINTS.some((hint) => msg.includes(hint))) return true;
-  }
-  return false;
-}
-function isRateLimitSignal(err) {
-  const status = typeof err?.status === "number" ? err.status : 0;
-  if (status !== 0) return status === 429;
-  const msg = (err?.message ?? "").toLowerCase();
-  return msg.includes("429") || msg.includes("rate limit") || msg.includes("too many requests") || msg.includes("quota") || msg.includes("resource_exhausted");
-}
-var TIMEOUT_ERROR_MARKERS = ["timeout", "stalled", "etimedout", "aborted"];
-function isTimeoutErrorText(message) {
-  const msg = (typeof message === "string" ? message : String(message ?? "")).toLowerCase();
-  return TIMEOUT_ERROR_MARKERS.some((marker2) => msg.includes(marker2));
-}
-function newClientAbortError() {
-  const err = new Error("client disconnected \u2014 upstream request canceled");
-  err.clientAbort = true;
-  return err;
-}
-function isClientAbortError(err) {
-  if (err?.clientAbort === true) return true;
-  if (err?.cause && err.cause.clientAbort === true) return true;
-  const msg = (err?.message ?? "").toLowerCase();
-  return msg.includes("client disconnected");
-}
-function newHedgeAbortError() {
-  const err = new Error("fallback time budget expired \u2014 upstream request canceled");
-  err.hedgeAbort = true;
-  return err;
-}
-function isHedgeAbortError(err) {
-  if (err?.hedgeAbort === true) return true;
-  if (err?.cause && err.cause.hedgeAbort === true) return true;
-  const msg = (err?.message ?? "").toLowerCase();
-  return msg.includes("fallback time budget expired");
-}
-function isAbortLikeError(err) {
-  if (isClientAbortError(err)) return true;
-  const name = err?.name;
-  return name === "AbortError" || name === "TimeoutError" || /\baborted\b/i.test(err?.message ?? "");
-}
-function isKeyAuthError(err) {
-  const status = typeof err?.status === "number" ? err.status : 0;
-  if (status === 401) return true;
-  const msg = (err?.message ?? "").toLowerCase();
-  const keySpecific = msg.includes("api key not valid") || msg.includes("api key expired") || msg.includes("api_key_invalid");
-  if (status === 400) return keySpecific;
-  const keyInvalid = keySpecific || msg.includes("invalid api key") || msg.includes("invalid_api_key") || msg.includes("incorrect api key");
-  if (status === 403) return keyInvalid;
-  if (status !== 0) return false;
-  return keyInvalid || msg.includes("401") || msg.includes("unauthorized") || msg.includes("authentication failed");
-}
-var UPGRADE_UPSELL = /\bupgrade to [^.?!]*?\btoday\b/g;
-function isDailyQuotaExhaustedError(err) {
-  if (err?.dailyQuotaExhausted === true) return true;
-  if (isContextTooLargeError(err)) return false;
-  const msg = (err?.message ?? "").toLowerCase().replace(UPGRADE_UPSELL, "");
-  if (!/daily|per[ -_]?day|\btoday\b/.test(msg)) return false;
-  return /allocation|quota|limit|exhaust|used up/.test(msg);
-}
-function isProviderDegradedError(err) {
-  const msg = (err?.message ?? "").toLowerCase();
-  return msg.includes("degraded");
-}
-var MODEL_SCOPED_OVERLOAD = /\b(?:this|the) model is (?:currently )?(?:experiencing high demand|overloaded)\b/;
-function isModelScopedOverloadError(err) {
-  return typeof err?.status === "number" && err.status >= 500 && MODEL_SCOPED_OVERLOAD.test((err?.message ?? "").toLowerCase());
-}
-function isProviderLevelError(err) {
-  if (err?.skipModelForRequest === true) return false;
-  const status = typeof err?.status === "number" ? err.status : 0;
-  if (status >= 500) return !isModelScopedOverloadError(err);
-  if (isProviderDegradedError(err)) return true;
-  if (status !== 0) return false;
-  const msg = (err?.message ?? "").toLowerCase();
-  return isTimeoutErrorText(msg) || msg.includes("econnrefused") || msg.includes("econnreset") || msg.includes("fetch failed");
-}
-function isProviderMomentFailure(err) {
-  if (isClientAbortError(err) || isHedgeAbortError(err)) return false;
-  if (err?.skipModelForRequest === true) return false;
-  const status = typeof err?.status === "number" ? err.status : 0;
-  if (status === 429 || status >= 500) return true;
-  if (isProviderDegradedError(err)) return true;
-  if (isTransportError(err)) return true;
-  if (isStreamTruncatedError(err)) return true;
-  const msg = (err?.message ?? "").toLowerCase();
-  if (isTimeoutErrorText(msg)) return true;
-  if (status === 0 && (msg.includes("rate limit") || msg.includes("too many requests"))) return true;
-  return false;
-}
-var CLASSIFICATION_RELAY_PLATFORMS = /* @__PURE__ */ new Set(["kilo"]);
-var IN_BAND_QUOTA_NOTICE = /^(?:sorry[\s,.!:;-]*)?(?:to prevent abuse of free resources|accounts that have not been recharged)\b/i;
-var IN_BAND_QUOTA_NOTICE_MAX_LEN = 600;
-function isInBandQuotaNotice(text) {
-  const t = (typeof text === "string" ? text : "").trim();
-  if (t.length === 0 || t.length > IN_BAND_QUOTA_NOTICE_MAX_LEN) return false;
-  return IN_BAND_QUOTA_NOTICE.test(t);
-}
-function isUpstreamClassificationOutput(text, platform) {
-  if (isInBandQuotaNotice(text)) return true;
-  if (!platform || !CLASSIFICATION_RELAY_PLATFORMS.has(platform.toLowerCase())) return false;
-  const t = (typeof text === "string" ? text : "").trim().toLowerCase();
-  return t === "safe" || t === "unsafe";
-}
-function isProviderBadRequestError(err) {
-  if (isProviderDegradedError(err)) return false;
-  const status = typeof err?.status === "number" ? err.status : 0;
-  const msg = (err?.message ?? "").toLowerCase();
-  if (status === 400) return err?.providerRejection === "upstream" || err?.providerRejection === "request" || msg.includes("api error 400");
-  if (status === 422) return msg.includes("api error 422") || msg.includes("unprocessable entity");
-  if (status !== 0) return false;
-  return msg.includes("api error 400") || msg.includes("api error 422") || msg.includes("unprocessable entity");
-}
-function isContextTooLargeError(err) {
-  if (err?.status === 413) return true;
-  if (typeof err?.code === "string" && err.code.toLowerCase() === "context_length_exceeded") return true;
-  const msg = (err?.message ?? "").toLowerCase();
-  return msg.includes("context_length_exceeded") || msg.includes("contextwindowexceeded") || msg.includes("maximum context length") || msg.includes("context length exceeded") || /exceeds[^.]*context (length|window|size)/.test(msg) || msg.includes("prompt is too long") || msg.includes("input is too long") || /input token count[^.]*exceeds/.test(msg) || /input[^.]*longer than (the )?(max|maximum)/.test(msg) || msg.includes("exceeds the maximum number of tokens") || msg.includes("request too large") || msg.includes("request is too large") || msg.includes("payload too large") || msg.includes("request entity too large") || msg.includes("request body too large") || msg.includes("content too large") || msg.includes("exceeds max length") || msg.includes("api error 413");
-}
-var BYTE_SIZE_AMOUNT = /\b\d[\d,.]*\s*(?:bytes?|[kmg]i?b)\b/i;
-var BODY_SIZE_WORDING = /request body|body (?:size|exceeds)|payload|request entity|content too large/i;
-function isBodySizeLimitMessage(message) {
-  const msg = typeof message === "string" ? message : "";
-  if (/token|context/i.test(msg)) return false;
-  return BYTE_SIZE_AMOUNT.test(msg) || BODY_SIZE_WORDING.test(msg);
-}
-function isBodySizeLimitError(err) {
-  return isContextTooLargeError(err) && isBodySizeLimitMessage(err?.message);
-}
-var STATED_STATUS = /\bapi error (\d{3})\b|\(http (\d{3})\)/;
-var STANDALONE_402 = /(?<![\w.])402(?![\w.])/;
-function isPaymentRequiredError(err) {
-  const msg = String(err?.message ?? "").toLowerCase();
-  if (msg.includes("payment required") || msg.includes("insufficient_quota") || msg.includes("insufficient credit") || msg.includes("insufficient balance") || msg.includes("insufficient user quota") || msg.includes("\u4F59\u989D\u4E0D\u8DB3")) return true;
-  const stated = msg.match(STATED_STATUS);
-  const status = typeof err?.status === "number" ? err.status : Number(stated?.[1] ?? stated?.[2]);
-  if (Number.isFinite(status)) return status === 402;
-  return STANDALONE_402.test(msg);
-}
-var MODEL_ID_DOES_NOT_EXIST = /\bmodel\b\s+['"`]?[^\s'"`]{1,200}['"`]?\s+(?:does\s+not|doesn't)\s+exist\b/;
-function isModelNotFoundError(err) {
-  if (err?.status === 404 || err?.status === 410) return true;
-  const msg = (err?.message ?? "").toLowerCase();
-  let status = typeof err?.status === "number" ? err.status : 0;
-  if (status === 0) {
-    const stated = msg.match(STATED_STATUS);
-    if (stated) status = Number(stated[1] ?? stated[2]);
-  }
-  if (status === 404 || status === 410) return true;
-  if (status !== 0 && (status < 400 || status >= 500 || status === 429)) return false;
-  return status === 0 && /\b(?:404|410)\b/.test(msg) || msg.includes("not found") || msg.includes("no endpoints found") || msg.includes("no model found") || msg.includes("model not found") || msg.includes("unknown model") || msg.includes("model does not exist") || msg.includes("no such model") || MODEL_ID_DOES_NOT_EXIST.test(msg) || msg.includes("not supported for chat completions") || err?.status === 400 && err?.providerRejection === "model";
-}
-var SUSPENDED_SUBJECT = String.raw`(?:plan|account|subscription|organi[sz]ation|org|(?:api[ _-]?)?key|consumer(?:\s+['"\x60][^'"\x60\s]{1,200}['"\x60])?)`;
-var SUSPENDED_ANY = new RegExp(
-  String.raw`\b${SUSPENDED_SUBJECT}\s+(?:is|has\s+been|was)\s+(?:temporarily\s+|permanently\s+)?(?:disabled|suspended|banned|deactivated)\b` + String.raw`|\bapi[ _-]?key\s+(?:suspended|banned|deactivated)\b`
-);
-var SUSPENDED_STRONG = new RegExp(
-  String.raw`\b${SUSPENDED_SUBJECT}\s+has\s+been\s+(?:temporarily\s+|permanently\s+)?(?:disabled|suspended|banned|deactivated|restricted|terminated)\b`
-);
-var SUSPENDED_CODES = /\b(?:consumer_suspended|organization_restricted|account_deactivated|account_suspended)\b/;
-function isAccountSuspendedError(err) {
-  let status = typeof err?.status === "number" ? err.status : 0;
-  const msg = String(err?.message ?? "").toLowerCase();
-  if (status === 0) {
-    const stated = msg.match(STATED_STATUS);
-    if (stated) status = Number(stated[1] ?? stated[2]);
-    else if (msg.includes("403")) status = 403;
-  }
-  if (status === 403) {
-    return SUSPENDED_ANY.test(msg) || SUSPENDED_STRONG.test(msg) || SUSPENDED_CODES.test(msg) || msg.includes("due to abuse");
-  }
-  if (status === 400) return SUSPENDED_STRONG.test(msg) || SUSPENDED_CODES.test(msg);
-  return false;
-}
-function isKeyScopedFailure(err) {
-  return isPaymentRequiredError(err) || isAccountSuspendedError(err) || isKeyAuthError(err) || isAccountScopedModelNotFound(err);
-}
-var ACCOUNT_SCOPED_MODEL_ACCESS = /\bavailable (?:to|for) new (?:users|projects|accounts|customers)\b|\brequires prior\b.{0,80}?\busage\b/;
-function isAccountScopedModelNotFound(err) {
-  return isModelNotFoundError(err) && ACCOUNT_SCOPED_MODEL_ACCESS.test(String(err?.message ?? "").toLowerCase());
-}
-var STANDALONE_403 = /(?<![\w.])403(?![\w.])/;
-function isModelAccessForbiddenError(err) {
-  let status = typeof err?.status === "number" ? err.status : 0;
-  if (status === 403) return true;
-  if (status !== 0 && status !== 400 && status !== 401) return false;
-  const msg = (err?.message ?? "").toLowerCase();
-  if (status === 0) {
-    const stated = msg.match(STATED_STATUS);
-    if (stated) {
-      status = Number(stated[1] ?? stated[2]);
-      if (status === 403) return true;
-      if (status !== 400 && status !== 401) return false;
-    } else if (STANDALONE_403.test(msg)) {
-      return true;
-    }
-  }
-  if (msg.includes("forbidden")) return true;
-  return MODEL_ACCESS_DENIED_PHRASES.some((phrase) => msg.includes(phrase));
-}
-var MODEL_ACCESS_DENIED_PHRASES = [
-  "not allowed to access",
-  "not allowed to use",
-  "not authorized to access",
-  "not authorized to use",
-  "unauthorized to access",
-  "not permitted to access",
-  "not permitted to use",
-  "do not have access to",
-  "does not have access to",
-  "no access to model",
-  "no access to this model",
-  "model access denied",
-  "access to this model is restricted",
-  // Plan/subscription gates the provider words as a limit rather than a denial.
-  "action plan limited"
-];
-var END_OF_LIFE_PHRASES = [
-  "end of life",
-  "end-of-life",
-  "has been retired",
-  "has been decommissioned",
-  "has been sunset"
-];
-var MODEL_GONE_PHRASES = [
-  "no longer available",
-  "no longer offered",
-  "no longer supported",
-  "has been removed",
-  "was removed",
-  "has been discontinued",
-  "has been deprecated",
-  "is deprecated"
-];
-function modelRetirementSignal(err) {
-  const msg = (err?.message ?? "").toLowerCase();
-  const status = typeof err?.status === "number" ? err.status : 0;
-  const gone = status === 410 || /\berror 410\b/.test(msg) || /\b410 gone\b/.test(msg);
-  if (gone) return "definitive";
-  if (isAccountScopedModelNotFound(err)) return null;
-  if (isModelNotFoundError(err) && END_OF_LIFE_PHRASES.some((phrase) => msg.includes(phrase))) return "definitive";
-  if (!isModelNotFoundError(err)) return null;
-  return MODEL_GONE_PHRASES.some((phrase) => msg.includes(phrase)) ? "probable" : null;
-}
-function isStreamTruncatedError(err) {
-  const msg = (err?.message ?? "").toLowerCase();
-  return msg.includes("stream ended unexpectedly") || msg.includes("no [done], no finish_reason") || msg === "terminated";
-}
-
 // server/src/lib/credential.ts
 var NO_KEY_SENTINEL = "no-key";
 function isAnonymousCredential(apiKey) {
@@ -100807,6 +100925,16 @@ function isOpencodeEndpoint(baseUrl) {
     return false;
   }
   return OPENCODE_HOST_SUFFIXES.some((d) => host2 === d || host2.endsWith(`.${d}`));
+}
+var NOUS_HOST_SUFFIXES = ["nousresearch.com"];
+function isNousEndpoint(baseUrl) {
+  let host2;
+  try {
+    host2 = new URL(baseUrl).hostname.toLowerCase();
+  } catch {
+    return false;
+  }
+  return NOUS_HOST_SUFFIXES.some((d) => host2 === d || host2.endsWith(`.${d}`));
 }
 var ANTHROPIC_HOSTS = ["api.anthropic.com"];
 var ANTHROPIC_API_VERSION = "2023-06-01";
@@ -100982,12 +101110,21 @@ var OpenAICompatProvider = class _OpenAICompatProvider extends BaseProvider {
    * at error.message, but NVIDIA NIM answers RFC7807-style ({"title": ...,
    * "detail": "Function id '...': DEGRADED function cannot be invoked"}) — the
    * old error.message-only read collapsed that to "Bad Request", so neither the
-   * logs nor the error classifier could ever see the DEGRADED marker (#522). */
+   * logs nor the error classifier could ever see the DEGRADED marker (#522).
+   *
+   * Nous answers at neither place: it puts the reason at the body's top level
+   * ({"status":400,"message":"... Additional info: missing tags"}), so a body
+   * that is not OpenAI-shaped still has to be read. Without it the whole class
+   * of Nous request-shape rejections reached the operator as
+   * "Nous API error 400: Bad Request" — the one string that says what to fix
+   * was the one dropped (#2598). */
   upstreamErrorText(errBody, res) {
     const e2 = errBody;
     if (typeof e2?.error?.message === "string" && e2.error.message) return e2.error.message;
     if (typeof e2?.detail === "string" && e2.detail) return e2.detail;
     if (typeof e2?.title === "string" && e2.title) return e2.title;
+    if (typeof e2?.message === "string" && e2.message) return e2.message;
+    if (typeof e2?.msg === "string" && e2.msg) return e2.msg;
     return res.statusText;
   }
   /** Anonymous access sends NO Authorization header: keyless providers
@@ -101001,12 +101138,20 @@ var OpenAICompatProvider = class _OpenAICompatProvider extends BaseProvider {
   authHeader(apiKey) {
     return bearerAuthHeader(apiKey);
   }
+  /** Body fields the endpoint requires for request attribution. Nous rejects any
+   * chat completion without a `user=<tag>` entry in `tags` (#2598), so its free
+   * models were a guaranteed 400 through this adapter. The tag is harmless where
+   * the upstream ignores it. Empty for every other endpoint.
+   *
+   * Typed `unknown` rather than `string`: `tags` is an array, and `stop`/`tools`
+   * in the same body are arrays too. */
+  requestIdentity(_options) {
+    if (!isNousEndpoint(this.baseUrl)) return {};
+    return { tags: [`user=${process.env.NOUS_USER_TAG?.trim() || "freellmapi"}`] };
+  }
   /** Requesty's Leanstral route rejects greedy sampling when temperature=0.
    * Omitting that value and supplying a neutral top_p keeps the caller's intent
    * deterministic enough while using the provider's supported sampling path. */
-  requestIdentity(_options) {
-    return {};
-  }
   samplingForModel(modelId, options) {
     if (this.platform === "requesty" && modelId === "mistral/leanstral-1-5" && options?.temperature === 0) {
       return { temperature: void 0, topP: options.top_p ?? 1 };
@@ -101130,7 +101275,7 @@ var OpenAICompatProvider = class _OpenAICompatProvider extends BaseProvider {
       endpoint: "chat/completions"
     });
     if (!res.ok) {
-      const err = await res.json().catch(() => ({}));
+      const err = await readErrorBody(res);
       const rescued = this.rescueFailedGeneration(err, options);
       if (rescued) {
         console.log(`[${this.name}] Rescued ${rescued.length} inline tool call(s) from a ${res.status} tool_use_failed (#264)`);
@@ -101242,7 +101387,7 @@ var OpenAICompatProvider = class _OpenAICompatProvider extends BaseProvider {
       endpoint: "chat/completions"
     });
     if (!res.ok) {
-      const err = await res.json().catch(() => ({}));
+      const err = await readErrorBody(res);
       const rescued = this.rescueFailedGeneration(err, options);
       if (rescued) {
         console.log(`[${this.name}] Rescued ${rescued.length} inline tool call(s) from a ${res.status} tool_use_failed (stream, #264)`);
@@ -101437,7 +101582,7 @@ function normalizeChoices(data) {
     }
     extractThinkFromMessage(msg);
     const hasToolCalls = Array.isArray(msg.tool_calls) && msg.tool_calls.length > 0;
-    if (!hasToolCalls && (msg.content === "" || msg.content == null)) {
+    if (!hasToolCalls && choice.finish_reason !== "length" && (msg.content === "" || msg.content == null)) {
       const fold = typeof msg.reasoning_content === "string" && msg.reasoning_content.length > 0 ? msg.reasoning_content : typeof msg.reasoning === "string" && msg.reasoning.length > 0 ? msg.reasoning : null;
       if (fold !== null) msg.content = fold;
     }
@@ -101901,18 +102046,26 @@ function leaseMaxAgeMs(platform) {
 }
 function pruneLeases(now) {
   if (leases.size === 0) return;
+  let freed;
   for (const [id, lease] of leases) {
-    if (now - lease.createdAt > leaseMaxAgeMs(lease.platform)) leases.delete(id);
+    if (now - lease.createdAt <= leaseMaxAgeMs(lease.platform)) continue;
+    const waiter = lease.waiting;
+    if (waiter) {
+      dequeueWaiter(id, waiter.queue);
+      waiter.resolve(false);
+    }
+    if (lease.heldSlot) (freed ??= []).push(`${lease.platform}\0${lease.keyId}`);
+    leases.delete(id);
+  }
+  if (freed) {
+    for (const pair of new Set(freed)) {
+      const [platform, keyId] = pair.split("\0");
+      handSlotToNextWaiter(platform, Number(keyId));
+    }
   }
 }
-function getKeyConcurrencyLimit(platform) {
-  const raw = process.env[`MAX_CONCURRENT_REQUESTS_PER_KEY_${platform.toUpperCase()}`] ?? process.env.MAX_CONCURRENT_REQUESTS_PER_KEY;
-  if (raw !== void 0 && raw.trim() !== "") {
-    const n2 = Number(raw);
-    if (Number.isInteger(n2) && n2 > 0) return n2;
-  }
-  return null;
-}
+var MAX_CONCURRENCY_PER_KEY_LIMIT = 1e3;
+var MAX_KEY_CONCURRENCY_WAIT_MS = 3e4;
 function inFlightForKey(platform, keyId, now = Date.now()) {
   pruneLeases(now);
   let count = 0;
@@ -101921,19 +102074,152 @@ function inFlightForKey(platform, keyId, now = Date.now()) {
   }
   return count;
 }
+var MAX_CONCURRENCY_KEY = "routing_max_concurrency_per_key";
+function platformConcurrencyKey(platform) {
+  return `routing_max_concurrency_per_key_${platform.toLowerCase()}`;
+}
+function readStoredConcurrencyLimit(key) {
+  let raw;
+  try {
+    raw = getSetting(key);
+  } catch {
+    return void 0;
+  }
+  if (raw === void 0 || raw.trim() === "") return void 0;
+  const n2 = Number(raw);
+  if (!Number.isInteger(n2) || n2 < 0 || n2 > MAX_CONCURRENCY_PER_KEY_LIMIT) return void 0;
+  return n2;
+}
+function readEnvConcurrencyLimit(name) {
+  const raw = process.env[name];
+  if (raw === void 0 || raw.trim() === "") return null;
+  const n2 = Number(raw);
+  return Number.isInteger(n2) && n2 >= 1 && n2 <= MAX_CONCURRENCY_PER_KEY_LIMIT ? n2 : null;
+}
+function getKeyConcurrencyPerKey(platform) {
+  const forProvider = readStoredConcurrencyLimit(platformConcurrencyKey(platform));
+  if (forProvider !== void 0) return forProvider === 0 ? null : forProvider;
+  const global2 = readStoredConcurrencyLimit(MAX_CONCURRENCY_KEY);
+  if (global2 !== void 0) return global2 === 0 ? null : global2;
+  return readEnvConcurrencyLimit(`MAX_CONCURRENT_REQUESTS_PER_KEY_${platform.toUpperCase()}`) ?? readEnvConcurrencyLimit("MAX_CONCURRENT_REQUESTS_PER_KEY");
+}
+function heldSlotsForKey(platform, keyId, now) {
+  pruneLeases(now);
+  let count = 0;
+  for (const lease of leases.values()) {
+    if (lease.heldSlot && lease.platform === platform && lease.keyId === keyId) count++;
+  }
+  return count;
+}
+var slotQueues = /* @__PURE__ */ new Map();
+var slotQueueKey = (platform, keyId) => `${platform}:${keyId}`;
 function canUseKeyConcurrency(platform, keyId, now = Date.now()) {
-  const limit = getKeyConcurrencyLimit(platform);
+  const limit = getKeyConcurrencyPerKey(platform);
   if (limit === null) return true;
-  return inFlightForKey(platform, keyId, now) < limit;
+  return heldSlotsForKey(platform, keyId, now) < limit;
+}
+function queueForKeyConcurrency(leaseId, platform, keyId) {
+  const limit = getKeyConcurrencyPerKey(platform);
+  if (limit === null) return void 0;
+  if (heldSlotsForKey(platform, keyId, Date.now()) < limit) {
+    const lease = leases.get(leaseId);
+    if (lease) lease.heldSlot = true;
+    return void 0;
+  }
+  return (timeoutMs) => waitForKeyConcurrency(leaseId, platform, keyId, timeoutMs);
+}
+function waitForKeyConcurrency(leaseId, platform, keyId, timeoutMs) {
+  const lease = leases.get(leaseId);
+  if (lease === void 0) return Promise.resolve(false);
+  if (lease.waiting) return lease.waiting.promise;
+  const limit = getKeyConcurrencyPerKey(platform);
+  if (limit === null) {
+    return Promise.resolve(true);
+  }
+  if (timeoutMs <= 0) return Promise.resolve(false);
+  const budget = Math.min(timeoutMs, MAX_KEY_CONCURRENCY_WAIT_MS);
+  if (heldSlotsForKey(platform, keyId, Date.now()) < limit) {
+    lease.heldSlot = true;
+    return Promise.resolve(true);
+  }
+  const queueId = slotQueueKey(platform, keyId);
+  let queue = slotQueues.get(queueId);
+  if (!queue) {
+    queue = [];
+    slotQueues.set(queueId, queue);
+  }
+  let resolveWait = () => {
+  };
+  const promise2 = new Promise((resolve) => {
+    resolveWait = resolve;
+  });
+  let settled = false;
+  const waiter = { queue: queueId, resolve: settle2, promise: promise2 };
+  const queuedLease = lease;
+  function settle2(granted) {
+    if (settled) return;
+    settled = true;
+    if (waiter.timer) clearTimeout(waiter.timer);
+    queuedLease.waiting = void 0;
+    if (granted) queuedLease.heldSlot = true;
+    resolveWait(granted);
+  }
+  lease.waiting = waiter;
+  queue.push(leaseId);
+  waiter.timer = setTimeout(() => {
+    dequeueWaiter(leaseId, queueId);
+    settle2(false);
+  }, budget);
+  if (typeof waiter.timer.unref === "function") waiter.timer.unref();
+  return promise2;
+}
+function dequeueWaiter(leaseId, queueId) {
+  const queue = slotQueues.get(queueId);
+  if (!queue) return;
+  const idx = queue.indexOf(leaseId);
+  if (idx >= 0) queue.splice(idx, 1);
+  if (queue.length === 0) slotQueues.delete(queueId);
+}
+function handSlotToNextWaiter(platform, keyId) {
+  const queueId = slotQueueKey(platform, keyId);
+  const queue = slotQueues.get(queueId);
+  if (!queue || queue.length === 0) return;
+  const limit = getKeyConcurrencyPerKey(platform);
+  if (limit === null) return;
+  if (heldSlotsForKey(platform, keyId, Date.now()) >= limit) return;
+  const leaseId = queue[0];
+  const lease = leases.get(leaseId);
+  dequeueWaiter(leaseId, queueId);
+  if (lease === void 0) {
+    handSlotToNextWaiter(platform, keyId);
+    return;
+  }
+  const waiter = lease.waiting;
+  if (waiter) {
+    lease.waiting = void 0;
+    waiter.resolve(true);
+  } else {
+    lease.heldSlot = true;
+  }
 }
 function acquireLease(platform, modelId, keyId, tokens, now = Date.now()) {
   pruneLeases(now);
   const id = nextLeaseId++;
-  leases.set(id, { platform, modelId, keyId, tokens, createdAt: now });
+  leases.set(id, { platform, modelId, keyId, tokens, createdAt: now, heldSlot: false });
   return id;
 }
 function releaseLease(leaseId) {
+  const lease = leases.get(leaseId);
+  if (lease === void 0) return;
+  const waiter = lease.waiting;
+  lease.waiting = void 0;
+  if (waiter) {
+    dequeueWaiter(leaseId, waiter.queue);
+    waiter.resolve(false);
+  }
+  const heldSlot = lease.heldSlot;
   leases.delete(leaseId);
+  if (heldSlot) handSlotToNextWaiter(lease.platform, lease.keyId);
 }
 function provisionalRequests(platform, modelId, keyId, now) {
   pruneLeases(now);
@@ -102171,7 +102457,23 @@ var DEFAULT_PROVIDER_MINUTE_REQUEST_CAPS = {
   // (apinex.bond/api/public/rate-limits `rpmFree`), not 5 per model.
   apinex: 5
 };
-function getProviderDailyRequestCap(platform) {
+function readKeyDailyCap(keyId, column) {
+  return withDb((db2) => {
+    try {
+      const row = db2.prepare(`SELECT ${column} AS cap FROM api_keys WHERE id = ?`).get(keyId);
+      if (!row) return void 0;
+      if (!Number.isFinite(row.cap) || row.cap <= 0) return void 0;
+      return row.cap;
+    } catch {
+      return void 0;
+    }
+  });
+}
+function getProviderDailyRequestCap(platform, keyId) {
+  if (keyId != null) {
+    const override = readKeyDailyCap(keyId, "daily_request_cap");
+    if (override !== void 0) return override;
+  }
   const raw = process.env[`PROVIDER_DAILY_REQUEST_CAP_${platform.toUpperCase()}`];
   if (raw !== void 0 && raw.trim() !== "") {
     const n2 = Number(raw);
@@ -102187,7 +102489,11 @@ function getProviderMinuteRequestCap(platform) {
   }
   return DEFAULT_PROVIDER_MINUTE_REQUEST_CAPS[platform] ?? null;
 }
-function getProviderDailyTokenCap(platform) {
+function getProviderDailyTokenCap(platform, keyId) {
+  if (keyId != null) {
+    const override = readKeyDailyCap(keyId, "daily_token_cap");
+    if (override !== void 0) return override;
+  }
   const raw = process.env[`PROVIDER_DAILY_TOKEN_CAP_${platform.toUpperCase()}`];
   if (raw !== void 0 && raw.trim() !== "") {
     const n2 = Number(raw);
@@ -102221,7 +102527,7 @@ function providerDailyRequestCount(platform, keyId, now = Date.now()) {
   return total;
 }
 function canUseProvider(platform, keyId, now = Date.now()) {
-  const cap = getProviderDailyRequestCap(platform);
+  const cap = getProviderDailyRequestCap(platform, keyId);
   if (cap === null) return true;
   const used = providerDailyRequestCount(platform, keyId, now) + provisionalProviderRequests(platform, keyId, now);
   return used < cap;
@@ -102266,15 +102572,15 @@ function getProviderTokenMultiplier(platform, modelId, dailyCap) {
     return multiplierFromQuotaRow(row, dailyCap);
   }) ?? 1;
 }
-function providerBilledTokens(platform, modelId, rawTokens) {
+function providerBilledTokens(platform, modelId, rawTokens, dailyCap) {
   if (rawTokens <= 0) return 0;
-  const dailyCap = getProviderDailyTokenCap(platform);
-  if (dailyCap === null) return rawTokens;
-  const multiplier = getProviderTokenMultiplier(platform, modelId, dailyCap);
+  const cap = dailyCap === void 0 ? getProviderDailyTokenCap(platform) : dailyCap;
+  if (cap === null) return rawTokens;
+  const multiplier = getProviderTokenMultiplier(platform, modelId, cap);
   return Math.ceil(rawTokens * multiplier);
 }
 function sumPersistedProviderTokens(platform, keyId, windowMs, now) {
-  const dailyCap = getProviderDailyTokenCap(platform);
+  const dailyCap = getProviderDailyTokenCap(platform, keyId);
   if (dailyCap === null) return 0;
   return withDb((db2) => {
     const rows = db2.prepare(`
@@ -102298,21 +102604,22 @@ function providerDailyTokenCount(platform, keyId, now = Date.now()) {
   const windowMs = msSinceUtcMidnight(now);
   const persisted = sumPersistedProviderTokens(platform, keyId, windowMs, now);
   if (persisted !== void 0) return persisted;
+  const cap = getProviderDailyTokenCap(platform, keyId);
   let total = 0;
   const suffix = `:${keyId}:tpd`;
   for (const [key, w] of windows) {
     if (!key.startsWith(`${platform}:`) || !key.endsWith(suffix)) continue;
     const modelId = key.slice(platform.length + 1, -suffix.length);
     const raw = w.tokenTimestamps.filter((t) => t.ts > now - windowMs).reduce((sum, t) => sum + t.tokens, 0);
-    total += providerBilledTokens(platform, modelId, raw);
+    total += providerBilledTokens(platform, modelId, raw, cap);
   }
   return total;
 }
 function canUseProviderTokens(platform, keyId, modelId, estimatedTokens, now = Date.now()) {
-  const cap = getProviderDailyTokenCap(platform);
+  const cap = getProviderDailyTokenCap(platform, keyId);
   if (cap === null) return true;
-  const used = providerDailyTokenCount(platform, keyId, now) + providerBilledTokens(platform, modelId, provisionalProviderTokens(platform, keyId, now));
-  return used + providerBilledTokens(platform, modelId, estimatedTokens) <= cap;
+  const used = providerDailyTokenCount(platform, keyId, now) + providerBilledTokens(platform, modelId, provisionalProviderTokens(platform, keyId, now), cap);
+  return used + providerBilledTokens(platform, modelId, estimatedTokens, cap) <= cap;
 }
 function pushMemoryRequest(key, windowMs, now) {
   const w = getWindow(key);
@@ -102353,6 +102660,49 @@ var COOLDOWN_DURATIONS = [
   DAY
   // 4th and beyond
 ];
+function getMaxConcurrencyPerKey(platform) {
+  const key = platform ? platformConcurrencyKey(platform) : MAX_CONCURRENCY_KEY;
+  let raw;
+  try {
+    raw = getSetting(key);
+  } catch {
+    return null;
+  }
+  if (raw === void 0 || raw.trim() === "") return null;
+  const n2 = Number(raw);
+  if (!Number.isInteger(n2) || n2 < 0 || n2 > MAX_CONCURRENCY_PER_KEY_LIMIT) return null;
+  return n2;
+}
+function listMaxConcurrencyPerKeyOverrides() {
+  const prefix = `${MAX_CONCURRENCY_KEY}_`;
+  const pattern = `${prefix.replace(/_/g, "\\_")}%`;
+  let rows;
+  try {
+    rows = getDb().prepare("SELECT key, value FROM settings WHERE key LIKE ? ESCAPE '\\'").all(pattern);
+  } catch {
+    return {};
+  }
+  const overrides = {};
+  for (const row of rows) {
+    const platform = row.key.slice(prefix.length);
+    if (!platform) continue;
+    const n2 = Number(row.value);
+    if (Number.isInteger(n2) && n2 >= 0 && n2 <= MAX_CONCURRENCY_PER_KEY_LIMIT) overrides[platform] = n2;
+  }
+  return overrides;
+}
+function setMaxConcurrencyPerKey(value, platform) {
+  const db2 = getDb();
+  const key = platform ? platformConcurrencyKey(platform) : MAX_CONCURRENCY_KEY;
+  if (value === null) {
+    db2.prepare("DELETE FROM settings WHERE key = ?").run(key);
+    return;
+  }
+  if (!Number.isInteger(value) || value < 0 || value > MAX_CONCURRENCY_PER_KEY_LIMIT) {
+    throw new Error(`max concurrency per key must be an integer between 0 and ${MAX_CONCURRENCY_PER_KEY_LIMIT}`);
+  }
+  setSetting(key, String(value));
+}
 var COOLDOWN_CEILING_KEY = "routing_cooldown_ceiling_ms";
 var MIN_COOLDOWN_CEILING_MS = MINUTE;
 var MAX_COOLDOWN_CEILING_MS = DAY;
@@ -102785,7 +103135,10 @@ var CONTEXT_WINDOW_PATTERNS = [
   // Anthropic: "prompt is too long: 210000 tokens > 200000 maximum"
   /prompt is too long:\s*[\d,]+\s*tokens\s*>\s*([\d,]+)\s*maximum/i,
   // Google: "exceeds the maximum number of tokens allowed (1048576)"
-  /exceeds the maximum number of tokens allowed\s*\(([\d,]+)\)/i
+  /exceeds the maximum number of tokens allowed\s*\(([\d,]+)\)/i,
+  // A relay's free tier (#2520): "too long for a free model (limit 8000 input
+  // tokens)". Never followed by "per minute": that is a throughput limit.
+  INPUT_TOKEN_CAP
 ];
 var MIN_LEARNED_CONTEXT_WINDOW = 1024;
 var UNKNOWN_WINDOW_FRACTION = 0.9;
@@ -102862,6 +103215,7 @@ function benchCloudflareAccountId(account, durationMs, source) {
 
 // server/src/services/cloudflare-neurons.ts
 var DEFAULT_CLOUDFLARE_DAILY_NEURON_CAP = 9e3;
+var FLUX_2_DEV_STEPS = 25;
 var NEURONS_PER_USD = 1e3 / 0.011;
 var CLOUDFLARE_PRICES = {
   "@cf/ai4bharat/indictrans2-en-indic-1B": { inputPerM: 0.342, outputPerM: 0.342 },
@@ -102871,6 +103225,15 @@ var CLOUDFLARE_PRICES = {
   "@cf/baai/bge-m3": { inputPerM: 0.0118 },
   "@cf/baai/bge-reranker-base": { inputPerM: 311e-5 },
   "@cf/baai/bge-small-en-v1.5": { inputPerM: 0.0202 },
+  // FLUX prices are from the Workers AI pricing page (2026-12-14). Per-step
+  // prices are multiplied out here by the step count each call runs with.
+  "@cf/black-forest-labs/flux-1-schnell": { perTile: 528e-7, perRequest: 4 * 1056e-7 },
+  // sends no steps; default 4
+  // FLUX.2 dev's default step count is undocumented, so the adapter sends this one.
+  "@cf/black-forest-labs/flux-2-dev": { perTile: FLUX_2_DEV_STEPS * 41e-5, perInputImage: FLUX_2_DEV_STEPS * 21e-5 },
+  "@cf/black-forest-labs/flux-2-klein-4b": { perTile: 287e-6, perInputImage: 59e-6 },
+  // $0.015 for the first megapixel, $0.002 for each one after it.
+  "@cf/black-forest-labs/flux-2-klein-9b": { perRequest: 0.013, perMegapixel: 2e-3, perInputImage: 2e-3 },
   "@cf/bytedance/stable-diffusion-xl-lightning": { perStep: 0 },
   "@cf/cloudflare/clairic": { inputPerM: 0.1 },
   "@cf/cloudflare/clef": { inputPerM: 0.24 },
@@ -102939,6 +103302,8 @@ function neuronsFor(modelId, usage2) {
   usd += price.perRequest ?? 0;
   if (price.perStep !== void 0) usd += (usage2.steps ?? DEFAULT_IMAGE_STEPS) * price.perStep;
   if (price.perTile !== void 0) usd += (usage2.tiles ?? DEFAULT_IMAGE_TILES) * price.perTile;
+  if (price.perMegapixel !== void 0) usd += Math.ceil((usage2.tiles ?? DEFAULT_IMAGE_TILES) / 4) * price.perMegapixel;
+  usd += n(usage2.inputImages) * (price.perInputImage ?? 0);
   if (price.perAudioMinute !== void 0) usd += (usage2.audioMinutes ?? DEFAULT_AUDIO_MINUTES) * price.perAudioMinute;
   if (price.per1kChars !== void 0) usd += n(usage2.characters) / 1e3 * price.per1kChars;
   return usd * NEURONS_PER_USD;
@@ -103088,7 +103453,7 @@ function startCloudflareCall(apiKey, modelId, estimate, now = Date.now()) {
   if (cap !== null) {
     maybeRefreshRemote(apiKey, account, now);
     const used = cloudflareNeuronsUsedToday(account, now);
-    const smallestNeurons = neuronsFor(modelId, smallest);
+    const smallestNeurons = Math.min(neuronsFor(modelId, smallest), UNKNOWN_CALL_NEURONS);
     const committed = Math.max(
       localNeuronsToday(account, now) - (inFlight.get(`${day}|${account}`) ?? 0),
       remoteNeuronsToday(account, now) ?? 0
@@ -106748,6 +107113,7 @@ register(new RimeProvider());
 register(new SpeechFlowProvider());
 register(new SpecialistProvider("cloudinary", "Cloudinary"));
 register(new SpecialistProvider("nyckel", "Nyckel"));
+register(new SpecialistProvider("apiverve", "APIVerve"));
 register(new SpecialistProvider("replicavox", "Replicavox"));
 register(new SttAiProvider());
 register(new MeldportProvider());
@@ -106798,11 +107164,6 @@ register(new OpenAICompatProvider({
   baseUrl: "https://developer.amd.com.cn/radeon/api/v1",
   forceSingleToolCall: true,
   timeoutMs: 6e5
-}));
-register(new OpenAICompatProvider({
-  platform: "tokenlab",
-  name: "AMD Tokenlab",
-  baseUrl: "https://api.tokenlab.amd.com/v1"
 }));
 register(new OpenAICompatProvider({
   platform: "nvidia",
@@ -107196,6 +107557,7 @@ function reserveProviderCredential(row, estimatedTokens, skip = () => false, opt
 init_proxy();
 
 // server/src/lib/client-context.ts
+import { randomUUID as randomUUID2 } from "crypto";
 import { AsyncLocalStorage as AsyncLocalStorage3 } from "async_hooks";
 
 // server/src/lib/client-classifier.ts
@@ -107255,16 +107617,23 @@ function resolveClientIp(req) {
 function clientLoggingEnabled() {
   return process.env.REQUEST_ANALYTICS_LOG_CLIENT !== "false";
 }
+function resolveRequestId(req) {
+  const raw = req.headers["x-request-id"];
+  const value = (Array.isArray(raw) ? raw[0] : raw)?.trim();
+  return value || (storage.getStore()?.requestId ?? randomUUID2());
+}
 function clientContextMiddleware(req, _res, next) {
+  const requestId = resolveRequestId(req);
   if (!clientLoggingEnabled()) {
-    storage.run({ ip: null, userAgent: null, agent: null }, next);
+    storage.run({ ip: null, userAgent: null, agent: null, requestId }, next);
     return;
   }
   const ua = req.headers["user-agent"];
   storage.run({
     ip: resolveClientIp(req),
     userAgent: typeof ua === "string" ? ua.slice(0, 256) : null,
-    agent: classifyClientAgent(req)
+    agent: classifyClientAgent(req),
+    requestId
   }, next);
 }
 function getClientContext() {
@@ -107489,7 +107858,7 @@ function recordLogEntry(options) {
   if (model) entry.model = model;
   const event = trimField(options.event);
   if (event) entry.event = event;
-  const requestId = trimField(options.requestId);
+  const requestId = trimField(options.requestId ?? getClientContext().requestId);
   if (requestId) entry.requestId = requestId;
   push(entry);
   if (PERSISTED_LEVELS.has(entry.level)) persistCapped(entry);
@@ -108147,16 +108516,23 @@ function visionFromId(id) {
 var KIND_ID_MARKERS = [
   // Embedding first: "embedding" ids sometimes also carry family tokens.
   ["embedding", /^embed(ding)?s?$/],
-  ["embedding", /^bge$/],
-  // Speech-to-text families.
+  ["embedding", /^(bge|gte|e5|minilm|mpnet|text2vec|embeddinggemma)$/],
+  // sentence-transformers' CLIP rows; no chat model carries the bare word.
+  ["embedding", /^clip$/],
+  // Speech-to-text families. `asr`/`stt` also appear glued to a brand token
+  // ("XingChenASR"), which the per-token split never yields as a bare word.
   ["transcription", /^whisper$/],
   ["transcription", /^(asr|stt)$/],
+  ["transcription", /asr$/],
+  ["transcription", /stt$/],
   ["transcription", /^transcri(be|ption)$/],
   ["transcription", /^sensevoice(small|large)?$/],
   ["transcription", /^voxtral$/],
-  // Text-to-speech families.
+  // Text-to-speech families. `tts` is often glued to a brand ("IndexTTS2").
   ["audio", /^tts$/],
+  ["audio", /tts\d*$/],
   ["audio", /^cosyvoice\d*$/],
+  ["audio", /^(kokoro|chatterbox|csm|higgsaudio(v\d+)?)$/],
   // Video generation: Wan2.2's own tokens (`wan2`, `t2v`, `i2v`) plus ids that
   // simply say video (HunyuanVideo, LTX-Video, ...).
   ["video", /^wan\d*$/],
@@ -108173,6 +108549,26 @@ var KIND_ID_MARKERS = [
   ["image", /^imagen\d*$/],
   ["image", /^photomaker(v\d+)?$/]
 ];
+var KIND_ID_WORD_MARKERS = [
+  ["image", /^images?$/]
+];
+var KIND_ID_BRAND_MARKERS = [
+  ["video", /^kling\d*$/],
+  ["video", /^seedance\d*$/],
+  ["video", /^sora\d*$/],
+  ["video", /^veo\d*$/],
+  ["video", /^pika\d*$/],
+  ["video", /^hailuo\d*$/],
+  ["video", /^runway$/],
+  ["video", /^ltx\d*$/],
+  ["image", /^seedream\d*$/],
+  ["image", /^midjourney$/],
+  ["image", /^ideogram\d*$/],
+  ["image", /^recraft\d*$/],
+  ["image", /^bria$/],
+  ["image", /^banana$/]
+];
+var KIND_ID_MARKER_TIERS = [KIND_ID_MARKERS, KIND_ID_WORD_MARKERS, KIND_ID_BRAND_MARKERS];
 var KIND_METADATA_KEYS = ["type", "task", "object", "model_type", "modelType"];
 var KIND_METADATA_VALUES = [
   ["embedding", /embedding/],
@@ -108182,12 +108578,19 @@ var KIND_METADATA_VALUES = [
   ["image", /(text-?to-?image|image-?generation|diffusion|^images?$)/]
 ];
 function classifyModelId(id) {
-  for (const token of id.toLowerCase().split(/[^a-z0-9]+/)) {
-    for (const [kind, pattern] of KIND_ID_MARKERS) {
-      if (pattern.test(token)) return kind;
+  const tokens = id.toLowerCase().split(/[^a-z0-9]+/);
+  for (const markers of KIND_ID_MARKER_TIERS) {
+    for (const token of tokens) {
+      for (const [kind, pattern] of markers) {
+        if (pattern.test(token)) return kind;
+      }
     }
   }
   return void 0;
+}
+function kindDespiteVision(kind, vision) {
+  if (vision === true && (kind === "video" || kind === "image")) return void 0;
+  return kind;
 }
 function kindFromMetadata(record3) {
   for (const key of KIND_METADATA_KEYS) {
@@ -108208,10 +108611,8 @@ function toDiscovered(entry) {
     const bare = { id: id2, ownedBy: null };
     const bareVision = visionFromId(id2);
     if (bareVision !== void 0) bare.vision = bareVision;
-    if (bareVision !== true) {
-      const bareKind = classifyModelId(id2);
-      if (bareKind !== void 0) bare.kind = bareKind;
-    }
+    const bareKind = kindDespiteVision(classifyModelId(id2), bareVision);
+    if (bareKind !== void 0) bare.kind = bareKind;
     return bare;
   }
   const record3 = asRecord(entry);
@@ -108228,10 +108629,8 @@ function toDiscovered(entry) {
   }
   const vision = visionOf(record3) ?? visionFromId(id);
   if (vision !== void 0) model.vision = vision;
-  if (vision !== true) {
-    const kind = kindFromMetadata(record3) ?? classifyModelId(id);
-    if (kind !== void 0) model.kind = kind;
-  }
+  const kind = kindDespiteVision(kindFromMetadata(record3) ?? classifyModelId(id), vision);
+  if (kind !== void 0) model.kind = kind;
   return model;
 }
 function hasModelList(payload) {
@@ -108949,7 +109348,11 @@ function observedSpeedRank(speed) {
 }
 var TIER_VALUE = { Frontier: 4, Large: 3, Medium: 2, Small: 1 };
 function tierValue(sizeLabel) {
-  return TIER_VALUE[sizeLabel] ?? 0;
+  const tier = TIER_VALUE[sizeLabel];
+  if (tier !== void 0) return tier;
+  const params = /^([\d.]+)([BM])\b/i.exec(sizeLabel);
+  const small = params !== null && (params[2].toUpperCase() === "M" || Number(params[1]) < 10);
+  return small ? TIER_VALUE.Small : TIER_VALUE.Medium;
 }
 var RANK_SCALE = 31;
 function intelligenceComposite(sizeLabel, intelligenceRank) {
@@ -109839,13 +110242,13 @@ async function upstream(url2, platform, init, signal3) {
     FETCH_TIMEOUT_MS
   );
   if (!res.ok) {
-    if (platform === "60db") {
+    if (platform === "60db" || platform === "electronhub") {
       await res.body?.cancel();
-      throw new DecisionError("60db decision failed (" + res.status + ")", res.status, void 0, parseRetryAfterMs(res.headers.get("retry-after")));
+      throw new DecisionError(platform + " decision failed (" + res.status + ")", res.status, void 0, parseRetryAfterMs(res.headers.get("retry-after")));
     }
-    if (platform === "nyckel") {
+    if (platform === "nyckel" || platform === "apiverve") {
       await res.body?.cancel();
-      throw new DecisionError("Nyckel request failed (" + res.status + ")", res.status, void 0, parseRetryAfterMs(res.headers.get("retry-after")));
+      throw new DecisionError((platform === "nyckel" ? "Nyckel" : "APIVerve") + " request failed (" + res.status + ")", res.status, void 0, parseRetryAfterMs(res.headers.get("retry-after")));
     }
     if (platform === "silvr" || platform === "nutrient") {
       await res.body?.cancel();
@@ -109908,7 +110311,26 @@ function toolcallAdapter(platform) {
     return { answers: { [id]: { type: "choice", choice: selected.label } }, usage: usageOf({ input_tokens: j.usage?.prompt_tokens, output_tokens: j.usage?.completion_tokens }) };
   };
 }
+function sentimentQuestion(body, name) {
+  const entries = Object.entries(body.questions);
+  const [id, q] = entries[0] ?? [];
+  const labels = ["positive", "negative", "neutral"];
+  if (typeof body.state !== "string" || !body.state.trim() || entries.length !== 1 || !id || q?.type !== "choice" || q.instructions !== "Classify sentiment" || !q.criteria || typeof q.criteria !== "object" || Array.isArray(q.criteria) || Object.keys(q.criteria).length !== 3 || !Object.entries(q.criteria).every(([k, v]) => labels.includes(k) && v === null)) {
+    throw new DecisionError(name + ' accepts text and one choice: "Classify sentiment" with positive, negative and neutral set to null', 400);
+  }
+  return { id, labels, text: body.state };
+}
 var ADAPTERS = {
+  electronhub: async (cred, model, body, signal3) => {
+    if (model !== "jev") throw new DecisionError("Unsupported ElectronHub decision model", 400);
+    const json2 = await upstream(`${ELECTRONHUB_BASE_URL}/decisions`, "electronhub", {
+      method: "POST",
+      redirect: "error",
+      headers: { Authorization: `Bearer ${cred.key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ model, state: body.state, questions: body.questions })
+    }, signal3);
+    return checkedDecisionResult(json2, "electronhub", model, body);
+  },
   "60db": async (cred, modelId, body, signal3) => {
     if (modelId !== "60db-judge-model-v1") throw new DecisionError("Unsupported 60db decision model", 400);
     try {
@@ -109925,13 +110347,25 @@ var ADAPTERS = {
     }, signal3);
     return checkedDecisionResult(result, "60db", modelId, body);
   },
-  nyckel: async (cred, modelId, body, signal3) => {
-    const entries = Object.entries(body.questions);
-    const [id, q] = entries[0] ?? [];
-    const labels = ["positive", "negative", "neutral"];
-    if (modelId !== "text-sentiment-analyzer" || typeof body.state !== "string" || !body.state.trim() || entries.length !== 1 || !id || q?.type !== "choice" || q.instructions !== "Classify sentiment" || !q.criteria || typeof q.criteria !== "object" || Array.isArray(q.criteria) || Object.keys(q.criteria).length !== 3 || !Object.entries(q.criteria).every(([k, v]) => labels.includes(k) && v === null)) {
-      throw new DecisionError('Nyckel accepts text and one choice: "Classify sentiment" with positive, negative and neutral set to null', 400);
+  apiverve: async (cred, modelId, body, signal3) => {
+    if (modelId !== "sentimentanalysis") throw new DecisionError("Unsupported APIVerve decision", 400);
+    const { id, text } = sentimentQuestion(body, "APIVerve");
+    const result = await upstream("https://api.apiverve.com/v1/sentimentanalysis", "apiverve", {
+      method: "POST",
+      redirect: "error",
+      headers: { "X-API-Key": cred.key, "Content-Type": "application/json" },
+      body: JSON.stringify({ text })
+    }, signal3);
+    const score = result?.data?.sentiment;
+    if (result?.status !== "ok" || result.error || typeof score !== "number" || !Number.isFinite(score) || result.data?.isPositive !== score > 0 || result.data?.isNegative !== score < 0) {
+      throw new DecisionError("Invalid APIVerve sentiment response", 502);
     }
+    const choice = score > 0 ? "positive" : score < 0 ? "negative" : "neutral";
+    return { answers: { [id]: { type: "choice", choice } }, usage: { input_tokens: 0, output_tokens: 0 } };
+  },
+  nyckel: async (cred, modelId, body, signal3) => {
+    if (modelId !== "text-sentiment-analyzer") throw new DecisionError("Unsupported Nyckel decision", 400);
+    const { id, labels } = sentimentQuestion(body, "Nyckel");
     const auth = nyckelCredentials(cred.key);
     if (!auth) throw new DecisionError("Invalid Nyckel credential format", 401);
     const { client_id, client_secret, functionId } = auth;
@@ -110504,7 +110938,7 @@ function decisionChain(model, skipPlatforms, rowId, extraction = false) {
     if (!pinned3) throw new DecisionError("Decision model is unavailable or turned off", 400);
     return [pinned3];
   }
-  if (!model || model === "auto") return enabled.filter((r) => r.platform !== "nyckel" && r.platform !== "meganova" && !skipPlatforms?.has(r.platform));
+  if (!model || model === "auto") return enabled.filter((r) => r.platform !== "nyckel" && r.platform !== "apiverve" && r.platform !== "meganova" && !skipPlatforms?.has(r.platform));
   const pinned2 = enabled.filter((r) => r.model_id === model);
   if (pinned2.length === 0) {
     const known = allDecisionRows().some((r) => r.model_id === model);
@@ -111466,7 +111900,7 @@ async function spacesVideo(model, key, p, signal3) {
 // server/src/services/media-varosity.ts
 init_proxy();
 init_url_guard();
-import { randomUUID as randomUUID2 } from "node:crypto";
+import { randomUUID as randomUUID3 } from "node:crypto";
 
 // server/src/lib/image-normalize.ts
 import { readFileSync } from "node:fs";
@@ -111713,7 +112147,7 @@ function session(key, modality, clientSignal) {
   const json2 = async (path12, body, generate2 = false) => {
     const response = await fetch2(`${VAROSITY_BASE_URL}${path12}`, {
       method: body ? "POST" : "GET",
-      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json", ...generate2 ? { "Idempotency-Key": randomUUID2() } : {} },
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json", ...generate2 ? { "Idempotency-Key": randomUUID3() } : {} },
       ...body ? { body: JSON.stringify(body) } : {}
     });
     let data;
@@ -113021,6 +113455,7 @@ async function callImageProvider(row, credential, p, pinned2 = false, clientSign
         form.append("prompt", p.prompt);
         form.append("width", String(w));
         form.append("height", String(h));
+        if (row.model_id === "@cf/black-forest-labs/flux-2-dev") form.append("steps", String(FLUX_2_DEV_STEPS));
         if (p.inputImages?.length) {
           for (const [i, img] of p.inputImages.slice(0, 4).entries()) {
             form.append(`input_image_${i}`, new Blob([img.bytes], { type: img.mime }));
@@ -113035,7 +113470,7 @@ async function callImageProvider(row, credential, p, pinned2 = false, clientSign
           body: JSON.stringify(body)
         };
       }
-      const imageUsage = { tiles: Math.ceil(w / 512) * Math.ceil(h / 512) };
+      const imageUsage = { tiles: Math.ceil(w / 512) * Math.ceil(h / 512), inputImages: Math.min(p.inputImages?.length ?? 0, 4) };
       const r = await meterCloudflare(
         `${accountId}:${token}`,
         row.model_id,
@@ -114580,7 +115015,7 @@ function isSearchPlatform(platform) {
 }
 
 // server/src/services/search.ts
-import { randomUUID as randomUUID3 } from "node:crypto";
+import { randomUUID as randomUUID4 } from "node:crypto";
 var SEARCH_MODALITY = "search";
 var PRIORITY_OVERRIDES_SETTING = "search_engine_priority";
 var FETCH_TIMEOUT_MS3 = 3e4;
@@ -114697,7 +115132,7 @@ function keepHits(hits) {
     score: typeof h.score === "number" && Number.isFinite(h.score) ? h.score : rankScore(i, valid.length)
   }));
 }
-var PARALLEL_SESSION_ID = `freellmapi-${randomUUID3()}`;
+var PARALLEL_SESSION_ID = `freellmapi-${randomUUID4()}`;
 var RATE_LIMIT_TEXT = /rate.?limit|too many requests|quota/i;
 function parallelMcpPayload(rpc) {
   const r = rpc;
@@ -115229,7 +115664,7 @@ function searchAnalytics(range) {
 
 // server/src/services/embeddings.ts
 init_db();
-import { randomUUID as randomUUID4 } from "node:crypto";
+import { randomUUID as randomUUID5 } from "node:crypto";
 init_proxy();
 
 // server/src/services/apify-embeddings.ts
@@ -115339,6 +115774,7 @@ function estimateTokens2(inputs) {
 }
 var FETCH_TIMEOUT_MS4 = 3e4;
 var EMBEDDING_PLATFORMS = /* @__PURE__ */ new Set([
+  "apiverve",
   "apify",
   "roboflow",
   "tanod",
@@ -115541,6 +115977,29 @@ function registerCustomEmbeddingModel(db2, reg) {
 async function callProvider(row, credential, inputs, dimensions, inputType) {
   const { key } = credential;
   switch (row.platform) {
+    case "apiverve": {
+      if (row.model_id !== "all-MiniLM-L6-v2" || row.dimensions !== 384 || dimensions !== void 0 && dimensions !== 384)
+        throw new EmbeddingsError("APIVerve requires MiniLM with 384 dimensions", 400);
+      if (!key || key === "no-key") throw new EmbeddingsError("APIVerve API key required", 401);
+      if (inputs.length < 1 || inputs.length > 4)
+        throw new EmbeddingsError("APIVerve Free accepts one to four texts per request", 400);
+      const res = await proxyFetch("https://api.apiverve.com/v1/textembeddings", {
+        method: "POST",
+        redirect: "error",
+        signal: AbortSignal.timeout(FETCH_TIMEOUT_MS4),
+        headers: { "Content-Type": "application/json", "X-API-Key": key },
+        body: JSON.stringify({ texts: inputs })
+      }, "apiverve", "embedding", FETCH_TIMEOUT_MS4);
+      if (!res.ok) {
+        await res.body?.cancel();
+        throw new EmbeddingsError("APIVerve embeddings failed (HTTP " + res.status + ")", res.status, void 0, parseRetryAfterMs(res.headers.get("retry-after")));
+      }
+      const result = await res.json().catch(() => null);
+      const data = result?.data;
+      if (result?.status !== "ok" || result.error || data?.model !== row.model_id || data.dimensions !== 384 || data.count !== inputs.length || !Array.isArray(data.embeddings) || data.embeddings.length !== inputs.length || data.embeddings.some((item, i) => item?.index !== i || !Array.isArray(item.embedding) || item.embedding.length !== 384 || !item.embedding.every(Number.isFinite) || !item.embedding.some((v) => v !== 0)))
+        throw new EmbeddingsError("Invalid APIVerve embedding response", 502);
+      return { vectors: data.embeddings.map((item) => item.embedding), inputTokens: null };
+    }
     case "apify":
       if (row.dimensions !== 768) throw new EmbeddingsError("Invalid Apify catalog dimensions", 400);
       try {
@@ -115560,7 +116019,7 @@ async function callProvider(row, credential, inputs, dimensions, inputType) {
         redirect: "error",
         signal: AbortSignal.timeout(FETCH_TIMEOUT_MS4),
         headers: { "Content-Type": "application/json", ...bearerAuthHeader(key) },
-        body: JSON.stringify({ id: randomUUID4(), model_id: checkpoint, clip_version_id: checkpoint.slice(5), text: inputs })
+        body: JSON.stringify({ id: randomUUID5(), model_id: checkpoint, clip_version_id: checkpoint.slice(5), text: inputs })
       }, "roboflow", "embedding", FETCH_TIMEOUT_MS4);
       if (!r.ok) {
         await r.body?.cancel();
@@ -115795,6 +116254,12 @@ async function runEmbeddings(model, inputs, dimensions, inputType) {
         break;
       }
       tried.add(credential.id);
+      if (!canUseProvider(row.platform, credential.id) || !canUseProviderTokens(row.platform, credential.id, ledgerModelId, estimatedTokens)) {
+        credential.release();
+        noteLimitBlock("daily limit of the key reached", row.platform);
+        retryKey = true;
+        continue;
+      }
       if (!canMakeRequest(row.platform, ledgerModelId, credential.id, limits)) {
         credential.release();
         noteLimitBlock("rpm/rpd window exhausted", row.platform);
@@ -116160,9 +116625,44 @@ function applyCatalog(db2, catalog) {
 function catalogBringsNewEvidence(catalog) {
   return getSetting(SETTING_APPLIED_VERSION) !== catalog.version || getSetting(SETTING_APPLIED_TIER) !== catalog.tier;
 }
+var ENABLED_SECTIONS = [
+  "models",
+  "embeddings",
+  "transcriptionModels",
+  "videoModels",
+  "searchEngines",
+  "decisionModels",
+  "specialistTextModels"
+];
+function previouslyDisabledRows(db2) {
+  const keys = /* @__PURE__ */ new Set();
+  const row = db2.prepare("SELECT value FROM settings WHERE key = ?").get(SETTING_APPLIED_JSON2);
+  if (!row?.value) return keys;
+  let prev;
+  try {
+    const parsed = JSON.parse(row.value);
+    if (!parsed || typeof parsed !== "object") return keys;
+    prev = parsed;
+  } catch {
+    return keys;
+  }
+  for (const section of ENABLED_SECTIONS) {
+    const rows = prev[section];
+    if (!Array.isArray(rows)) continue;
+    for (const r of rows) {
+      const id = section === "searchEngines" ? r?.engineId : r?.modelId;
+      if (r?.enabled === false && typeof r.platform === "string" && typeof id === "string") {
+        keys.add(`${section}|${r.platform}:${id}`);
+      }
+    }
+  }
+  return keys;
+}
 function applyCatalogInner(db2, catalog) {
   const counts = { updated: 0, inserted: 0, removed: 0, skippedUnknownPlatform: 0, quirks: 0 };
   const newEvidence = catalogBringsNewEvidence(catalog);
+  const prevDisabled = previouslyDisabledRows(db2);
+  const keepEnabled = (section, platform, id, listed, current) => listed || prevDisabled.has(`${section}|${platform}:${id}`) ? current : 0;
   const selectModel = db2.prepare("SELECT id, enabled, source FROM models WHERE platform = ? AND model_id = ?");
   const updateModel = db2.prepare(`
     UPDATE models SET
@@ -116254,7 +116754,7 @@ function applyCatalogInner(db2, catalog) {
           metaJson: Object.keys(mmeta).length > 0 ? JSON.stringify(mmeta) : null
         };
         if (mrow) {
-          const enabled = m.enabled ? mrow.enabled : 0;
+          const enabled = keepEnabled("models", m.platform, m.modelId, m.enabled, mrow.enabled);
           updateMedia.run({ ...mfields, id: mrow.id, enabled });
           counts.updated++;
         } else {
@@ -116288,7 +116788,7 @@ function applyCatalogInner(db2, catalog) {
         ...resolveCatalogCapabilities(m)
       };
       if (row) {
-        const enabled = m.enabled ? row.enabled : 0;
+        const enabled = keepEnabled("models", m.platform, m.modelId, m.enabled, row.enabled);
         updateModel.run({ ...fields, id: row.id, enabled });
         refreshModelOverrideBaselines(db2, m.platform, m.modelId);
         applyModelOverrides(db2, m.platform, m.modelId);
@@ -116319,7 +116819,7 @@ function applyCatalogInner(db2, catalog) {
         const row = selectMedia.get(m.platform, m.modelId);
         if (row && row.source === "user") continue;
         if (row) {
-          const enabled = m.enabled ? row.enabled : 0;
+          const enabled = keepEnabled("videoModels", m.platform, m.modelId, m.enabled, row.enabled);
           updateMedia.run({ ...fields, id: row.id, enabled });
           counts.updated++;
         } else {
@@ -116356,7 +116856,7 @@ function applyCatalogInner(db2, catalog) {
         const row = selectMedia.get(e2.platform, e2.engineId);
         if (row && row.source === "user") continue;
         if (row) {
-          const enabled = e2.enabled ? row.enabled : 0;
+          const enabled = keepEnabled("searchEngines", e2.platform, e2.engineId, e2.enabled, row.enabled);
           updateMedia.run({ ...fields, id: row.id, enabled });
           counts.updated++;
         } else {
@@ -116377,7 +116877,7 @@ function applyCatalogInner(db2, catalog) {
       if (row && row.source === "user") continue;
       const fields = { displayName: m.displayName, modality: m.task, priority: 0, quotaLabel: m.quotaLabel ?? "", metaJson: null };
       if (row) {
-        updateMedia.run({ ...fields, id: row.id, enabled: m.enabled ? row.enabled : 0 });
+        updateMedia.run({ ...fields, id: row.id, enabled: keepEnabled("specialistTextModels", m.platform, m.modelId, m.enabled, row.enabled) });
         counts.updated++;
       } else {
         insertMedia.run({ ...fields, platform: m.platform, modelId: m.modelId, enabled: m.enabled ? 1 : 0 });
@@ -116411,7 +116911,7 @@ function applyCatalogInner(db2, catalog) {
         const row = selectMedia.get(m.platform, m.modelId);
         if (row && row.source === "user") continue;
         if (row) {
-          const enabled = m.enabled ? row.enabled : 0;
+          const enabled = keepEnabled("decisionModels", m.platform, m.modelId, m.enabled, row.enabled);
           updateMedia.run({ ...fields, id: row.id, enabled });
           counts.updated++;
         } else {
@@ -116445,7 +116945,7 @@ function applyCatalogInner(db2, catalog) {
           tpd: m.tpd ?? null
         };
         if (row) {
-          const enabled = m.enabled ? row.enabled : 0;
+          const enabled = keepEnabled("embeddings", m.platform, m.modelId, m.enabled, row.enabled);
           updateEmbedding.run({ ...fields, id: row.id, enabled });
           counts.updated++;
         } else {
@@ -116480,7 +116980,7 @@ function applyCatalogInner(db2, catalog) {
         const row = selectMedia.get(m.platform, m.modelId);
         if (row && row.source === "user") continue;
         if (row) {
-          const enabled = m.enabled ? row.enabled : 0;
+          const enabled = keepEnabled("transcriptionModels", m.platform, m.modelId, m.enabled, row.enabled);
           updateTranscription.run({ ...fields, id: row.id, enabled });
           counts.updated++;
         } else {
@@ -116868,6 +117368,7 @@ var PREFIX_MAP = {
   CLOD_: "clod",
   SPEECHIFY_: "speechify",
   ROBOFLOW_: "roboflow",
+  APIVERVE_: "apiverve",
   BLAZE_: "blaze",
   BLAZEAPI_: "blaze",
   LUCIDITY_: "lucidity",
@@ -116990,6 +117491,8 @@ var AUTH_JSON_PROVIDER_MAP = {
   speechflow: "speechflow",
   cloudinary: "cloudinary",
   nyckel: "nyckel",
+  apiverve: "apiverve",
+  "apiverve.com": "apiverve",
   sttai: "sttai",
   meldport: "meldport",
   "meldport.com": "meldport",
@@ -117609,8 +118112,8 @@ var KEYLEN = 64;
 var SALT_BYTES = 16;
 function hashPassword(password) {
   const salt = crypto7.randomBytes(SALT_BYTES);
-  const hash3 = crypto7.scryptSync(password, salt, KEYLEN);
-  return `scrypt$${salt.toString("hex")}$${hash3.toString("hex")}`;
+  const hash4 = crypto7.scryptSync(password, salt, KEYLEN);
+  return `scrypt$${salt.toString("hex")}$${hash4.toString("hex")}`;
 }
 function verifyPassword(password, stored) {
   const parts = stored.split("$");
@@ -117923,6 +118426,7 @@ var PLATFORMS = [
   "speechflow",
   "cloudinary",
   "nyckel",
+  "apiverve",
   "sttai",
   "meldport",
   "60db",
@@ -118052,13 +118556,16 @@ var updateKeySchema = external_exports.object({
   // Monthly budget caps (#1158): 0 clears the cap (unlimited).
   monthlyRequestCap: external_exports.number().int().min(0).max(1e9).optional(),
   monthlyTokenCap: external_exports.number().int().min(0).max(1e12).optional(),
+  // Provider-wide daily caps (#2307): optional per-key override (0 = use env/default).
+  dailyRequestCap: external_exports.number().int().min(0).max(1e9).optional(),
+  dailyTokenCap: external_exports.number().int().min(0).max(1e12).optional(),
   // Custom-endpoint group label (#1176): '' clears it back to the single
   // "Custom" group; absent leaves it unchanged. Applies to the whole endpoint.
   groupLabel: external_exports.string().trim().max(80).optional(),
   // An absent credential leaves the encrypted key untouched.
   key: external_exports.string().trim().min(1).optional()
-}).refine((data) => data.enabled !== void 0 || data.label !== void 0 || data.modelScope !== void 0 || data.proxyUrl !== void 0 || data.key !== void 0 || data.monthlyRequestCap !== void 0 || data.monthlyTokenCap !== void 0 || data.groupLabel !== void 0, {
-  message: "At least one of enabled, label, modelScope, proxyUrl, key, monthlyRequestCap, monthlyTokenCap or groupLabel must be provided"
+}).refine((data) => data.enabled !== void 0 || data.label !== void 0 || data.modelScope !== void 0 || data.proxyUrl !== void 0 || data.key !== void 0 || data.monthlyRequestCap !== void 0 || data.monthlyTokenCap !== void 0 || data.dailyRequestCap !== void 0 || data.dailyTokenCap !== void 0 || data.groupLabel !== void 0, {
+  message: "At least one of enabled, label, modelScope, proxyUrl, key, monthlyRequestCap, monthlyTokenCap, dailyRequestCap, dailyTokenCap or groupLabel must be provided"
 });
 var importKeySchema = external_exports.object({
   keyName: external_exports.string().optional(),
@@ -118309,6 +118816,8 @@ keysRouter.get("/", (_req, res) => {
         tokens: monthlyUsage.tokens,
         resetsAt: nextMonthResetAt()
       },
+      dailyRequestCap: Number(row.daily_request_cap ?? 0),
+      dailyTokenCap: Number(row.daily_token_cap ?? 0),
       status: row.status,
       enabled: row.enabled === 1,
       // `keyOptional`: the platform works with or without a key (Kilo, OVH,
@@ -119386,7 +119895,7 @@ keysRouter.patch("/:id", async (req, res) => {
     res.status(400).json({ error: { message: parsed.error.issues.map((e2) => e2.message).join(", ") } });
     return;
   }
-  const { enabled, label, modelScope, proxyUrl, key, monthlyRequestCap, monthlyTokenCap, groupLabel } = parsed.data;
+  const { enabled, label, modelScope, proxyUrl, key, monthlyRequestCap, monthlyTokenCap, dailyRequestCap, dailyTokenCap, groupLabel } = parsed.data;
   if (proxyUrl !== void 0 && proxyUrl.trim() !== "") {
     const row = getDb().prepare("SELECT proxy_encrypted, proxy_iv, proxy_auth_tag FROM api_keys WHERE id = ?").get(id);
     if (!row) {
@@ -119473,6 +119982,14 @@ keysRouter.patch("/:id", async (req, res) => {
   if (monthlyTokenCap !== void 0) {
     updates.push("monthly_token_cap = ?");
     values.push(monthlyTokenCap);
+  }
+  if (dailyRequestCap !== void 0) {
+    updates.push("daily_request_cap = ?");
+    values.push(dailyRequestCap);
+  }
+  if (dailyTokenCap !== void 0) {
+    updates.push("daily_token_cap = ?");
+    values.push(dailyTokenCap);
   }
   const db2 = getDb();
   if (groupLabel !== void 0) {
@@ -119712,9 +120229,6 @@ function getAttachment(db2, sha) {
   const row = db2.prepare("SELECT mime, data FROM playground_attachments WHERE sha256 = ?").get(sha);
   return row ? { mime: row.mime, data: Buffer.from(row.data) } : void 0;
 }
-function attachmentExists(db2, sha) {
-  return db2.prepare("SELECT 1 FROM playground_attachments WHERE sha256 = ?").get(sha) !== void 0;
-}
 var AttachmentError = class extends Error {
   constructor(message, status = 400) {
     super(message);
@@ -119726,11 +120240,7 @@ function externaliseImages(db2, messages, now = Date.now()) {
   return messages.map((message) => {
     if (!message.images || message.images.length === 0) return message;
     const images = message.images.map((image) => {
-      const sha = refSha(image);
-      if (sha !== null) {
-        if (!attachmentExists(db2, sha)) throw new AttachmentError("Unknown image attachment");
-        return image;
-      }
+      if (refSha(image) !== null) return image;
       const parsed = parseDataUri(image);
       if (!parsed || !ATTACHMENT_MIME_TYPES.includes(parsed.mime)) {
         throw new AttachmentError("Images must be PNG, JPEG, WebP or GIF data URIs, or stored attachment references");
@@ -119756,12 +120266,37 @@ function deleteOrphanAttachments(db2) {
   `).run();
   return info.changes;
 }
+function missingImages(db2, images) {
+  const stored = db2.prepare("SELECT 1 FROM playground_attachments WHERE sha256 = ?");
+  return [...new Set(images)].filter((image) => {
+    const sha = typeof image === "string" ? refSha(image) : null;
+    return sha !== null && !stored.get(sha);
+  });
+}
+var MAX_EXPANDED_IMAGE_BYTES = 15 * 1024 * 1024;
+function expandStoredImages(db2, messages) {
+  let left = MAX_EXPANDED_IMAGE_BYTES;
+  for (const message of [...messages].reverse()) {
+    if (!Array.isArray(message.content)) continue;
+    message.content = message.content.map((block) => {
+      const url2 = block?.type === "image_url" ? block.image_url?.url : void 0;
+      const sha = typeof url2 === "string" ? refSha(url2) : null;
+      if (sha === null) return block;
+      const image = getAttachment(db2, sha);
+      if (!image || image.data.length > left) {
+        left = image ? 0 : left;
+        return { type: "text", text: "[An earlier image is not included.]" };
+      }
+      left -= image.data.length;
+      return { ...block, image_url: { ...block.image_url, url: `data:${image.mime};base64,${image.data.toString("base64")}` } };
+    });
+  }
+}
 
 // server/src/routes/conversations.ts
 var conversationsRouter = (0, import_express3.Router)();
 var MAX_TITLE_LEN = 200;
-var MAX_MESSAGES_BYTES = 20 * 1024 * 1024;
-var CONVERSATION_BODY_LIMIT = "50mb";
+var CONVERSATION_BODY_LIMIT = Infinity;
 var metaSchema = external_exports.object({
   platform: external_exports.string().optional(),
   model: external_exports.string().optional(),
@@ -119770,7 +120305,7 @@ var metaSchema = external_exports.object({
   fusionPanel: external_exports.array(external_exports.object({
     platform: external_exports.string(),
     model: external_exports.string(),
-    status: external_exports.enum(["ok", "failed"]).optional(),
+    status: external_exports.enum(["ok", "failed", "aborted"]).optional(),
     content: external_exports.string().optional(),
     error: external_exports.string().optional()
   })).optional(),
@@ -119778,9 +120313,9 @@ var metaSchema = external_exports.object({
   // Playground "Search the web" (#1174): the engine that ran and the sources
   // shown under the answer, so a reloaded chat keeps its citations.
   webSearch: external_exports.object({
-    engine: external_exports.string().max(200).optional(),
+    engine: external_exports.string().optional(),
     latency: external_exports.number().optional(),
-    sources: external_exports.array(external_exports.object({ title: external_exports.string().max(1e3), url: external_exports.string().max(4e3) })).max(50).optional()
+    sources: external_exports.array(external_exports.object({ title: external_exports.string(), url: external_exports.string() })).optional()
   }).optional()
 });
 var messageSchema = external_exports.object({
@@ -119789,11 +120324,12 @@ var messageSchema = external_exports.object({
   images: external_exports.array(external_exports.string()).optional(),
   isError: external_exports.boolean().optional(),
   reasoning: external_exports.string().optional(),
-  meta: metaSchema.optional()
+  // Routing details are extra: an odd one must not cost the user the chat.
+  meta: metaSchema.optional().catch(void 0)
 });
 var messagesSchema = external_exports.array(messageSchema);
 var modelSchema = external_exports.string().max(200).nullable();
-var systemPromptSchema = external_exports.string().max(32e3).nullable();
+var systemPromptSchema = external_exports.string().nullable();
 var createSchema2 = external_exports.object({
   title: external_exports.string().max(MAX_TITLE_LEN).optional(),
   messages: messagesSchema.optional(),
@@ -119860,18 +120396,7 @@ function serialiseMessages(messages, res) {
     res.status(err.status).json({ error: { message: err.message, type: "invalid_attachment" } });
     return null;
   }
-  const json2 = JSON.stringify(stored);
-  const bytes2 = Buffer.byteLength(json2, "utf8");
-  if (bytes2 > MAX_MESSAGES_BYTES) {
-    res.status(413).json({
-      error: {
-        message: `Conversation is too large to save (${Math.round(bytes2 / 1024)} KB; the limit is ${Math.round(MAX_MESSAGES_BYTES / 1024)} KB). Start a new conversation to keep going.`,
-        type: "conversation_too_large"
-      }
-    });
-    return null;
-  }
-  return json2;
+  return JSON.stringify(stored);
 }
 conversationsRouter.get("/", (_req, res) => {
   const rows = getDb().prepare(`
@@ -119975,7 +120500,8 @@ conversationsRouter.put("/:id", (req, res) => {
     return true;
   }));
   if (written === null) return;
-  res.json(toJson2(getConversation(id)));
+  const images = (messages ?? []).flatMap((message) => message.images ?? []);
+  res.json({ ...toJson2(getConversation(id)), missingImages: missingImages(db2, images) });
 });
 conversationsRouter.delete("/:id", (req, res) => {
   const id = parseId2(req, res);
@@ -120208,8 +120734,7 @@ function minContextWindowFloor() {
   const n2 = Number(value);
   return Number.isInteger(n2) && n2 > 0 ? n2 : null;
 }
-function passesContextWindowFloor(contextWindow) {
-  const floor = minContextWindowFloor();
+function passesContextWindowFloor(contextWindow, floor = minContextWindowFloor()) {
   if (floor == null) return true;
   if (contextWindow == null) return true;
   return contextWindow >= floor;
@@ -120268,6 +120793,28 @@ function stripProviderSuffix(displayName) {
 function normalizeGroupKey(displayName) {
   return stripProviderSuffix(displayName).toLowerCase().replace(/[\s\-_]+/g, " ").trim();
 }
+var CURATED_CHECKPOINT_ALIASES = [
+  {
+    keys: [
+      "nemotron 3 ultra",
+      "nemotron 3 ultra 550b",
+      "nemotron 3 ultra 550b a55b",
+      // BlockRun writes the raw id as the display name.
+      "nvidia/nemotron 3 ultra 550b"
+    ],
+    groupLabel: "Nemotron 3 Ultra 550B A55B",
+    compatAliases: ["nemotron-3-ultra", "nemotron-3-ultra-550b"]
+  }
+];
+var CURATED_BY_KEY = /* @__PURE__ */ new Map();
+var CURATED_BY_CANONICAL_KEY = /* @__PURE__ */ new Map();
+for (const entry of CURATED_CHECKPOINT_ALIASES) {
+  const canonicalKey2 = normalizeGroupKey(entry.groupLabel);
+  CURATED_BY_CANONICAL_KEY.set(canonicalKey2, entry);
+  for (const k of entry.keys) {
+    CURATED_BY_KEY.set(normalizeGroupKey(k), entry);
+  }
+}
 function slugifyGroupLabel(label) {
   const slug = (label ?? "").toLowerCase().replace(/[^a-z0-9.\s-]/g, "").trim().replace(/\s+/g, "-").replace(/-+/g, "-").replace(/^-+|-+$/g, "");
   return slug || "model";
@@ -120287,8 +120834,24 @@ function tokenSourceForRow(row, ov) {
     return split.groupKey ? { token: normalizeGroupKey(split.groupKey), userDefined: true } : { token: `__split__:${split.member}`, userDefined: true };
   }
   const base2 = normalizeGroupKey(row.display_name);
-  const merge2 = ov.merges.find((mg) => mg.keys.some((k) => names2(k) || normalizeGroupKey(k) === base2));
-  return merge2 ? { token: normalizeGroupKey(merge2.into), userDefined: true } : { token: base2, userDefined: false };
+  const curatedBase = CURATED_BY_KEY.get(base2);
+  const canonicalBase = curatedBase ? normalizeGroupKey(curatedBase.groupLabel) : base2;
+  const merge2 = ov.merges.find(
+    (mg) => mg.keys.some((k) => {
+      if (names2(k)) return true;
+      const nk = normalizeGroupKey(k);
+      return nk === base2 || nk === canonicalBase;
+    })
+  );
+  if (merge2) {
+    const intoKey = normalizeGroupKey(merge2.into);
+    const curatedInto = CURATED_BY_KEY.get(intoKey);
+    return { token: curatedInto ? normalizeGroupKey(curatedInto.groupLabel) : intoKey, userDefined: true };
+  }
+  if (curatedBase) {
+    return { token: canonicalBase, userDefined: false };
+  }
+  return { token: base2, userDefined: false };
 }
 function assignCanonicalIds(groups) {
   const used = /* @__PURE__ */ new Set();
@@ -120320,6 +120883,12 @@ function groupRows(rows, ov) {
     g.userDefined ||= userDefined;
   }
   for (const g of map2.values()) {
+    const curated = CURATED_BY_CANONICAL_KEY.get(g.groupKey);
+    if (curated) {
+      g.groupLabel = curated.groupLabel;
+      g.compatAliases = curated.compatAliases;
+      continue;
+    }
     const rep = [...g.members].sort((a, b) => (a.intelligence_rank ?? Number.MAX_SAFE_INTEGER) - (b.intelligence_rank ?? Number.MAX_SAFE_INTEGER) || stripProviderSuffix(a.display_name).length - stripProviderSuffix(b.display_name).length || a.model_db_id - b.model_db_id)[0];
     g.groupLabel = stripProviderSuffix(rep.display_name);
   }
@@ -120355,8 +120924,10 @@ function resolveRequestedIdToTieredMembers(requested, groups) {
   const seen = /* @__PURE__ */ new Set();
   for (const g of groups) {
     const byMember = g.members.some((m) => m.model_id === requested);
-    if (!byMember && g.canonicalId !== requested) continue;
-    const bucket = byMember || g.userDefined ? literal2 : slugOnly;
+    const byCanonical = g.canonicalId === requested;
+    const byCompat = g.compatAliases?.includes(requested) ?? false;
+    if (!byMember && !byCanonical && !byCompat) continue;
+    const bucket = byMember || byCanonical && g.userDefined ? literal2 : slugOnly;
     const tier = bucket === literal2 ? "literal" : "slug";
     for (const m of g.members) {
       if (seen.has(m.model_db_id)) continue;
@@ -120491,6 +121062,7 @@ function formatPausedKeysMessage(pausedKeyCount, soonestResumeAtMs, opts) {
   return `${first} ${action}`;
 }
 var EXHAUSTION_ADVICE = "Add more API keys or wait for rate limits to reset.";
+var NO_KEY_ADVICE = "Turn on or add an API key for it on the Keys page.";
 function summarizeExhaustion(diag, soonestResetMs, now = Date.now(), keylessSkipped = 0) {
   const eta = formatResetEta(soonestResetMs, now);
   const etaSuffix = eta ? ` Soonest reset ${eta}.` : "";
@@ -120511,7 +121083,7 @@ function summarizeExhaustion(diag, soonestResetMs, now = Date.now(), keylessSkip
     else if (l.includes("no tool-calling support")) bump("model lacks tool-calling");
     else if (l.includes("drops response_format")) bump("platform cannot honor response_format");
     else if (/ruled out|already-failed/.test(l)) bump("failed earlier this request");
-    else if (/cooldown|rpm|rpd|tpm|tpd|provider-daily-cap/.test(l)) bump("rate-limited or on cooldown");
+    else if (/cooldown|rpm|rpd|tpm|tpd|provider-daily-(?:token-)?cap|provider-minute-cap/.test(l)) bump("rate-limited or on cooldown");
     else bump("unavailable");
   }
   const order = [
@@ -120527,7 +121099,8 @@ function summarizeExhaustion(diag, soonestResetMs, now = Date.now(), keylessSkip
   ];
   const parts = order.filter((b) => counts[b]).map((b) => `${counts[b]} ${b}`);
   const total = diag.length;
-  return `All models exhausted: ${total} route${total === 1 ? "" : "s"} checked (${parts.join(", ")}). ${EXHAUSTION_ADVICE}${etaSuffix}${keylessSuffix}`;
+  const advice = counts["no usable key configured"] === total ? NO_KEY_ADVICE : EXHAUSTION_ADVICE;
+  return `All models exhausted: ${total} route${total === 1 ? "" : "s"} checked (${parts.join(", ")}). ${advice}${etaSuffix}${keylessSuffix}`;
 }
 var OUTPUT_RESERVE_CAP = 2e3;
 function routingReserveTokens(requestedMaxTokens) {
@@ -120695,6 +121268,7 @@ function setProviderMomentAttribution(enabled) {
 }
 function failureAttributionFor(err) {
   if (isKeyScopedFailure(err)) return "key_scoped";
+  if (isContextTooLargeError(err)) return "request_size";
   if (!isProviderMomentAttributionEnabled()) return null;
   return isProviderMomentFailure(err) ? "provider_moment" : null;
 }
@@ -120882,6 +121456,7 @@ function refreshStatsCache(db2, force = false) {
       COUNT(*) AS total,
       SUM(CASE WHEN status = 'success' THEN 1 ELSE 0 END) AS successes,
       SUM(CASE WHEN status <> 'success' AND failure_attribution = 'key_scoped' THEN 1 ELSE 0 END) AS key_scoped,
+      SUM(CASE WHEN status <> 'success' AND failure_attribution = 'request_size' THEN 1 ELSE 0 END) AS request_size,
       SUM(CASE WHEN status = 'success' THEN output_tokens ELSE 0 END) AS succ_out,
       SUM(CASE WHEN status = 'success' THEN latency_ms ELSE 0 END) AS succ_lat,
       SUM(CASE WHEN status = 'success' AND ttfb_ms IS NOT NULL THEN ttfb_ms ELSE 0 END) AS succ_ttfb_sum,
@@ -120895,7 +121470,7 @@ function refreshStatsCache(db2, force = false) {
   const emptyAcc = () => ({ wSucc: 0, wFail: 0, wOut: 0, wLat: 0, wTtfbSum: 0, wTtfbCnt: 0, wTimeouts: 0 });
   const addBucket = (a, w, b, keyLevel) => {
     a.wSucc += w * b.successes;
-    a.wFail += w * (b.total - b.successes - (keyLevel ? 0 : b.key_scoped));
+    a.wFail += w * (b.total - b.successes - b.request_size - (keyLevel ? 0 : b.key_scoped));
     a.wOut += w * b.succ_out;
     a.wLat += w * (b.succ_lat + b.timeout_lat);
     a.wTtfbSum += w * (b.succ_ttfb_sum + b.timeout_lat);
@@ -120991,8 +121566,8 @@ function writeObservedSpeedRanks(db2) {
   tx();
   return written;
 }
-function usableKeyCountsByPlatform(db2) {
-  if (cachesEnabled() && keyCountsCache && keyCountsCache.db === db2 && Date.now() - keyCountsCache.at < KEY_COUNTS_TTL_MS) {
+function usableKeyCountsByPlatform(db2, fresh = false) {
+  if (!fresh && cachesEnabled() && keyCountsCache && keyCountsCache.db === db2 && Date.now() - keyCountsCache.at < KEY_COUNTS_TTL_MS) {
     return keyCountsCache.map;
   }
   const rows = db2.prepare(
@@ -121264,7 +121839,41 @@ function cachedDecrypt(keyId, ct, iv, authTag) {
   decryptCache.set(keyId, { ct, plain });
   return plain;
 }
-function selectKeyForModel(entry, estimatedTokens, skipKeys, diag) {
+var NO_KEY_QUEUE = "no-key-queue";
+var walkReads = null;
+function withWalkReads(pass) {
+  if (walkReads) return pass();
+  walkReads = { platformKeys: /* @__PURE__ */ new Map(), endpointKeys: /* @__PURE__ */ new Map() };
+  try {
+    return pass();
+  } finally {
+    walkReads = null;
+  }
+}
+function contextWindowFloor() {
+  if (!walkReads) return minContextWindowFloor();
+  if (walkReads.floor === void 0) walkReads.floor = minContextWindowFloor();
+  return walkReads.floor;
+}
+function usableKeysForPlatform(db2, platform) {
+  let keys = walkReads?.platformKeys.get(platform);
+  if (!keys) {
+    keys = db2.prepare(
+      "SELECT * FROM api_keys WHERE platform = ? AND enabled = 1 AND status IN ('healthy', 'unknown')"
+    ).all(platform);
+    walkReads?.platformKeys.set(platform, keys);
+  }
+  return keys;
+}
+function endpointKeyIdsFor(db2, keyId) {
+  let ids = walkReads?.endpointKeys.get(keyId);
+  if (!ids) {
+    ids = customEndpointKeyIds(db2, keyId);
+    walkReads?.endpointKeys.set(keyId, ids);
+  }
+  return ids;
+}
+function selectKeyForModel(entry, estimatedTokens, skipKeys, diag, { atCap, queue = false } = {}) {
   const db2 = getDb();
   const label = `${entry.platform}/${entry.model_id}`;
   if (!hasProvider(entry.platform)) {
@@ -121276,12 +121885,18 @@ function selectKeyForModel(entry, estimatedTokens, skipKeys, diag) {
     diag?.push(`${label}: platform does not serve chat completions`);
     return null;
   }
-  const allKeys = db2.prepare(
-    "SELECT * FROM api_keys WHERE platform = ? AND enabled = 1 AND status IN ('healthy', 'unknown')"
-  ).all(entry.platform);
+  let allKeys = usableKeysForPlatform(db2, entry.platform);
   if (allKeys.length === 0) {
     diag?.push(`${label}: no enabled+healthy key for platform`);
     return null;
+  }
+  if (entry.platform === "custom" && entry.key_id != null) {
+    const endpointKeyIds = endpointKeyIdsFor(db2, entry.key_id);
+    allKeys = allKeys.filter((k) => endpointKeyIds.has(k.id));
+    if (allKeys.length === 0) {
+      diag?.push(`${label}: no enabled+healthy key for its endpoint`);
+      return null;
+    }
   }
   const keys = allKeys.filter((k) => scopeAllows(parseModelScope(k.model_scope_json), entry.model_id));
   if (keys.length === 0) {
@@ -121312,75 +121927,31 @@ function selectKeyForModel(entry, estimatedTokens, skipKeys, diag) {
       ranked = orderKeysByRemainingQuota(entry, base2);
     }
   }
-  const endpointKeyIds = entry.platform === "custom" && entry.key_id != null ? customEndpointKeyIds(db2, entry.key_id) : null;
-  for (let attempt = 0; attempt < keys.length; attempt++) {
-    const key = ranked ? ranked[attempt] : keys[idx % keys.length];
-    idx++;
-    if (endpointKeyIds && !endpointKeyIds.has(key.id)) {
-      note("custom-key-mismatch");
-      continue;
-    }
-    const skipId = `${entry.platform}:${entry.model_id}:${key.id}`;
-    if (skipKeys?.has(skipId)) {
-      note("already-failed-this-request");
-      continue;
-    }
-    if (isOnCooldown(entry.platform, entry.model_id, key.id)) {
-      const checkin = entry.platform === "apinex" && getCooldownSource(entry.platform, entry.model_id, key.id) === "checkin";
-      note(checkin ? "checkin-required" : "cooldown");
-      continue;
-    }
-    if (!canUseProvider(entry.platform, key.id)) {
-      note("provider-daily-cap");
-      continue;
-    }
-    if (!canUseProviderMinute(entry.platform, key.id)) {
-      note("provider-minute-cap");
-      continue;
-    }
-    if (!canUseKeyConcurrency(entry.platform, key.id)) {
-      note("key-concurrency");
-      continue;
-    }
-    if (!canMakeRequest(entry.platform, entry.model_id, key.id, limits)) {
-      note("rpm/rpd-limit");
-      continue;
-    }
-    if (!canUseTokens(entry.platform, entry.model_id, key.id, estimatedTokens, limits)) {
-      note("tpm/tpd-limit");
-      continue;
-    }
-    if (!canUseProviderTokens(entry.platform, key.id, entry.model_id, estimatedTokens)) {
-      note("provider-daily-token-cap");
-      continue;
-    }
-    if (!checkMonthlyBudget(key.id, estimatedTokens).allowed) {
-      note("monthly-budget-cap");
-      continue;
-    }
+  const claimKey = (key) => {
     let decryptedKey;
     try {
       decryptedKey = cachedDecrypt(key.id, key.encrypted_key, key.iv, key.auth_tag);
     } catch {
       db2.prepare("UPDATE api_keys SET status = 'error', last_checked_at = datetime('now') WHERE id = ?").run(key.id);
+      walkReads?.platformKeys.delete(entry.platform);
       note("decrypt-error");
-      continue;
+      return null;
     }
     if (entry.platform === "cloudflare" && !cloudflareNeuronsAvailable(decryptedKey)) {
       note("cloudflare-neuron-cap");
-      continue;
+      return null;
     }
     const resolvedProvider = entry.platform === "custom" ? resolveProvider("custom", key.base_url) : provider;
     if (!resolvedProvider) {
       note("no-resolved-provider");
-      continue;
+      return null;
     }
     roundRobinIndex.set(rrKey, idx);
     const proxyUrl = decryptProxyUrl(key);
     const budget = reserveMonthlyBudget(key.id, estimatedTokens);
     if (!budget.allowed) {
       note("monthly-budget-cap");
-      continue;
+      return null;
     }
     const leaseId = acquireLease(entry.platform, entry.model_id, key.id, estimatedTokens);
     return {
@@ -121402,8 +121973,54 @@ function selectKeyForModel(entry, estimatedTokens, skipKeys, diag) {
       release: () => {
         releaseLease(leaseId);
         budget.release();
-      }
+      },
+      waitForSlot: queueForKeyConcurrency(leaseId, entry.platform, key.id)
     };
+  };
+  for (let attempt = 0; attempt < keys.length; attempt++) {
+    const key = ranked ? ranked[attempt] : keys[idx % keys.length];
+    idx++;
+    const skipId = `${entry.platform}:${entry.model_id}:${key.id}`;
+    if (skipKeys?.has(skipId)) {
+      note("already-failed-this-request");
+      continue;
+    }
+    if (isOnCooldown(entry.platform, entry.model_id, key.id)) {
+      const checkin = entry.platform === "apinex" && getCooldownSource(entry.platform, entry.model_id, key.id) === "checkin";
+      note(checkin ? "checkin-required" : "cooldown");
+      continue;
+    }
+    if (!canUseProvider(entry.platform, key.id)) {
+      note("provider-daily-cap");
+      continue;
+    }
+    if (!canUseProviderMinute(entry.platform, key.id)) {
+      note("provider-minute-cap");
+      continue;
+    }
+    if (!canMakeRequest(entry.platform, entry.model_id, key.id, limits)) {
+      note("rpm/rpd-limit");
+      continue;
+    }
+    if (!canUseTokens(entry.platform, entry.model_id, key.id, estimatedTokens, limits)) {
+      note("tpm/tpd-limit");
+      continue;
+    }
+    if (!canUseProviderTokens(entry.platform, key.id, entry.model_id, estimatedTokens)) {
+      note("provider-daily-token-cap");
+      continue;
+    }
+    if (!checkMonthlyBudget(key.id, estimatedTokens).allowed) {
+      note("monthly-budget-cap");
+      continue;
+    }
+    if (!queue && !canUseKeyConcurrency(entry.platform, key.id)) {
+      note("key-concurrency");
+      atCap?.add(entry);
+      continue;
+    }
+    const route = claimKey(key);
+    if (route) return route;
   }
   roundRobinIndex.set(rrKey, idx);
   const summary = Object.entries(skipTally).map(([r, n2]) => `${r}:${n2}`).join(", ") || "no usable key";
@@ -121418,10 +122035,8 @@ function hasOtherUsableKey(modelDbId, excludingKeyId, skipKeys) {
   `).get(modelDbId);
   if (!m) return false;
   const limits = { rpm: m.rpm_limit, rpd: m.rpd_limit, tpm: m.tpm_limit, tpd: m.tpd_limit };
-  const keys = db2.prepare(
-    "SELECT id, model_scope_json FROM api_keys WHERE platform = ? AND enabled = 1 AND status IN ('healthy', 'unknown')"
-  ).all(m.platform);
-  const endpointKeyIds = m.platform === "custom" && m.key_id != null ? customEndpointKeyIds(db2, m.key_id) : null;
+  const keys = usableKeysForPlatform(db2, m.platform);
+  const endpointKeyIds = m.platform === "custom" && m.key_id != null ? endpointKeyIdsFor(db2, m.key_id) : null;
   for (const k of keys) {
     if (k.id === excludingKeyId) continue;
     if (endpointKeyIds && !endpointKeyIds.has(k.id)) continue;
@@ -121445,10 +122060,8 @@ function routableKeyIdsForModel(modelDbId) {
   const db2 = getDb();
   const m = db2.prepare("SELECT platform, model_id, key_id FROM models WHERE id = ?").get(modelDbId);
   if (!m) return [];
-  const keys = db2.prepare(
-    "SELECT id, model_scope_json FROM api_keys WHERE platform = ? AND enabled = 1 AND status IN ('healthy', 'unknown')"
-  ).all(m.platform);
-  const endpointKeyIds = m.platform === "custom" && m.key_id != null ? customEndpointKeyIds(db2, m.key_id) : null;
+  const keys = usableKeysForPlatform(db2, m.platform);
+  const endpointKeyIds = m.platform === "custom" && m.key_id != null ? endpointKeyIdsFor(db2, m.key_id) : null;
   return keys.filter((k) => !endpointKeyIds || endpointKeyIds.has(k.id)).filter((k) => scopeAllows(parseModelScope(k.model_scope_json), m.model_id)).map((k) => k.id);
 }
 function getModelChainRow(db2, modelDbId) {
@@ -121464,11 +122077,11 @@ function getModelChainRow(db2, modelDbId) {
 }
 var CONTEXT_WINDOW_SAFETY_FACTOR = 1.25;
 function fitsContextWindowStrict(contextWindow, estimatedTokens) {
-  if (!passesContextWindowFloor(contextWindow)) return false;
+  if (!passesContextWindowFloor(contextWindow, contextWindowFloor())) return false;
   return contextWindow == null || estimatedTokens <= contextWindow;
 }
 function fitsContextWindow(_platform, contextWindow, estimatedTokens, exactOutputReserve = 0) {
-  if (!passesContextWindowFloor(contextWindow)) return false;
+  if (!passesContextWindowFloor(contextWindow, contextWindowFloor())) return false;
   if (contextWindow == null) return true;
   if (estimatedTokens > contextWindow) return false;
   const reserve = Math.max(0, exactOutputReserve);
@@ -121664,7 +122277,10 @@ function resolveFusionCandidate(modelId, options = {}) {
   }
   return null;
 }
-function routeRequest(estimatedTokens = 1e3, skipKeys, preferredModelDbId, requireVision = false, requireTools = false, skipModels, prefetchedChain, requireStructured = false, skipPlatforms, exactOutputReserve = 0, task, strategyOverride, explicitModel) {
+function routeRequest(...args) {
+  return withWalkReads(() => walkChain(...args));
+}
+function walkChain(estimatedTokens = 1e3, skipKeys, preferredModelDbId, requireVision = false, requireTools = false, skipModels, prefetchedChain, requireStructured = false, skipPlatforms, exactOutputReserve = 0, task, strategyOverride, explicitModel) {
   const db2 = getDb();
   const rawChain = prefetchedChain ?? getActiveChain(db2);
   const chainPreset = rawChain.find((e2) => e2.profile_strategy)?.profile_strategy;
@@ -121720,9 +122336,13 @@ function routeRequest(estimatedTokens = 1e3, skipKeys, preferredModelDbId, requi
       }
     }
   }
-  const keyCounts = usableKeyCountsByPlatform(db2);
+  let keyCounts = usableKeyCountsByPlatform(db2);
   const isRoutable = (e2) => e2.model_db_id === preferredModelDbId || (keyCounts.get(e2.platform) ?? 0) > 0;
-  const routableChain = sortedChain.filter(isRoutable);
+  let routableChain = sortedChain.filter(isRoutable);
+  if (routableChain.length === 0 && sortedChain.length > 0) {
+    keyCounts = usableKeyCountsByPlatform(db2, true);
+    routableChain = sortedChain.filter(isRoutable);
+  }
   const keylessSkipped = sortedChain.length - routableChain.length;
   const keylessLine = keylessSkipped > 0 ? `${keylessSkipped} model(s) skipped: no enabled+healthy key for platform (${[...new Set(sortedChain.filter((e2) => !isRoutable(e2)).map((e2) => e2.platform))].sort().join(", ")})` : null;
   const diag = [];
@@ -121738,6 +122358,7 @@ function routeRequest(estimatedTokens = 1e3, skipKeys, preferredModelDbId, requi
     (fitsContextWindow(e2.platform, e2.context_window, estimatedTokens, exactOutputReserve) ? servingChain : marginDeferred).push(e2);
   }
   servingChain.push(...marginDeferred, ...toolDeferred);
+  const atCap = /* @__PURE__ */ new Set();
   for (const entry of servingChain) {
     const label = `${entry.platform}/${entry.model_id}`;
     if (skipModels?.has(entry.model_db_id)) {
@@ -121770,8 +122391,14 @@ function routeRequest(estimatedTokens = 1e3, skipKeys, preferredModelDbId, requi
       diag.push(`${label}: tpm_limit ${entry.tpm_limit} < estimated ${estimatedTokens}`);
       continue;
     }
-    const route = selectKeyForModel(entry, estimatedTokens, skipKeys, diag);
+    const route = selectKeyForModel(entry, estimatedTokens, skipKeys, diag, { atCap });
     if (route) return route;
+  }
+  if (!skipKeys?.has(NO_KEY_QUEUE)) {
+    for (const entry of atCap) {
+      const route = selectKeyForModel(entry, estimatedTokens, skipKeys, void 0, { queue: true });
+      if (route) return route;
+    }
   }
   const summary = summarizeExhaustion(diag, getSoonestCooldownExpiry(), Date.now(), keylessSkipped);
   throw new RouteError(
@@ -121856,6 +122483,9 @@ function hasEnabledToolsModel() {
   const db2 = getDb();
   return getActiveChain(db2).some((entry) => entry.enabled === 1 && entry.supports_tools === 1);
 }
+
+// server/src/services/fusion.ts
+init_proxy();
 
 // server/src/lib/request-log.ts
 init_db();
@@ -122299,7 +122929,7 @@ function checkVisionCapacity(messages, surface, requestId) {
 }
 
 // server/src/lib/block-cause.ts
-var CONFIG_LINE = /no provider registered|no enabled\+healthy key|no usable key|decrypt-error|no-resolved-provider|custom-key-mismatch/;
+var CONFIG_LINE = /no provider registered|no enabled\+healthy key|no usable key|decrypt-error|no-resolved-provider/;
 var REASON_LINE = /^(.+?):\s*\d+\s+key\(s\)\s—\s+(.*)$/;
 var REASON = /^([^:]+):\d+$/;
 var PROVIDER_LIMIT_REASONS = /* @__PURE__ */ new Set([
@@ -122318,7 +122948,6 @@ var KEY_QUOTA_REASONS = /* @__PURE__ */ new Set([
 var IGNORED_REASONS = /* @__PURE__ */ new Set([
   "already-failed-this-request",
   "decrypt-error",
-  "custom-key-mismatch",
   "no-resolved-provider",
   "no usable key"
 ]);
@@ -122453,6 +123082,10 @@ init_db();
 init_db();
 var REQUEST_MAX_TOKENS_BUDGET_SETTING = "request_max_tokens_budget";
 var MAX_CONSECUTIVE_UPSTREAM_FAILS_SETTING = "max_consecutive_upstream_fails";
+var FALLBACK_MAX_ATTEMPTS_SETTING = "fallback_max_attempts";
+var DEFAULT_FALLBACK_MAX_ATTEMPTS = 20;
+var FALLBACK_MAX_ATTEMPTS_MIN = 1;
+var FALLBACK_MAX_ATTEMPTS_MAX = 100;
 function readGuardrailValue(settingKey, envKey) {
   let stored;
   try {
@@ -122472,6 +123105,20 @@ function getRequestMaxTokensBudget() {
 }
 function getMaxConsecutiveUpstreamFails() {
   return readGuardrailValue(MAX_CONSECUTIVE_UPSTREAM_FAILS_SETTING, "MAX_CONSECUTIVE_UPSTREAM_FAILS");
+}
+function getFallbackMaxAttempts() {
+  let stored;
+  try {
+    stored = getSetting(FALLBACK_MAX_ATTEMPTS_SETTING);
+  } catch {
+    stored = void 0;
+  }
+  for (const raw of [stored, process.env.FALLBACK_MAX_ATTEMPTS]) {
+    if (raw === void 0 || raw.trim() === "") continue;
+    const n2 = Number(raw);
+    if (Number.isInteger(n2) && n2 >= FALLBACK_MAX_ATTEMPTS_MIN && n2 <= FALLBACK_MAX_ATTEMPTS_MAX) return n2;
+  }
+  return DEFAULT_FALLBACK_MAX_ATTEMPTS;
 }
 var TOKEN_BUDGET_OUTPUT_CAP = 4096;
 function applyTokenBudget(estimatedInputTokens, maxTokens) {
@@ -122642,7 +123289,6 @@ function routeOutputBudget(route, estimatedInputTokens) {
 }
 
 // server/src/lib/fallback-loop.ts
-var FALLBACK_MAX_RETRIES = 20;
 var MODEL_FAILURE_WINDOW_MS = 15 * 60 * 1e3;
 var MODEL_FAILURE_THRESHOLD = 3;
 var MODEL_FAILURE_COOLDOWN_MS = 10 * 60 * 1e3;
@@ -122693,31 +123339,37 @@ function isSharedWallet402Platform(platform) {
 function shouldBenchPaymentRequiredAcrossPlatform(route, err) {
   return isApinexCheckinRequired(route.platform, err) || isSharedWallet402Platform(route.platform);
 }
-var KEY_CREDIT_STREAK_WINDOW_MS = 60 * 60 * 1e3;
-var KEY_CREDIT_STREAK_MIN_ERRORS = 5;
-var KEY_CREDIT_STREAK_MIN_MODELS = 3;
-var KEY_CREDIT_STREAK_MIN_SPAN_MS = 10 * 60 * 1e3;
+var KEY_STREAK_WINDOW_MS = 60 * 60 * 1e3;
+var KEY_STREAK_MIN_ERRORS = 5;
+var KEY_STREAK_MIN_MODELS = 3;
+var KEY_STREAK_MIN_SPAN_MS = 10 * 60 * 1e3;
 var keyCreditStreaks = /* @__PURE__ */ new Map();
-function noteKeyCreditFailure(route, decision, skipKeys, now) {
-  const streak = (keyCreditStreaks.get(route.keyId) ?? []).filter((e2) => now - e2.at < KEY_CREDIT_STREAK_WINDOW_MS);
+var keyForbiddenStreaks = /* @__PURE__ */ new Map();
+function noteKeyStreakFailure(streaks, route, decision, skipKeys, now) {
+  const streak = (streaks.get(route.keyId) ?? []).filter((e2) => now - e2.at < KEY_STREAK_WINDOW_MS);
   streak.push({ at: now, modelId: route.modelId });
-  keyCreditStreaks.set(route.keyId, streak);
-  if (streak.length < KEY_CREDIT_STREAK_MIN_ERRORS) return false;
+  streaks.set(route.keyId, streak);
+  if (streak.length < KEY_STREAK_MIN_ERRORS) return;
   const models = new Set(streak.map((e2) => e2.modelId)).size;
-  if (models < KEY_CREDIT_STREAK_MIN_MODELS) return false;
-  if (now - streak[0].at < KEY_CREDIT_STREAK_MIN_SPAN_MS) return false;
-  keyCreditStreaks.delete(route.keyId);
+  if (models < KEY_STREAK_MIN_MODELS) return;
+  if (now - streak[0].at < KEY_STREAK_MIN_SPAN_MS) return;
+  streaks.delete(route.keyId);
+  const [verdict, status] = streaks === keyCreditStreaks ? ["is out of credits", "402"] : ["looks banned", "bare 403"];
   benchKeyAcrossPlatform(
     route,
     decision.durationMs,
     decision.source,
     skipKeys,
-    `is out of credits (${streak.length} x 402 on ${models} models, no success)`
+    `${verdict} (${streak.length} x ${status} on ${models} models, no success)`
   );
-  return true;
 }
-function clearKeyCreditStreak(keyId) {
+function clearKeyStreaks(keyId) {
   keyCreditStreaks.delete(keyId);
+  keyForbiddenStreaks.delete(keyId);
+}
+function resetKeyStreaks() {
+  keyCreditStreaks.clear();
+  keyForbiddenStreaks.clear();
 }
 function applyCooldownForError(route, err, skipKeys, now = Date.now()) {
   const decision = cooldownDecisionForError(route, err);
@@ -122734,7 +123386,9 @@ function applyCooldownForError(route, err, skipKeys, now = Date.now()) {
       isApinexCheckinRequired(route.platform, err) ? "requires daily website check-in" : "is out of credits (402)"
     );
   } else if (isPaymentRequiredError(err) && decision.source === "credit") {
-    noteKeyCreditFailure(route, decision, skipKeys, now);
+    noteKeyStreakFailure(keyCreditStreaks, route, decision, skipKeys, now);
+  } else if (isBareForbiddenError(err)) {
+    noteKeyStreakFailure(keyForbiddenStreaks, route, decision, skipKeys, now);
   }
   return decision;
 }
@@ -122867,7 +123521,7 @@ function noteModelNotFound(route, err, retiredNow) {
 function clearModelFailureWindows() {
   const count = modelFailureTimestamps.size;
   modelFailureTimestamps.clear();
-  keyCreditStreaks.clear();
+  resetKeyStreaks();
   modelNotFoundStreaks.clear();
   return count;
 }
@@ -122877,7 +123531,7 @@ function consumeSkipBenchExemption(route, err) {
     emptyCompletionStreaks.delete(key);
     return false;
   }
-  if (err?.skipModelForRequest === true) return true;
+  if (err?.skipModelForRequest === true && err?.reasoningOnly !== true) return true;
   const streak = (emptyCompletionStreaks.get(key) ?? 0) + 1;
   emptyCompletionStreaks.set(key, streak);
   return streak < EMPTY_COMPLETION_STREAK_LIMIT;
@@ -123029,7 +123683,7 @@ function recordUpstreamSuccess(route, rateLimitTokens, state2) {
   modelNotFoundStreaks.delete(`${route.platform}:${route.modelId}:${route.keyId}`);
   keySuccessSeq.set(route.keyId, (keySuccessSeq.get(route.keyId) ?? 0) + 1);
   clearModelFailure(route);
-  clearKeyCreditStreak(route.keyId);
+  clearKeyStreaks(route.keyId);
   markKeyHealthyFromRequest(route.keyId);
 }
 function classifyAttemptError(err) {
@@ -123255,7 +123909,7 @@ function classifyRoutingDiagLine(line) {
   const monthlyReasons = l.match(/key\(s\) — (.*)$/)?.[1];
   if (monthlyReasons?.split(", ").every((reason) => /^monthly-budget-cap:\d+$/.test(reason))) return "monthly_budget";
   if (monthlyReasons?.split(", ").some((reason) => TIME_BOUND_REASON.test(reason) && !reason.startsWith("monthly-budget-cap"))) return "time_bound";
-  if (/no provider registered|no enabled\+healthy key|no usable key|decrypt-error|no-resolved-provider|custom-key-mismatch/.test(l)) return "config";
+  if (/no provider registered|no enabled\+healthy key|no usable key|decrypt-error|no-resolved-provider/.test(l)) return "config";
   if (TIME_BOUND_REASON.test(l)) return "time_bound";
   return "other";
 }
@@ -123266,6 +123920,10 @@ function failoverDeadEndNote(routeErr, strictPinnedModel) {
   const reason = summary ? `: ${/[.!?]$/.test(summary) ? summary : `${summary}.`}` : ".";
   const pin = strictPinnedModel ? ` The request pinned model '${sanitizeProviderErrorMessage(strictPinnedModel)}', so failover only uses providers that serve that model; send model "auto" to let a different model take over.` : "";
   return ` Failover stopped because no other route could take the request${reason}${pin}`;
+}
+function noProviderKeyError() {
+  const mayRecover = getDb().prepare("SELECT 1 FROM api_keys WHERE enabled = 1 AND (status = 'error' OR (status = 'invalid' AND last_healthy_at IS NOT NULL)) LIMIT 1").get() !== void 0;
+  return mayRecover ? { kind: "unavailable", status: 503, type: "service_unavailable", code: "no_providers_configured" } : { kind: "bad_request", status: 400, type: "invalid_request_error", code: "no_providers_configured" };
 }
 function routingExhaustionBody(routeErr) {
   const diag = Array.isArray(routeErr?.diagnostics) ? routeErr.diagnostics : [];
@@ -123284,10 +123942,7 @@ function routingExhaustionBody(routeErr) {
   }
   if (diag.length === 0 || classes.every((c) => c === "config")) {
     return {
-      kind: "unavailable",
-      status: 503,
-      type: "service_unavailable",
-      code: "no_providers_configured",
+      ...noProviderKeyError(),
       message: diag.length === 0 ? "No provider key or enabled model is set up for this request yet. Add keys from more providers in Keys." : "No provider key is set up for any provider that has this model. Add keys from more providers in Keys."
     };
   }
@@ -123391,7 +124046,7 @@ async function runFallbackLoop(hooks2) {
   }
 }
 async function runFallbackLoopAttempts(hooks2, trace) {
-  const maxRetries = hooks2.maxRetries ?? FALLBACK_MAX_RETRIES;
+  const maxRetries = hooks2.maxRetries ?? getFallbackMaxAttempts();
   const baseBudgetMs = hooks2.timeBudgetMs ?? getFallbackTimeBudgetMs();
   const attemptSilentMs = hooks2.streaming && hooks2.abortInFlight ? Math.max(0, hooks2.attemptSilentMs ?? getAttemptSilentMs()) : 0;
   const startedAt = Date.now();
@@ -123483,6 +124138,21 @@ async function runFallbackLoopAttempts(hooks2, trace) {
     let silentCapFired = false;
     let silentSettled = false;
     try {
+      if (route.waitForSlot) {
+        const budgetLeft = baseBudgetMs > 0 ? baseBudgetMs - (Date.now() - startedAt) : Infinity;
+        const queuedAt = Date.now();
+        const granted = await route.waitForSlot(Math.min(budgetLeft, MAX_KEY_CONCURRENCY_WAIT_MS));
+        if (hooks2.clientGone?.()) {
+          console.log(`[FallbackLoop] client disconnected while queued for a concurrency slot \u2014 stopping without dispatching (${attempts2.length} failed attempt(s))`);
+          return;
+        }
+        if (!granted) {
+          console.log(`[FallbackLoop] ${route.platform} key ${route.keyId}: no concurrency slot after ${Date.now() - queuedAt}ms`);
+          if (!hooks2.state.skipKeys.has(NO_KEY_QUEUE)) attempt--;
+          hooks2.state.skipKeys.add(NO_KEY_QUEUE);
+          continue;
+        }
+      }
       const budgetMs = attempt > 1 ? getEndpointTimeBudgetMs(baseBudgetMs, route.platform, route.endpointScope) : baseBudgetMs;
       if (attempt > 1 && budgetMs > 0 && Date.now() - startedAt >= budgetMs) {
         onExhausted(
@@ -123713,6 +124383,17 @@ var JudgeTimeoutError = class extends Error {
   status = 504;
   judgeTimeout = true;
 };
+var QuorumCancelledError = class extends Error {
+  constructor() {
+    super("cancelled after quorum reached");
+  }
+};
+function onItsRoute(route, call2) {
+  return withModelEgress(route.egress, () => withKeyProxy(route.proxyUrl, call2));
+}
+function isQuorumCancel(sig, err) {
+  return sig?.reason instanceof QuorumCancelledError || err instanceof QuorumCancelledError;
+}
 function newJudgeAttemptGuard(parent) {
   const controller = new AbortController();
   let timer2;
@@ -123762,6 +124443,10 @@ var fusionConfigSchema = external_exports.object({
   models: external_exports.array(external_exports.string().min(1)).optional(),
   // Auto-panel size when `models` is omitted. Clamped to [1, fusion_max_k].
   k: external_exports.number().int().positive().optional(),
+  // Quorum completion target (#2211): stop waiting and cancel remaining
+  // in-flight panel members once this many successful answers have landed.
+  // Clamped to [1, panel.length]. Omit → wait for all dispatched members.
+  quorum: external_exports.number().int().positive().optional(),
   // Judge/synthesizer model id. Omit → the top-ranked available model.
   judge: external_exports.string().min(1).optional(),
   // 'synthesize' (default): one blended answer. 'best_of': skip the judge,
@@ -123779,11 +124464,12 @@ var savedFusionConfigSchema = external_exports.object({
   models: external_exports.array(external_exports.string().min(1)).default([]),
   judge: external_exports.string().min(1).nullable().default(null),
   k: external_exports.number().int().positive(),
+  quorum: external_exports.number().int().positive().nullable().optional().default(null),
   strategy: external_exports.enum(["synthesize", "best_of"]),
   expose_panel: external_exports.boolean()
 });
 function defaultSavedConfig() {
-  return { mode: "auto", models: [], judge: null, k: panelDefaultK(), strategy: "synthesize", expose_panel: false };
+  return { mode: "auto", models: [], judge: null, k: panelDefaultK(), quorum: null, strategy: "synthesize", expose_panel: false };
 }
 function getSavedFusionConfig() {
   const raw = getSetting(SAVED_FUSION_KEY);
@@ -123804,6 +124490,7 @@ function setSavedFusionConfig(input2) {
     models: [...new Set(input2.models)].slice(0, maxK),
     judge: input2.judge && input2.judge.trim() ? input2.judge.trim() : null,
     k: Math.min(Math.max(input2.k, 1), maxK),
+    quorum: input2.quorum != null ? Math.min(Math.max(input2.quorum, 1), maxK) : null,
     strategy: input2.strategy,
     expose_panel: input2.expose_panel
   };
@@ -123830,6 +124517,7 @@ function resolveEffectiveConfig(req) {
   return {
     models,
     k: req.k ?? saved.k,
+    quorum: req.quorum ?? saved.quorum ?? void 0,
     judge: req.judge ?? saved.judge ?? void 0,
     strategy: req.strategy ?? saved.strategy,
     expose_panel: req.expose_panel ?? saved.expose_panel
@@ -123858,11 +124546,14 @@ function addUsage(a, b) {
   };
 }
 async function runModelCall(getRoute, messages, options, estimatedTokens, maxAttempts, noRouteFailure = () => "rate_limited", judge) {
-  const skipKeys = /* @__PURE__ */ new Set();
+  const skipKeys = /* @__PURE__ */ new Set([NO_KEY_QUEUE]);
   const skipModels = /* @__PURE__ */ new Set();
   let lastError;
   let failure2;
   for (let attempt = 0; attempt < maxAttempts; attempt++) {
+    if (!judge && isQuorumCancel(options.signal)) {
+      return { ok: false, aborted: true, error: "cancelled after quorum reached" };
+    }
     if (judge) {
       if (options.signal?.aborted) break;
       if (Date.now() >= judge.deadlineAt) {
@@ -123883,11 +124574,32 @@ async function runModelCall(getRoute, messages, options, estimatedTokens, maxAtt
       route.release?.();
       break;
     }
+    let routeReleased = false;
+    const releaseRoute = () => {
+      if (routeReleased) return;
+      routeReleased = true;
+      route.release?.();
+    };
+    const onQuorumAbort = () => {
+      if (isQuorumCancel(options.signal)) {
+        releaseRoute();
+      }
+    };
+    if (!judge && options.signal) {
+      if (options.signal.aborted) {
+        onQuorumAbort();
+        if (isQuorumCancel(options.signal)) {
+          return { ok: false, aborted: true, error: "cancelled after quorum reached" };
+        }
+      } else {
+        options.signal.addEventListener("abort", onQuorumAbort, { once: true });
+      }
+    }
     const startedAt = Date.now();
     const guard = judge ? newJudgeAttemptGuard(options.signal) : null;
     try {
       const routeOpts = { ...options, contextBudget: routeOutputBudget(route, estimatedTokens) };
-      let pending = route.provider.chatCompletion(route.apiKey, messages, route.modelId, guard ? { ...routeOpts, signal: guard.signal } : routeOpts);
+      let pending = onItsRoute(route, () => route.provider.chatCompletion(route.apiKey, messages, route.modelId, guard ? { ...routeOpts, signal: guard.signal } : routeOpts));
       if (guard && judge) {
         const waitMs = Math.min(judge.attemptMs, judge.deadlineAt - Date.now());
         guard.arm(waitMs, `fusion judge ${route.displayName}: no answer within ${Math.max(1, waitMs)}ms (judge timeout)`);
@@ -123898,6 +124610,9 @@ async function runModelCall(getRoute, messages, options, estimatedTokens, maxAtt
       const text = contentToString(choice?.message?.content ?? "");
       const toolCalls = choice?.message?.tool_calls;
       const hasToolCalls = Array.isArray(toolCalls) && toolCalls.length > 0;
+      if (!text && !hasToolCalls && !judge && isQuorumCancel(options.signal)) {
+        return { ok: false, aborted: true, error: "cancelled after quorum reached" };
+      }
       if (!text && !hasToolCalls) {
         logRequest(route.platform, route.modelId, route.keyId, "error", 0, 0, Date.now() - startedAt, "empty completion (fusion)", null, FUSION_TAG, null, "http");
         skipKeys.add(`${route.platform}:${route.modelId}:${route.keyId}`);
@@ -123911,7 +124626,7 @@ async function runModelCall(getRoute, messages, options, estimatedTokens, maxAtt
       recordRequest(route.platform, route.modelId, route.keyId);
       recordTokens(route.platform, route.modelId, route.keyId, usage2.total_tokens);
       recordSuccess(route.modelDbId);
-      clearKeyCreditStreak(route.keyId);
+      clearKeyStreaks(route.keyId);
       logRequest(route.platform, route.modelId, route.keyId, "success", usage2.prompt_tokens ?? 0, usage2.completion_tokens ?? 0, Date.now() - startedAt, null, null, FUSION_TAG, null, "http");
       return {
         ok: true,
@@ -123925,6 +124640,9 @@ async function runModelCall(getRoute, messages, options, estimatedTokens, maxAtt
       const err = guard?.timedOut ?? caught;
       if (guard?.timedOut) skipModels.add(route.modelDbId);
       if (judge && isClientAbortError(err)) break;
+      if (!judge && isQuorumCancel(options.signal, caught)) {
+        return { ok: false, aborted: true, error: "cancelled after quorum reached" };
+      }
       const safe = sanitizeProviderErrorMessage(err?.message);
       const attribution = failureAttributionFor(err);
       logRequest(route.platform, route.modelId, route.keyId, "error", 0, 0, Date.now() - startedAt, safe, null, FUSION_TAG, null, "http", attribution);
@@ -123951,8 +124669,11 @@ async function runModelCall(getRoute, messages, options, estimatedTokens, maxAtt
       }
       break;
     } finally {
+      if (!judge && options.signal) {
+        options.signal.removeEventListener("abort", onQuorumAbort);
+      }
       guard?.dispose();
-      route.release?.();
+      releaseRoute();
     }
   }
   if (failure2 == null) {
@@ -123964,7 +124685,7 @@ async function runModelCall(getRoute, messages, options, estimatedTokens, maxAtt
   return { ok: false, error: lastError ?? "no available key for model", failure: failure2 };
 }
 async function runJudgeStreaming(getRoute, messages, options, estimatedTokens, maxAttempts, cb, limits) {
-  const skipKeys = /* @__PURE__ */ new Set();
+  const skipKeys = /* @__PURE__ */ new Set([NO_KEY_QUEUE]);
   const skipModels = /* @__PURE__ */ new Set();
   let lastError;
   for (let attempt = 0; attempt < maxAttempts; attempt++) {
@@ -124000,7 +124721,7 @@ async function runJudgeStreaming(getRoute, messages, options, estimatedTokens, m
       armWatchdog();
       iterator = route.provider.streamChatCompletion(route.apiKey, messages, route.modelId, routeOpts)[Symbol.asyncIterator]();
       while (true) {
-        const step = await guard.race(iterator.next());
+        const step = await guard.race(onItsRoute(route, () => iterator.next()));
         if (step.done) {
           finished = true;
           break;
@@ -124029,7 +124750,7 @@ async function runJudgeStreaming(getRoute, messages, options, estimatedTokens, m
       recordRequest(route.platform, route.modelId, route.keyId);
       recordTokens(route.platform, route.modelId, route.keyId, usage2.total_tokens);
       recordSuccess(route.modelDbId);
-      clearKeyCreditStreak(route.keyId);
+      clearKeyStreaks(route.keyId);
       logRequest(route.platform, route.modelId, route.keyId, "success", estimatedTokens, out, Date.now() - startedAt, null, null, FUSION_TAG, null, "http");
       return { ok: true, route, text, usage: usage2 };
     } catch (caught) {
@@ -124211,7 +124932,7 @@ async function runFusion(params) {
       400
     );
   }
-  const runSlot = (cand, slotOptions = options) => runModelCall(
+  const runSlot = (cand, slotOptions = options, emitHook = true) => runModelCall(
     (skipKeys) => routePinnedModel(cand.modelDbId, estimatedTokens, skipKeys),
     messages,
     slotOptions,
@@ -124219,6 +124940,16 @@ async function runFusion(params) {
     MAX_SLOT_ATTEMPTS,
     () => pinnedModelFitsRequestSize(cand.modelDbId, estimatedTokens) ? "rate_limited" : "context_too_large"
   ).then((outcome) => {
+    if (outcome.aborted) {
+      return {
+        modelDbId: cand.modelDbId,
+        platform: cand.platform,
+        modelId: cand.modelId,
+        displayName: cand.displayName,
+        status: "aborted",
+        error: "cancelled after quorum reached"
+      };
+    }
     const returnedToolCalls = outcome.toolCalls;
     const forbiddenToolCall = options.tool_choice === "none" && !!returnedToolCalls?.length;
     const wrongNamedTool = !!requiredToolName && !!returnedToolCalls?.length && returnedToolCalls.some((tc) => tc.function?.name !== requiredToolName);
@@ -124241,10 +124972,13 @@ async function runFusion(params) {
       error: wrongNamedTool ? `provider returned a tool call other than required function '${requiredToolName}'` : forbiddenToolCall ? "provider returned a tool call despite tool_choice=none" : outcome.error,
       failure: outcome.ok ? "error" : outcome.failure
     };
-    hooks2?.onPanel?.({ platform: answer.platform, model: answer.modelId, status: answer.status, content: answer.content, tool_calls: answer.toolCalls, error: answer.error });
+    if (emitHook) {
+      hooks2?.onPanel?.({ platform: answer.platform, model: answer.modelId, status: answer.status, content: answer.content, tool_calls: answer.toolCalls, error: answer.error });
+    }
     return answer;
   });
   const target = panel.length;
+  const quorumTarget = config2.quorum != null ? Math.min(Math.max(config2.quorum, 1), panel.length) : panel.length;
   const candidates2 = [...panel, ...overflow];
   const answers = [];
   let okCount = 0;
@@ -124267,6 +125001,80 @@ async function runFusion(params) {
         if (!acceptsToolCall || !requiresToolCall && okCount >= target) break;
       }
     }
+  } else if (quorumTarget < panel.length) {
+    const quorumController = new AbortController();
+    const quorumSignal = options.signal ? AbortSignal.any([options.signal, quorumController.signal]) : quorumController.signal;
+    const quorumSlotOptions = { ...options, signal: quorumSignal };
+    await new Promise((resolveQuorum) => {
+      const inFlight3 = /* @__PURE__ */ new Map();
+      let nextSlotId = 0;
+      let done = false;
+      const finish = () => {
+        if (done) return;
+        done = true;
+        resolveQuorum();
+      };
+      const launch = (cand) => {
+        const slotId = nextSlotId++;
+        inFlight3.set(slotId, cand);
+        void runSlot(cand, quorumSlotOptions, false).then(
+          (answer) => {
+            if (done) return;
+            inFlight3.delete(slotId);
+            answers.push(answer);
+            hooks2?.onPanel?.({ platform: answer.platform, model: answer.modelId, status: answer.status, content: answer.content, tool_calls: answer.toolCalls, error: answer.error });
+            const usable = answer.status === "ok" && (answer.content || (answer.toolCalls?.length ?? 0) > 0);
+            if (usable) {
+              okCount++;
+              if (okCount >= quorumTarget) {
+                quorumController.abort(new QuorumCancelledError());
+                for (const pendingCand of inFlight3.values()) {
+                  const abortedAnswer = {
+                    modelDbId: pendingCand.modelDbId,
+                    platform: pendingCand.platform,
+                    modelId: pendingCand.modelId,
+                    displayName: pendingCand.displayName,
+                    status: "aborted",
+                    error: "cancelled after quorum reached"
+                  };
+                  answers.push(abortedAnswer);
+                  hooks2?.onPanel?.({ platform: abortedAnswer.platform, model: abortedAnswer.modelId, status: "aborted", error: abortedAnswer.error });
+                }
+                inFlight3.clear();
+                finish();
+                return;
+              }
+            } else if (!options.signal?.aborted && okCount + inFlight3.size < target && cursor < candidates2.length) {
+              launch(candidates2[cursor++]);
+            }
+            if (inFlight3.size === 0) finish();
+          },
+          (reason) => {
+            if (done) return;
+            inFlight3.delete(slotId);
+            const failedAnswer = {
+              modelDbId: cand.modelDbId,
+              platform: cand.platform,
+              modelId: cand.modelId,
+              displayName: cand.displayName,
+              status: "failed",
+              error: sanitizeProviderErrorMessage(reason?.message),
+              failure: "error"
+            };
+            answers.push(failedAnswer);
+            hooks2?.onPanel?.({ platform: failedAnswer.platform, model: failedAnswer.modelId, status: "failed", error: failedAnswer.error });
+            if (!options.signal?.aborted && okCount + inFlight3.size < target && cursor < candidates2.length) {
+              launch(candidates2[cursor++]);
+            }
+            if (inFlight3.size === 0) finish();
+          }
+        );
+      };
+      const initialWave = candidates2.slice(0, panel.length);
+      cursor = initialWave.length;
+      for (const cand of initialWave) launch(cand);
+      if (inFlight3.size === 0) finish();
+    });
   } else {
     while (okCount < target && cursor < candidates2.length) {
       const wave = candidates2.slice(cursor, cursor + (target - okCount));
@@ -124421,6 +125229,7 @@ async function runFusion(params) {
       strategy,
       synthesized,
       judge: judgeModelLabel,
+      ...!requireTools && config2.quorum != null ? { quorum: quorumTarget } : {},
       // Why the answer is best-of although synthesis was asked for.
       ...judgeError ? { judge_error: truncateReason(judgeError) } : {},
       panel_requested: panel.map((p) => p.modelId),
@@ -125002,8 +125811,8 @@ modelsRouter.get("/", (_req, res) => {
 });
 
 // server/src/routes/proxy.ts
-var import_express6 = __toESM(require_express2(), 1);
 import crypto14 from "crypto";
+var import_express6 = __toESM(require_express2(), 1);
 
 // server/src/services/rerank.ts
 init_db();
@@ -125086,7 +125895,8 @@ async function callProvider2(cand, model, query, documents, topN) {
   if (results.length === 0) throw new RerankError("upstream returned no valid rerank hits", 502);
   return { modelId, results };
 }
-async function runRerank(model, query, documents, topN) {
+async function runRerank(requestedModel, query, documents, topN) {
+  const model = requestedModel === "auto" ? void 0 : requestedModel;
   if (documents.length > MAX_DOCUMENTS) {
     throw new RerankError(`Too many documents: ${documents.length} (max ${MAX_DOCUMENTS})`, 400);
   }
@@ -126020,6 +126830,38 @@ function wantsReadyOnlyListing(query) {
   if (LISTING_FILTER_PARAMS.some((param) => query[param] !== void 0)) return false;
   return isModelsReadyOnlyDefault();
 }
+function parseCapabilityFilters(query) {
+  const filters = {};
+  if (query.min_context !== void 0) {
+    const value = query.min_context;
+    if (typeof value !== "string" || !/^\d{1,15}$/.test(value)) {
+      return { param: "min_context", message: "min_context must be a whole number of tokens" };
+    }
+    filters.minContext = Number(value);
+  }
+  for (const [param, key] of [["supports_tools", "supportsTools"], ["supports_vision", "supportsVision"]]) {
+    if (query[param] === void 0) continue;
+    const value = String(query[param]).toLowerCase();
+    if (value !== "true" && value !== "false") {
+      return { param, message: `${param} must be true or false` };
+    }
+    filters[key] = value === "true";
+  }
+  if (query.platform !== void 0) {
+    if (typeof query.platform !== "string" || query.platform.trim() === "") {
+      return { param: "platform", message: "platform must be one provider slug, for example groq" };
+    }
+    filters.platform = query.platform.trim().toLowerCase();
+  }
+  return { filters };
+}
+function matchesCapabilityFilters(model, filters) {
+  if (filters.minContext !== void 0 && (model.contextWindow ?? -1) < filters.minContext) return false;
+  if (filters.supportsTools !== void 0 && model.supportsTools !== filters.supportsTools) return false;
+  if (filters.supportsVision !== void 0 && model.supportsVision !== filters.supportsVision) return false;
+  if (filters.platform !== void 0 && !model.platforms.some((p) => p.toLowerCase() === filters.platform)) return false;
+  return true;
+}
 function readyNowFilter() {
   const db2 = getDb();
   const retired = new Set(db2.prepare(`
@@ -126053,6 +126895,9 @@ function servableContextWindow(windows2) {
   if (known.length === 0) return null;
   return known[Math.floor(known.length / 2)];
 }
+function agentContextWindow(models) {
+  return servableContextWindow(models.filter((m) => m.supportsTools).map((m) => m.contextWindow)) ?? servableContextWindow(models.map((m) => m.contextWindow));
+}
 function autoMaxContextWindow() {
   let chain;
   try {
@@ -126076,6 +126921,9 @@ function routableModelSql(profileId) {
   return `(m.enabled = 1 AND NOT ${retiredUpstreamSwitchedOffSql(profileId)})`;
 }
 function buildModelListing() {
+  return withWalkReads(listModels);
+}
+function listModels() {
   const db2 = getDb();
   const routable = routableModelSql(getActiveProfileId(db2));
   const availableExpr = `
@@ -126148,9 +126996,7 @@ function buildModelListing() {
     }));
   }
   allListed.sort((a, b) => b.available - a.available || b.enabled - a.enabled || a.intel - b.intel || a.name.localeCompare(b.name));
-  const autoContextWindow = servableContextWindow(
-    allListed.filter((m) => m.available === 1).map((m) => m.contextWindow)
-  );
+  const autoContextWindow = agentContextWindow(allListed.filter((m) => m.available === 1));
   return { models: allListed, autoContextWindow };
 }
 
@@ -126270,6 +127116,22 @@ function classifyClaudeFamily(model) {
   if (m.startsWith("claude")) return "default";
   return null;
 }
+var REFUSE_UNMAPPED_KEY = "reject_unmapped_claude_models";
+function refusesUnmappedClaudeNames() {
+  return getSetting(REFUSE_UNMAPPED_KEY) === "1";
+}
+function setRefusesUnmappedClaudeNames(on) {
+  setSetting(REFUSE_UNMAPPED_KEY, on ? "1" : "0");
+}
+function unmappedClaudeNameError(model) {
+  const name = (model ?? "").trim();
+  if (!name || /^(?:auto|default|freellmapi-auto)$/i.test(name)) return null;
+  const family = classifyClaudeFamily(name);
+  if (!family || !refusesUnmappedClaudeNames()) return null;
+  const resolved = resolveAnthropicModel(name);
+  if (resolved.modelId || resolved.tierDbIds?.length) return null;
+  return `No model is chosen for '${name.slice(0, 80)}', and this gateway is set to refuse Claude names that have none. In the dashboard, choose a model for the "${family}" family under Claude (Anthropic) model mapping, or turn that setting off.`;
+}
 function lookupTierDbIds(tier) {
   const labels = TIER_SIZE_LABELS[tier];
   const placeholders = labels.map(() => "?").join(", ");
@@ -126317,6 +127179,8 @@ function resolveListedClaudeAlias(model) {
   const id = (model ?? "").trim().toLowerCase();
   if (!CLAUDE_FAMILY_ALIASES.some((alias) => alias.id === id)) return null;
   if (getDb().prepare("SELECT 1 FROM models WHERE model_id = ? LIMIT 1").get(model.trim())) return null;
+  const refused = unmappedClaudeNameError(id);
+  if (refused) return { kind: "refused", message: refused };
   const resolved = resolveAnthropicModel(id);
   if (resolved.modelId) return { kind: "model", modelId: resolved.modelId };
   if (resolved.tierDbIds?.length) return { kind: "tier", dbIds: resolved.tierDbIds };
@@ -126324,7 +127188,7 @@ function resolveListedClaudeAlias(model) {
 }
 function claudeFamilyDiscoveryEntries() {
   const map2 = getClaudeModelMap();
-  return CLAUDE_FAMILY_ALIASES.map(({ id, family, label }) => {
+  return CLAUDE_FAMILY_ALIASES.filter(({ id }) => !unmappedClaudeNameError(id)).map(({ id, family, label }) => {
     const target = map2[family];
     return {
       id,
@@ -126697,14 +127561,14 @@ var BUILTIN_FILTERS = [
 ].map((rule) => filterRuleSchema.parse(rule));
 
 // server/src/services/compression/engines/custom-filters.ts
-import fs4 from "node:fs";
+import fs5 from "node:fs";
 import os from "node:os";
 import path7 from "node:path";
 var cacheKey = "";
 var cached3 = [];
 function readFilterFile(file2) {
   try {
-    const parsed = JSON.parse(fs4.readFileSync(file2, "utf8"));
+    const parsed = JSON.parse(fs5.readFileSync(file2, "utf8"));
     const values = Array.isArray(parsed) ? parsed : parsed && typeof parsed === "object" && Array.isArray(parsed.filters) ? parsed.filters : [parsed];
     return values.flatMap((value) => {
       const result = filterRuleSchema.safeParse(value);
@@ -126720,7 +127584,7 @@ function loadCustomFilters(trustProjectFilters) {
   const filters = [];
   const userDir = path7.join(os.homedir(), ".freellmapi", "filters");
   try {
-    for (const name of fs4.readdirSync(userDir).filter((name2) => name2.endsWith(".json")).sort()) {
+    for (const name of fs5.readdirSync(userDir).filter((name2) => name2.endsWith(".json")).sort()) {
       filters.push(...readFilterFile(path7.join(userDir, name)));
     }
   } catch {
@@ -127005,7 +127869,7 @@ registerEngine(jsonCompactEngine);
 
 // server/src/services/compression/engines/relevance.ts
 function words(text) {
-  return new Set(text.toLowerCase().match(/[a-zA-Z0-9_\u00C0-\u024F\u0370-\u03FF\u0400-\u04FF\u0600-\u06FF\u4E00-\u9FFF]{2,}/gu) ?? []);
+  return new Set(text.toLowerCase().match(/[a-zA-Z0-9_\u00C0-\u024F\u0370-\u03FF\u0400-\u04FF\u0590-\u06FF\u0900-\u097F\u0E00-\u0E7F\u1100-\u11FF\u3040-\u30FF\u3130-\u318F\u4E00-\u9FFF\uAC00-\uD7AF]{2,}/gu) ?? []);
 }
 function sentences(text) {
   return text.match(/[^.!?\n]+(?:[.!?]+|$)|[^\n]+\n/g)?.filter(Boolean) ?? [text];
@@ -127428,15 +128292,15 @@ function stablePrefixIndexes(messages, enabled) {
     if (message.role !== "system") return;
     const content = textContent(message);
     if (!content) return;
-    const hash3 = crypto13.createHash("sha256").update(content).digest("hex");
-    const indexes = indexesByHash.get(hash3) ?? [];
+    const hash4 = crypto13.createHash("sha256").update(content).digest("hex");
+    const indexes = indexesByHash.get(hash4) ?? [];
     indexes.push(index);
-    indexesByHash.set(hash3, indexes);
+    indexesByHash.set(hash4, indexes);
   });
-  for (const [hash3, indexes] of indexesByHash) {
-    const count = (prefixOccurrences.get(hash3) ?? 0) + 1;
-    prefixOccurrences.delete(hash3);
-    prefixOccurrences.set(hash3, count);
+  for (const [hash4, indexes] of indexesByHash) {
+    const count = (prefixOccurrences.get(hash4) ?? 0) + 1;
+    prefixOccurrences.delete(hash4);
+    prefixOccurrences.set(hash4, count);
     if (count >= 3) {
       for (const index of indexes) frozen.add(index);
     }
@@ -127647,6 +128511,7 @@ function setDecisionRoutingSettings(patch) {
     const model = patch.model.trim();
     if (!model) throw new Error('decision model must be a model id or "auto"');
     if (model === "text-sentiment-analyzer") throw new Error("Nyckel is sentiment-only, not a routing model");
+    if (model === "sentimentanalysis") throw new Error("APIVerve is sentiment-only, not a routing model");
     setSetting(DECISION_MODEL_KEY, model);
   }
   if (patch.minProbability !== void 0) {
@@ -127754,7 +128619,7 @@ function routingStrategyHeader(pick2) {
 }
 function getDecisionRoutingStatus() {
   const settings = getDecisionRoutingSettings();
-  const candidates2 = listDecisionModels().filter((m) => m.enabled && m.platform !== "nyckel" && !isClairic(m.modelId)).filter((m) => settings.model === "auto" ? !AUTO_SKIP_PLATFORMS.has(m.platform) : m.modelId === settings.model).sort((a, b) => a.priority - b.priority || a.id - b.id);
+  const candidates2 = listDecisionModels().filter((m) => m.enabled && m.platform !== "nyckel" && m.platform !== "apiverve" && !isClairic(m.modelId)).filter((m) => settings.model === "auto" ? !AUTO_SKIP_PLATFORMS.has(m.platform) : m.modelId === settings.model).sort((a, b) => a.priority - b.priority || a.id - b.id);
   return {
     ...settings,
     ready: candidates2.some((m) => m.healthyKeyCount > 0),
@@ -127792,6 +128657,22 @@ function startStreamKeepalive(intervalMs, isDone, keepalive) {
     clearInterval(timer2);
   }
   return stop;
+}
+
+// server/src/lib/empty-turn.ts
+function emptyCompletionError(displayName, turn) {
+  const reasoningOnly = typeof turn.reasoning === "string" && turn.reasoning.trim().length > 0;
+  const detail = reasoningOnly ? `reasoning only, no content and no tool calls${turn.finishReason ? `, finish_reason=${turn.finishReason}` : ""}` : turn.detail;
+  const err = new Error(`empty completion from ${displayName}${detail ? ` (${detail})` : ""}`);
+  if (turn.finishReason === "length") err.skipBench = true;
+  if (reasoningOnly) {
+    err.skipModelForRequest = true;
+    err.reasoningOnly = true;
+  }
+  return err;
+}
+function isReasoningOnlyEmptyCompletion(err) {
+  return err?.reasoningOnly === true;
 }
 
 // server/src/routes/proxy.ts
@@ -127833,10 +128714,7 @@ function quotaContextForRoute(route, endpoint) {
   };
 }
 function getRequestGroupId(req) {
-  const raw = req.headers["x-request-id"];
-  const value = Array.isArray(raw) ? raw[0] : raw;
-  const trimmed = value?.trim();
-  return trimmed || crypto14.randomUUID();
+  return resolveRequestId(req);
 }
 function shortRequestId(requestId) {
   return requestId.replace(/-/g, "").slice(0, 6);
@@ -127975,12 +128853,24 @@ proxyRouter.get("/models", (req, res) => {
     exhausted: "exhausted"
   };
   const es = esValues[String(req.query.execution_status ?? "").toLowerCase()];
+  const capabilities = parseCapabilityFilters(req.query);
+  if ("message" in capabilities) {
+    res.status(400).json({
+      error: { message: capabilities.message, type: "invalid_request_error", code: "invalid_value", param: capabilities.param }
+    });
+    return;
+  }
   res.json({
     object: "list",
     // #2051: with the dashboard switch on, a request that names no filter of
     // its own lists only what can take a request right now. Any filter in the
     // query (including `?execution_status=all`) keeps the behaviour above.
-    data: buildCatalogEntries({ onlyAvailable, executionStatus: es, readyOnly: wantsReadyOnlyListing(req.query) })
+    data: buildCatalogEntries({
+      onlyAvailable,
+      executionStatus: es,
+      readyOnly: wantsReadyOnlyListing(req.query),
+      capabilities: capabilities.filters
+    })
   });
 });
 proxyRouter.get("/codex/models", (req, res) => {
@@ -127999,7 +128889,7 @@ proxyRouter.get(["/models/:id", "/models/*rest"], (req, res) => {
     });
     return;
   }
-  const entry = buildCatalogEntries().find((m) => m.id === id);
+  const entry = findCatalogEntryForRetrieve(id);
   if (!entry) {
     res.status(404).json({
       error: { message: `Model not found: ${id}`, type: "invalid_request_error", code: "model_not_found", param: "id" }
@@ -128008,6 +128898,30 @@ proxyRouter.get(["/models/:id", "/models/*rest"], (req, res) => {
   }
   res.json({ ...entry, object: "model" });
 });
+function maybeDecodeModelId(id) {
+  if (!/%[0-9A-Fa-f]{2}/.test(id)) return null;
+  try {
+    const decoded = decodeURIComponent(id);
+    return decoded !== id ? decoded : null;
+  } catch {
+    return null;
+  }
+}
+function findCatalogEntryForRetrieve(id) {
+  const entries = buildCatalogEntries();
+  const decoded = maybeDecodeModelId(id);
+  return lookupCatalogEntry(entries, id) ?? (decoded ? lookupCatalogEntry(entries, decoded) : void 0);
+}
+function lookupCatalogEntry(entries, id) {
+  const exact = entries.find((m) => m.id === id);
+  if (exact) return exact;
+  const groups = getModelGroups();
+  const resolved = resolveRequestedIdForDispatch(id, groups);
+  if (!resolved || resolveModelGroupCandidates(resolved.memberDbIds, resolved.demotedDbIds).length === 0) return void 0;
+  const owner = groups.find((g) => g.members.some((m) => m.model_db_id === resolved.memberDbIds[0]));
+  if (!owner) return void 0;
+  return entries.find((m) => m.id === owner.canonicalId);
+}
 function buildCatalogEntries(filters = {}) {
   const { models: allListed, autoContextWindow } = buildModelListing();
   const listed = filters.onlyAvailable ? allListed.filter((m) => m.available === 1) : allListed;
@@ -128025,7 +128939,7 @@ function buildCatalogEntries(filters = {}) {
                    AND (m.key_id IS NULL OR k.id = m.key_id)
                )
            ) AS usable,
-           (SELECT json_group_array(m2.context_window)
+           (SELECT json_group_array(json_object('contextWindow', m2.context_window, 'supportsTools', m2.supports_tools))
             FROM profile_models pm2
             JOIN models m2 ON m2.id = pm2.model_db_id AND m2.enabled = 1
             WHERE pm2.profile_id = p.id AND pm2.enabled = 1) AS ctxs
@@ -128046,6 +128960,8 @@ function buildCatalogEntries(filters = {}) {
     unavailable_reason: null
   })) : [];
   const esFiltered = readyNow ? listed.filter(readyNow.isReady) : filters.executionStatus ? listed.filter((m) => m.executionStatus === filters.executionStatus) : listed;
+  const { capabilities } = filters;
+  const catalogRows = capabilities ? esFiltered.filter((m) => matchesCapabilityFilters(m, capabilities)) : esFiltered;
   const chainReady = (model) => {
     if (!readyNow) return true;
     try {
@@ -128089,7 +129005,10 @@ function buildCatalogEntries(filters = {}) {
     ...chainReady(AUTO_MODEL_ID) ? [autoEntry, fusionEntry] : [],
     ...claudeFamilyEntries,
     ...profileRows.filter((p) => chainReady(`auto:${p.name.toLowerCase()}`)).map((p) => {
-      const ctx = advertisedContextWindow(servableContextWindow(JSON.parse(p.ctxs ?? "[]")));
+      const members2 = JSON.parse(p.ctxs ?? "[]");
+      const ctx = advertisedContextWindow(agentContextWindow(
+        members2.map((m) => ({ contextWindow: m.contextWindow, supportsTools: m.supportsTools === 1 }))
+      ));
       return {
         id: `auto:${p.name.toLowerCase()}`,
         object: "model",
@@ -128102,7 +129021,7 @@ function buildCatalogEntries(filters = {}) {
         unavailable_reason: p.usable === 1 ? null : "no_models"
       };
     }),
-    ...esFiltered.map((m) => ({
+    ...catalogRows.map((m) => ({
       id: m.id,
       object: "model",
       created: 0,
@@ -128121,7 +129040,11 @@ function buildCatalogEntries(filters = {}) {
       // a unify group this is the intersection over member platforms — a
       // param is only advertised when every platform the router might pick
       // honors it.
-      supported_parameters: supportedParametersForPlatforms(m.platforms, { tools: m.supportsTools })
+      supported_parameters: supportedParametersForPlatforms(m.platforms, { tools: m.supportsTools }),
+      // The values the capability filters above match on (#2555).
+      platforms: m.platforms,
+      supports_tools: m.supportsTools,
+      supports_vision: m.supportsVision
     }))
   ];
 }
@@ -128185,7 +129108,6 @@ proxyRouter.get("/usage", (req, res) => {
     }))
   });
 });
-var MAX_RETRIES = 20;
 var toolCallSchema = external_exports.object({
   id: external_exports.string().optional(),
   type: external_exports.literal("function").optional(),
@@ -128867,6 +129789,10 @@ proxyRouter.post("/completions", async (req, res) => {
   const { model: clientModel, prompt, suffix, temperature, top_p, stream } = parsed.data;
   const requestedModelLabel = clientModel ?? "auto";
   const claudeAlias = resolveListedClaudeAlias(clientModel);
+  if (claudeAlias?.kind === "refused") {
+    res.status(404).json({ error: { message: claudeAlias.message, type: "invalid_request_error", code: "model_not_found", param: "model" } });
+    return;
+  }
   const requestedModel = claudeAlias?.kind === "model" ? claudeAlias.modelId : claudeAlias ? "auto" : clientModel;
   const aliasTierChain = claudeAlias?.kind === "tier" ? resolveModelGroupCandidates(claudeAlias.dbIds) : [];
   const max_tokens = parsed.data.max_tokens != null && parsed.data.max_tokens > 0 ? parsed.data.max_tokens : 128;
@@ -128899,11 +129825,12 @@ proxyRouter.post("/completions", async (req, res) => {
         const placeholders = members2.map(() => "?").join(",");
         const anyEnabled = db2.prepare(`SELECT 1 FROM models m WHERE m.id IN (${placeholders}) AND m.enabled = 1 AND NOT ${retiredUpstreamSwitchedOffSql(getActiveProfileId(db2))} LIMIT 1`).get(...members2);
         if (anyEnabled) {
-          res.status(503).json({
+          const { status, type, code } = noProviderKeyError();
+          res.status(status).json({
             error: {
               message: `Model '${requestedModel}' has no providers with an enabled key. Add a provider API key for it, use 'auto' (or omit the 'model' field) to auto-route, or call /v1/models for the available list.`,
-              type: "service_unavailable",
-              code: "no_providers_configured"
+              type,
+              code
             },
             execution_id: requestGroupId
           });
@@ -128979,7 +129906,6 @@ proxyRouter.post("/completions", async (req, res) => {
   }
   try {
     await runFallbackLoop({
-      maxRetries: MAX_RETRIES,
       state: state2,
       attemptLog,
       logIdentity: { surface: "legacy completions", requestId: requestGroupId, requestedModel: requestedModelLabel },
@@ -129022,6 +129948,7 @@ proxyRouter.post("/completions", async (req, res) => {
           let headerSent = false;
           let ttfbMs = null;
           let sawText = false;
+          let sawReasoning = "";
           let upstreamFinish = null;
           const buffered = [];
           const sendSseHeaders = () => {
@@ -129062,6 +129989,7 @@ proxyRouter.post("/completions", async (req, res) => {
               const text2 = streamChunkText(chunk);
               if (text2.length > 0) sawText = true;
               const reasoning = streamReasoningText(chunk);
+              if (!sawText && reasoning.length > 0) sawReasoning += reasoning;
               if (ttfbMs === null && (text2.length > 0 || reasoning.length > 0)) {
                 ttfbMs = Date.now() - start;
               }
@@ -129083,10 +130011,7 @@ proxyRouter.post("/completions", async (req, res) => {
               return "committed";
             }
             if (!sawText) {
-              throw Object.assign(
-                new Error(`empty completion from ${route.displayName} (legacy stream produced no text)`),
-                upstreamFinish === "length" ? { skipBench: true } : {}
-              );
+              throw emptyCompletionError(route.displayName, { reasoning: sawReasoning, finishReason: upstreamFinish, detail: "legacy stream produced no text" });
             }
             flushHeaders();
             res.write("data: [DONE]\n\n");
@@ -129134,10 +130059,7 @@ proxyRouter.post("/completions", async (req, res) => {
         );
         const text = completionTextFromChat(result);
         if (!text) {
-          throw Object.assign(
-            new Error(`empty completion from ${route.displayName}`),
-            result.choices?.[0]?.finish_reason === "length" ? { skipBench: true } : {}
-          );
+          throw emptyCompletionError(route.displayName, { reasoning: completionReasoningText(result), finishReason: result.choices?.[0]?.finish_reason });
         }
         if (isUpstreamClassificationOutput(text, route.platform)) {
           throw Object.assign(
@@ -129272,6 +130194,10 @@ proxyRouter.post("/chat/completions", async (req, res) => {
   const { model: clientModel, temperature, top_p, stream } = parsed.data;
   const requestedModelLabel = clientModel ?? "auto";
   const claudeAlias = resolveListedClaudeAlias(clientModel);
+  if (claudeAlias?.kind === "refused") {
+    res.status(404).json({ error: { message: claudeAlias.message, type: "invalid_request_error", code: "model_not_found", param: "model" } });
+    return;
+  }
   const requestedModel = claudeAlias?.kind === "model" ? claudeAlias.modelId : claudeAlias ? "auto" : clientModel;
   const aliasTierChain = claudeAlias?.kind === "tier" ? resolveModelGroupCandidates(claudeAlias.dbIds) : [];
   const requestedMaxTokens = parsed.data.max_tokens ?? parsed.data.max_completion_tokens;
@@ -129366,6 +130292,16 @@ proxyRouter.post("/chat/completions", async (req, res) => {
   res.setHeader("X-FreeLLM-Compress", formatCompressionHeader(compressionResult));
   messages = maybeInjectSystemDate(messages, { tools });
   messages = prependSystemPrompt(messages, auth.systemPrompt);
+  if (req.headers["x-stored-images"] === "required") {
+    const missing = missingImages(getDb(), messages.flatMap((m) => Array.isArray(m.content) ? m.content.map((b) => b?.image_url?.url) : []));
+    if (missing.length > 0) {
+      res.status(409).json({
+        error: { message: "Some images are no longer stored on the server", type: "invalid_request_error", code: "stored_images_missing", missing }
+      });
+      return;
+    }
+  }
+  expandStoredImages(getDb(), messages);
   await normalizeMessageImages(messages);
   const estimatedInputTokens = estimateInputTokens(messages, tools);
   const hasImage = messageHasImage(messages);
@@ -129617,9 +130553,9 @@ proxyRouter.post("/chat/completions", async (req, res) => {
     tool_choice,
     generationOptions: { stop, parallel_tool_calls, ...samplingParams }
   }) : null;
-  if (idemKey && idemFingerprint) {
-    const keyHash = hashIdempotencyKey(idemKey);
-    const claim2 = lookupIdempotencyReplay(keyHash, idemFingerprint);
+  const idemKeyHash = idemKey ? hashIdempotencyKey(callerScopedSessionKey(auth, idemKey)) : null;
+  if (idemKeyHash && idemFingerprint) {
+    const claim2 = lookupIdempotencyReplay(idemKeyHash, idemFingerprint);
     if (claim2.kind === "replay") {
       res.setHeader("X-Routed-Via", "idempotency");
       res.status(claim2.status).json(withExecutionId(claim2.body, requestGroupId));
@@ -129674,11 +130610,12 @@ proxyRouter.post("/chat/completions", async (req, res) => {
         const placeholders = members2.map(() => "?").join(",");
         const anyEnabled = db2.prepare(`SELECT 1 FROM models m WHERE m.id IN (${placeholders}) AND m.enabled = 1 AND NOT ${retiredUpstreamSwitchedOffSql(getActiveProfileId(db2))} LIMIT 1`).get(...members2);
         if (anyEnabled) {
-          res.status(503).json({
+          const { status, type, code } = noProviderKeyError();
+          res.status(status).json({
             error: {
               message: `Model '${requestedModel}' has no providers with an enabled key. Add a provider API key for it, use 'auto' (or omit the 'model' field) to auto-route, or call /v1/models for the available list.`,
-              type: "service_unavailable",
-              code: "no_providers_configured"
+              type,
+              code
             },
             execution_id: requestGroupId
           });
@@ -129753,7 +130690,6 @@ proxyRouter.post("/chat/completions", async (req, res) => {
     const routingPick = await applyDecisionRouting(messages, { pinned: pinnedModelId != null || preferredModel != null, preset: resolvedChain?.strategyOverride, signal: clientAbort.signal });
     if (routingPick && !res.headersSent) res.setHeader("X-FreeLLM-Routing-Strategy", routingStrategyHeader(routingPick));
     await runFallbackLoop({
-      maxRetries: MAX_RETRIES,
       state: state2,
       attemptLog,
       requireVision: hasImage,
@@ -129992,10 +130928,7 @@ proxyRouter.post("/chat/completions", async (req, res) => {
             }
             const hasText = mode === "passthrough" || heldText.trim().length > 0;
             if (!hasText && completedCalls.length === 0) {
-              throw Object.assign(
-                new Error(`empty completion from ${route.displayName} (stream produced no content and no tool calls)`),
-                upstreamFinish === "length" ? { skipBench: true } : {}
-              );
+              throw emptyCompletionError(route.displayName, { reasoning: streamReasoning, finishReason: upstreamFinish, detail: "stream produced no content and no tool calls" });
             }
             if (isUpstreamClassificationOutput(heldText, route.platform) && completedCalls.length === 0) {
               throw Object.assign(
@@ -130092,7 +131025,7 @@ proxyRouter.post("/chat/completions", async (req, res) => {
             return "done";
           } catch (streamErr) {
             if (isClientAbortError(streamErr)) throw streamErr;
-            if (headerSent) {
+            if (headerSent && !isReasoningOnlyEmptyCompletion(streamErr)) {
               console.error(`[Proxy] Mid-stream error from ${route.displayName}:`, streamErr.message);
               const payload = { error: { message: midStreamErrorMessage(route.displayName, streamErr), type: "stream_error" } };
               if (!finishMidstreamGracefully()) writeOpenAiSseError(res, payload);
@@ -130123,10 +131056,7 @@ proxyRouter.post("/chat/completions", async (req, res) => {
           const respMsg = result.choices?.[0]?.message;
           const respText = contentToString(respMsg?.content ?? "");
           if (!respText && (respMsg?.tool_calls?.length ?? 0) === 0) {
-            throw Object.assign(
-              new Error(`empty completion from ${route.displayName}`),
-              result.choices?.[0]?.finish_reason === "length" ? { skipBench: true } : {}
-            );
+            throw emptyCompletionError(route.displayName, { reasoning: completionReasoningText(result), finishReason: result.choices?.[0]?.finish_reason });
           }
           if (isUpstreamClassificationOutput(respText, route.platform) && (respMsg?.tool_calls?.length ?? 0) === 0) {
             throw Object.assign(
@@ -130198,9 +131128,9 @@ proxyRouter.post("/chat/completions", async (req, res) => {
               estimated: true
             };
           }
-          if (idemKey && idemFingerprint && result.choices?.[0]?.finish_reason !== "length") {
+          if (idemKeyHash && idemFingerprint && result.choices?.[0]?.finish_reason !== "length") {
             storeIdempotencyResult(
-              hashIdempotencyKey(idemKey),
+              idemKeyHash,
               idemFingerprint,
               200,
               outboundBody,
@@ -130812,7 +131742,6 @@ function isAutoModel2(modelId) {
   const lower = modelId.toLowerCase();
   return lower === AUTO_MODEL_ID2 || lower.startsWith(`${AUTO_MODEL_ID2}:`);
 }
-var MAX_RETRIES2 = 20;
 function newId(prefix) {
   return `${prefix}_${crypto17.randomBytes(18).toString("hex")}`;
 }
@@ -131334,6 +132263,10 @@ async function handleResponses(req, res) {
   const sessionIdHeader = Array.isArray(rawSessionId) ? rawSessionId[0] : rawSessionId;
   const requestedModelLabel = reqData.model ?? "auto";
   const claudeAlias = resolveListedClaudeAlias(reqData.model);
+  if (claudeAlias?.kind === "refused") {
+    res.status(400).json({ error: { message: claudeAlias.message, type: "invalid_request_error", code: "model_not_found", param: "model" } });
+    return;
+  }
   const routedModel = claudeAlias?.kind === "model" ? claudeAlias.modelId : claudeAlias ? "auto" : requestedModelLabel;
   const aliasTierChain = claudeAlias?.kind === "tier" ? resolveModelGroupCandidates(claudeAlias.dbIds) : [];
   let preferredModel;
@@ -131693,7 +132626,6 @@ async function handleResponses(req, res) {
     const routingPick = await applyDecisionRouting(messages, { pinned: !isAutoModel2(routedModel) || preferredModel != null, preset: resolvedChain?.strategyOverride, signal: clientAbort.signal });
     if (routingPick && !res.headersSent) res.setHeader("X-FreeLLM-Routing-Strategy", routingStrategyHeader(routingPick));
     await runFallbackLoop({
-      maxRetries: MAX_RETRIES2,
       state: state2,
       attemptLog,
       requireVision: hasImage,
@@ -131730,6 +132662,7 @@ async function handleResponses(req, res) {
           const toolAcc = /* @__PURE__ */ new Map();
           let totalOutputTokens = 0;
           let totalReasoningTokens = 0;
+          let reasoningBeforeAnswer = "";
           let ttfbMs = null;
           let dialectMode = "undecided";
           let heldText = "";
@@ -131807,6 +132740,7 @@ async function handleResponses(req, res) {
               if (!delta) continue;
               const text2 = delta.content ?? "";
               const reasoning = streamReasoningText(chunk);
+              if (msgText.length === 0 && reasoning.length > 0) reasoningBeforeAnswer += reasoning;
               if (ttfbMs === null && (text2.length > 0 || reasoning.length > 0)) {
                 ttfbMs = Date.now() - start;
               }
@@ -131906,10 +132840,7 @@ async function handleResponses(req, res) {
                 console.log(`[Responses] client disconnected before first token from ${route.displayName} \u2014 dropping attempt without benching`);
                 return "committed";
               }
-              throw Object.assign(
-                new Error(`empty completion from ${route.displayName}`),
-                upstreamFinish === "length" ? { skipBench: true } : {}
-              );
+              throw emptyCompletionError(route.displayName, { reasoning: reasoningBeforeAnswer, finishReason: upstreamFinish });
             }
             const incomplete = incompleteReason(upstreamFinish);
             if (msgItemId !== null) {
@@ -132015,10 +132946,7 @@ async function handleResponses(req, res) {
         const completionTokens = result.usage?.completion_tokens ?? Math.ceil((text.length + completionReasoningText(result).length) / 4);
         const reasoningTokens = result.usage?.completion_tokens_details?.reasoning_tokens ?? Math.ceil(completionReasoningText(result).length / 4);
         if (!text && toolCalls.length === 0) {
-          throw Object.assign(
-            new Error(`empty completion from ${route.displayName}`),
-            result.choices[0]?.finish_reason === "length" ? { skipBench: true } : {}
-          );
+          throw emptyCompletionError(route.displayName, { reasoning: completionReasoningText(result), finishReason: result.choices[0]?.finish_reason });
         }
         if (toolCalls.length === 0 && isUpstreamClassificationOutput(text, route.platform)) {
           throw Object.assign(
@@ -132451,7 +133379,6 @@ function isAutoModel3(modelId) {
   const lower = modelId.toLowerCase();
   return lower === AUTO_MODEL_ID3 || lower.startsWith(`${AUTO_MODEL_ID3}:`);
 }
-var MAX_RETRIES3 = 20;
 var DEFAULT_MAX_TOKENS2 = 1024;
 var IMAGE_TOKEN_ESTIMATE = 1e3;
 var PROBE_MAX_TOKENS2 = 4;
@@ -132903,6 +133830,11 @@ async function handleMessages(req, res) {
     });
     return;
   }
+  const refusedName = unmappedClaudeNameError(routedModel);
+  if (refusedName) {
+    sendError(res, 404, "not_found_error", refusedName);
+    return;
+  }
   const resolved = resolveAnthropicModel(routedModel);
   const explicitId = routedModel?.trim();
   let explicitGroupChain;
@@ -132981,6 +133913,7 @@ async function handleMessages(req, res) {
   let requestSettled = false;
   let contentCommitted = false;
   let sseHeadersFlushed = false;
+  const messageStart = { sent: false };
   const flushEarlySseHeaders = () => {
     if (sseHeadersFlushed || res.headersSent) {
       sseHeadersFlushed = true;
@@ -133005,11 +133938,10 @@ async function handleMessages(req, res) {
     const routingPick = await applyDecisionRouting(messages, { pinned: pinnedModelId != null || preferredModel != null, preset: resolvedChain?.strategyOverride, signal: clientAbort.signal });
     if (routingPick && !res.headersSent) res.setHeader("X-FreeLLM-Routing-Strategy", routingStrategyHeader(routingPick));
     await runFallbackLoop({
-      maxRetries: MAX_RETRIES3,
       state: state2,
       attemptLog,
       requireVision: hasImage,
-      logIdentity: { surface: "anthropic messages", requestedModel },
+      logIdentity: { surface: "anthropic messages", requestId: getRequestGroupId(req), requestedModel },
       clientGone: () => clientGone,
       abortInFlight: () => {
         hedgeAbort.abort(newHedgeAbortError());
@@ -133045,7 +133977,8 @@ async function handleMessages(req, res) {
               onCommit: () => {
                 contentCommitted = true;
                 stopKeepalive();
-              }
+              },
+              messageStart
             });
             return "done";
           } catch (err) {
@@ -133058,10 +133991,10 @@ async function handleMessages(req, res) {
         const respText = contentToString(respMsg?.content ?? "");
         let respToolCalls = respMsg?.tool_calls ?? [];
         if (!respText && respToolCalls.length === 0 && !clippedByProbeBudget(result.choices?.[0]?.finish_reason, clientMaxTokens)) {
-          throw Object.assign(
-            new Error(`empty completion from ${route.displayName}`),
-            result.choices?.[0]?.finish_reason === "length" ? { skipBench: true } : {}
-          );
+          throw emptyCompletionError(route.displayName, {
+            reasoning: respMsg?.reasoning_content ?? respMsg?.reasoning,
+            finishReason: result.choices?.[0]?.finish_reason
+          });
         }
         if (isUpstreamClassificationOutput(respText, route.platform) && respToolCalls.length === 0) {
           throw Object.assign(
@@ -133338,19 +134271,22 @@ async function streamCompletion(res, route, messages, options, ctx) {
     ctx.onCommit?.();
     sendSseHeaders();
     ctx.disarmHedge();
-    writeSse(res, "message_start", {
-      type: "message_start",
-      message: {
-        id: newMessageId(),
-        type: "message",
-        role: "assistant",
-        model: route.modelId,
-        content: [],
-        stop_reason: null,
-        stop_sequence: null,
-        usage: { input_tokens: ctx.estimatedInputTokens, output_tokens: 0 }
-      }
-    });
+    if (!ctx.messageStart?.sent) {
+      writeSse(res, "message_start", {
+        type: "message_start",
+        message: {
+          id: newMessageId(),
+          type: "message",
+          role: "assistant",
+          model: route.modelId,
+          content: [],
+          stop_reason: null,
+          stop_sequence: null,
+          usage: { input_tokens: ctx.estimatedInputTokens, output_tokens: 0 }
+        }
+      });
+      if (ctx.messageStart) ctx.messageStart.sent = true;
+    }
     messageStarted = true;
   };
   const sendSseHeaders = () => {
@@ -133510,10 +134446,7 @@ async function streamCompletion(res, route, messages, options, ctx) {
         throw new StreamAlreadyStarted();
       }
       if (!clippedByProbeBudget(upstreamFinish, ctx.clientMaxTokens)) {
-        throw Object.assign(
-          new Error(`empty completion from ${route.displayName} (stream produced no content and no tool calls)`),
-          upstreamFinish === "length" ? { skipBench: true } : {}
-        );
+        throw emptyCompletionError(route.displayName, { reasoning: reasoningBuf, finishReason: upstreamFinish, detail: "stream produced no content and no tool calls" });
       }
     }
     ensureMessageStart();
@@ -133564,7 +134497,7 @@ async function streamCompletion(res, route, messages, options, ctx) {
   } catch (err) {
     if (err instanceof StreamAlreadyStarted) throw err;
     if (isClientAbortError(err)) throw err;
-    if (messageStarted) {
+    if (messageStarted && !isReasoningOnlyEmptyCompletion(err)) {
       writeSse(res, "error", { type: "error", error: { type: "api_error", message: midStreamErrorMessage(route.displayName, err) } });
       try {
         res.end();
@@ -134029,6 +134962,10 @@ fallbackRouter.get("/routing", (_req, res) => {
     peakEndHour: peakHours.endHour,
     peakTimezone: peakHours.timezone,
     cooldownCeilingMs: getCooldownCeilingMs(),
+    maxConcurrencyPerKey: getMaxConcurrencyPerKey(),
+    // #2401: which providers override that cap. Read from the same table the router
+    // reads, so the UI and the routing decision agree.
+    maxConcurrencyPerKeyOverrides: listMaxConcurrencyPerKeyOverrides(),
     // Decision routing (#1354): its settings, whether a decision model is
     // usable, and since-boot picks. Present whatever the active strategy is.
     decision: getDecisionRoutingStatus()
@@ -134040,6 +134977,7 @@ fallbackRouter.get("/penalty-inspector", (_req, res) => {
 fallbackRouter.delete("/penalty-inspector", (_req, res) => {
   res.json(clearRouterPressure());
 });
+var CONCURRENCY_OVERRIDE_PLATFORM = /^[a-z0-9][a-z0-9-]{0,39}$/;
 var routingSchema = external_exports.object({
   // Optional (#2400): a PUT changes only the fields it carries, so a body with
   // just `cooldownCeilingMs` must not need the strategy too.
@@ -134072,7 +135010,18 @@ var routingSchema = external_exports.object({
   // a decision model id) and the top probability below which it routes as
   // Balanced. Saved whatever the strategy, so they can be set before switching.
   decisionModel: external_exports.string().trim().min(1).max(200).optional(),
-  decisionMinProbability: external_exports.number().min(0).max(1).optional()
+  decisionMinProbability: external_exports.number().min(0).max(1).optional(),
+  // #2401: max concurrent in-flight requests per key. When set (>0), requests
+  // over the limit queue instead of failing with "rate limit" errors. 0 = unlimited.
+  // The ceiling mirrors getKeyConcurrencyPerKey's own validation so an out-of-range
+  // value is a 400 here rather than a throw further down.
+  // null forgets the stored value, so the environment variables decide again.
+  maxConcurrencyPerKey: external_exports.number().int().min(0).max(MAX_CONCURRENCY_PER_KEY_LIMIT).nullable().optional(),
+  // Per-provider overrides of that cap: `{ groq: 1, openrouter: 5 }`. Only the named
+  // providers change; a null deletes that provider's override and a zero stores an
+  // explicit opt-out of the global cap. Platform names are validated because the
+  // setting key is built from them — an unvalidated name would write arbitrary settings.
+  maxConcurrencyPerKeyOverrides: external_exports.record(external_exports.string().regex(CONCURRENCY_OVERRIDE_PLATFORM), external_exports.number().int().min(0).max(MAX_CONCURRENCY_PER_KEY_LIMIT).nullable()).optional()
 });
 fallbackRouter.put("/routing", (req, res) => {
   const parsed = routingSchema.safeParse(req.body);
@@ -134100,6 +135049,19 @@ fallbackRouter.put("/routing", (req, res) => {
   if (parsed.data.cooldownCeilingMs !== void 0) {
     setCooldownCeilingMs(parsed.data.cooldownCeilingMs);
   }
+  if (parsed.data.maxConcurrencyPerKey !== void 0) {
+    setMaxConcurrencyPerKey(parsed.data.maxConcurrencyPerKey);
+  }
+  if (parsed.data.maxConcurrencyPerKeyOverrides) {
+    try {
+      for (const [platform, cap] of Object.entries(parsed.data.maxConcurrencyPerKeyOverrides)) {
+        setMaxConcurrencyPerKey(cap, platform);
+      }
+    } catch (err) {
+      res.status(400).json({ error: { message: err?.message ?? "Invalid per-provider concurrency cap" } });
+      return;
+    }
+  }
   setDecisionRoutingSettings({ model: parsed.data.decisionModel, minProbability: parsed.data.decisionMinProbability });
   try {
     setPeakHoursConfig({
@@ -134126,7 +135088,9 @@ fallbackRouter.put("/routing", (req, res) => {
     peakStartHour: peak.startHour,
     peakEndHour: peak.endHour,
     peakTimezone: peak.timezone,
-    cooldownCeilingMs: getCooldownCeilingMs()
+    cooldownCeilingMs: getCooldownCeilingMs(),
+    maxConcurrencyPerKey: getMaxConcurrencyPerKey(),
+    maxConcurrencyPerKeyOverrides: listMaxConcurrencyPerKeyOverrides()
   });
 });
 var MODEL_COLUMNS = `
@@ -134327,9 +135291,7 @@ fallbackRouter.put("/", (req, res) => {
   writeAll();
   res.json({ success: true });
 });
-var INTELLIGENCE_TIER = "CASE m.size_label WHEN 'Frontier' THEN 1 WHEN 'Large' THEN 2 WHEN 'Medium' THEN 3 WHEN 'Small' THEN 4 ELSE 5 END";
 var SORT_PRESETS = {
-  intelligence: `${INTELLIGENCE_TIER} ASC, m.intelligence_rank ASC`,
   speed: "m.speed_rank ASC"
 };
 fallbackRouter.post("/sort/:preset", (req, res) => {
@@ -134341,6 +135303,9 @@ fallbackRouter.post("/sort/:preset", (req, res) => {
     const allModels = db2.prepare(`SELECT id, monthly_token_budget, tpd_limit FROM models`).all();
     allModels.sort((a, b) => monthlyBudgetScore(b) - monthlyBudgetScore(a));
     models = allModels.map((m) => ({ id: m.id }));
+  } else if (preset === "intelligence") {
+    const all = db2.prepare("SELECT id, size_label, intelligence_rank FROM models").all();
+    models = all.map((m) => ({ id: m.id, score: intelligenceComposite(m.size_label, m.intelligence_rank) })).sort((a, b) => b.score - a.score);
   } else {
     const orderBy = Object.hasOwn(SORT_PRESETS, preset) ? SORT_PRESETS[preset] : void 0;
     if (!orderBy) {
@@ -135506,7 +136471,7 @@ decisionsRouter.post("/models/:id/test", async (req, res) => {
   }
   const started = Date.now();
   try {
-    const probe = target.platform === "nyckel" ? {
+    const probe = target.platform === "nyckel" || target.platform === "apiverve" ? {
       state: "This camera is excellent!",
       questions: { answer: { type: "choice", instructions: "Classify sentiment", criteria: { positive: null, negative: null, neutral: null } } }
     } : TEST_DECISION;
@@ -135592,7 +136557,7 @@ function providerDisplayName(platform, baseUrl) {
 }
 
 // server/src/routes/analytics.ts
-import { randomUUID as randomUUID5 } from "node:crypto";
+import { randomUUID as randomUUID6 } from "node:crypto";
 
 // server/src/lib/app-version.ts
 import { readFileSync as readFileSync2 } from "node:fs";
@@ -135644,8 +136609,8 @@ function buildWrappedVideoPayload(input2) {
   const daily = input2.daily.filter(([day, n2]) => day >= yearStart && day <= to && n2 > 0).slice(0, 366);
   if (daily.length === 0) return null;
   const dailySum = daily.reduce((s, [, n2]) => s + n2, 0);
-  const requests2 = Math.max(input2.totals.requests, dailySum);
-  if (requests2 < 1) return null;
+  const requests3 = Math.max(input2.totals.requests, dailySum);
+  if (requests3 < 1) return null;
   const modelMap = /* @__PURE__ */ new Map();
   for (const row of input2.models) {
     if (row.requests < 1) continue;
@@ -135670,8 +136635,8 @@ function buildWrappedVideoPayload(input2) {
   }
   if (modelMap.size === 0 || providerMap.size === 0) return null;
   const byRequests = (a, b) => b.requests - a.requests;
-  const topModels = [...modelMap.values()].sort((a, b) => byRequests(a, b) || b.tokens - a.tokens || a.model.localeCompare(b.model)).slice(0, 5).map((m) => ({ ...m, requests: Math.min(m.requests, requests2) }));
-  const topProviders = [...providerMap.entries()].map(([provider, n2]) => ({ provider, requests: Math.min(n2, requests2) })).sort((a, b) => byRequests(a, b) || a.provider.localeCompare(b.provider)).slice(0, 6);
+  const topModels = [...modelMap.values()].sort((a, b) => byRequests(a, b) || b.tokens - a.tokens || a.model.localeCompare(b.model)).slice(0, 5).map((m) => ({ ...m, requests: Math.min(m.requests, requests3) }));
+  const topProviders = [...providerMap.entries()].map(([provider, n2]) => ({ provider, requests: Math.min(n2, requests3) })).sort((a, b) => byRequests(a, b) || a.provider.localeCompare(b.provider)).slice(0, 6);
   const decided = input2.totals.success + input2.totals.errors;
   const successRate = decided > 0 ? Math.round(input2.totals.success / decided * 1e3) / 1e3 : 1;
   return {
@@ -135681,7 +136646,7 @@ function buildWrappedVideoPayload(input2) {
     locale: input2.locale && LOCALE_RE.test(input2.locale) ? input2.locale : null,
     period: { from: daily[0][0], to },
     totals: {
-      requests: requests2,
+      requests: requests3,
       inputTokens: Math.max(0, input2.totals.inputTokens),
       outputTokens: Math.max(0, input2.totals.outputTokens)
     },
@@ -136335,7 +137300,7 @@ function wrappedServiceBase() {
 function wrappedInstallId(create) {
   const existing = getSetting(WRAPPED_INSTALL_SETTING);
   if (existing && /^[A-Za-z0-9-]{8,64}$/.test(existing)) return existing;
-  const id = randomUUID5();
+  const id = randomUUID6();
   if (create) setSetting(WRAPPED_INSTALL_SETTING, id);
   return id;
 }
@@ -136905,6 +137870,212 @@ freeTierRouter.get("/", (_req, res) => {
 var import_express21 = __toESM(require_express2(), 1);
 init_db();
 init_proxy();
+
+// server/src/lib/allowed-origins.ts
+init_db();
+var ALLOWED_ORIGINS_SETTING = "allowed_origins";
+var originSchema = external_exports.string().transform((value, ctx) => {
+  try {
+    const url2 = new URL(value.trim());
+    if (/^https?:$/.test(url2.protocol) && !/[*,]/.test(url2.hostname)) return url2.origin;
+  } catch {
+  }
+  ctx.addIssue({ code: "custom", message: "Enter a full website address, like https://app.example.com" });
+  return external_exports.NEVER;
+});
+var allowedOriginsSchema = external_exports.object({ origins: external_exports.array(originSchema) });
+function getAllowedOrigins() {
+  try {
+    const stored = JSON.parse(getSetting(ALLOWED_ORIGINS_SETTING) ?? "[]");
+    return Array.isArray(stored) ? stored : [];
+  } catch {
+    return [];
+  }
+}
+function setAllowedOrigins(origins) {
+  const unique2 = [...new Set(origins)];
+  setSetting(ALLOWED_ORIGINS_SETTING, JSON.stringify(unique2));
+  return unique2;
+}
+function isAllowedWebsite(origin4, path12) {
+  return /^\/v1(beta)?(\/|$)/.test(path12) && getAllowedOrigins().includes(origin4);
+}
+
+// server/src/middleware/rateLimit.ts
+init_db();
+var WINDOW_MS2 = 6e4;
+var DEFAULT_RPM = 120;
+var MAX_TRACKED_IPS = 1e4;
+var RATE_LIMIT_SETTING = "proxy_rate_limit_rpm";
+var proxyRateLimitSchema = external_exports.object({ rpm: external_exports.number().int().min(0).max(1e6).nullable() });
+function getSavedProxyRateLimit() {
+  const saved = getSetting(RATE_LIMIT_SETTING);
+  return saved === void 0 ? null : Number(saved);
+}
+function saveProxyRateLimit(rpm) {
+  if (rpm === null) deleteSetting(RATE_LIMIT_SETTING);
+  else setSetting(RATE_LIMIT_SETTING, String(rpm));
+}
+function parseLimit() {
+  const raw = process.env.PROXY_RATE_LIMIT_RPM;
+  if (raw === void 0 || raw.trim() === "") return DEFAULT_RPM;
+  const n2 = Number(raw);
+  if (!Number.isFinite(n2) || n2 < 0) return DEFAULT_RPM;
+  return Math.floor(n2);
+}
+function createProxyRateLimiter(rpmLimit) {
+  const defaultLimit = rpmLimit !== void 0 ? Math.floor(Math.max(0, rpmLimit)) : parseLimit();
+  const windows2 = /* @__PURE__ */ new Map();
+  return function proxyRateLimit(req, res, next) {
+    const limit = getSavedProxyRateLimit() ?? defaultLimit;
+    if (limit === 0) {
+      next();
+      return;
+    }
+    const now = Date.now();
+    const ip = req.ip ?? req.socket.remoteAddress ?? "unknown";
+    let state2 = windows2.get(ip);
+    if (!state2 || now >= state2.resetAt) {
+      state2 = { count: 0, resetAt: now + WINDOW_MS2 };
+      windows2.set(ip, state2);
+    }
+    state2.count += 1;
+    if (windows2.size > MAX_TRACKED_IPS) {
+      for (const [key, value] of windows2) {
+        if (now >= value.resetAt) windows2.delete(key);
+      }
+    }
+    res.setHeader("X-RateLimit-Limit", String(limit));
+    res.setHeader("X-RateLimit-Remaining", String(Math.max(0, limit - state2.count)));
+    res.setHeader("X-RateLimit-Reset", String(Math.ceil(state2.resetAt / 1e3)));
+    if (state2.count > limit) {
+      const retryAfter = Math.max(1, Math.ceil((state2.resetAt - now) / 1e3));
+      res.setHeader("Retry-After", String(retryAfter));
+      res.status(429).json({
+        error: {
+          message: `Rate limit exceeded: more than ${limit} requests per minute. Retry in ${retryAfter}s.`,
+          type: "rate_limit_error"
+        }
+      });
+      return;
+    }
+    next();
+  };
+}
+var ADMIN_DEFAULT_RPM = 600;
+function parseAdminLimit() {
+  const raw = process.env.ADMIN_RATE_LIMIT_RPM;
+  if (raw === void 0 || raw.trim() === "") return ADMIN_DEFAULT_RPM;
+  const n2 = Number(raw);
+  if (!Number.isFinite(n2) || n2 < 0) return ADMIN_DEFAULT_RPM;
+  return Math.floor(n2);
+}
+function createAdminRateLimiter(rpm) {
+  const limit = rpm !== void 0 ? Math.floor(Math.max(0, rpm)) : parseAdminLimit();
+  const windows2 = /* @__PURE__ */ new Map();
+  return function adminRateLimit(req, res, next) {
+    if (limit === 0) {
+      next();
+      return;
+    }
+    const now = Date.now();
+    const ip = req.ip ?? req.socket.remoteAddress ?? "unknown";
+    let state2 = windows2.get(ip);
+    if (!state2 || now >= state2.resetAt) {
+      state2 = { count: 0, resetAt: now + WINDOW_MS2 };
+      windows2.set(ip, state2);
+    }
+    state2.count += 1;
+    if (windows2.size > MAX_TRACKED_IPS) {
+      for (const [key, value] of windows2) {
+        if (now >= value.resetAt) windows2.delete(key);
+      }
+    }
+    res.setHeader("X-RateLimit-Limit", String(limit));
+    res.setHeader("X-RateLimit-Remaining", String(Math.max(0, limit - state2.count)));
+    res.setHeader("X-RateLimit-Reset", String(Math.ceil(state2.resetAt / 1e3)));
+    if (state2.count > limit) {
+      const retryAfter = Math.max(1, Math.ceil((state2.resetAt - now) / 1e3));
+      res.setHeader("Retry-After", String(retryAfter));
+      res.status(429).json({
+        error: {
+          message: `Rate limit exceeded: more than ${limit} requests per minute. Retry in ${retryAfter}s.`,
+          type: "rate_limit_error"
+        }
+      });
+      return;
+    }
+    next();
+  };
+}
+
+// server/src/lib/config.ts
+var DEFAULT_RPM2 = 120;
+var DEFAULT_REQUEST_BODY_LIMIT_MB = 25;
+function parseRateLimitRpm() {
+  const raw = process.env.PROXY_RATE_LIMIT_RPM;
+  if (raw === void 0 || raw.trim() === "") return DEFAULT_RPM2;
+  const n2 = Number(raw);
+  if (!Number.isFinite(n2) || n2 < 0) return DEFAULT_RPM2;
+  return Math.floor(n2);
+}
+function parseRequestBodyLimitBytes() {
+  const raw = process.env.REQUEST_BODY_LIMIT_MB;
+  if (raw === void 0 || raw.trim() === "") return DEFAULT_REQUEST_BODY_LIMIT_MB * 1024 * 1024;
+  const n2 = Number(raw);
+  if (!Number.isFinite(n2) || n2 < 1) return DEFAULT_REQUEST_BODY_LIMIT_MB * 1024 * 1024;
+  return Math.floor(n2) * 1024 * 1024;
+}
+function loadConfig() {
+  return {
+    port: process.env.PORT ?? 3001,
+    // Dual-stack ('::') by default so the dashboard is reachable over both IPv4
+    // and IPv6 (e.g. IPv6-enabled Docker networks — #180). Hosts with IPv6
+    // disabled fall back to IPv4-only below; HOST overrides the default outright.
+    host: process.env.HOST ?? "::",
+    dbPath: process.env.FREEAPI_DB_PATH?.trim() || null,
+    dashboardOrigins: (process.env.DASHBOARD_ORIGINS ?? "").split(",").map((s) => s.trim()).filter(Boolean),
+    clientDist: process.env.CLIENT_DIST ?? null,
+    proxyRateLimitRpm: parseRateLimitRpm(),
+    requestBodyLimitBytes: parseRequestBodyLimitBytes(),
+    nodeEnv: process.env.NODE_ENV ?? "development",
+    serveStaticAssets: true,
+    trustProxy: parseTrustProxy(),
+    // CSP_UPGRADE_INSECURE_REQUESTS: true|false forces the directive on/off;
+    // unset (the default) leaves it on auto — emit only when the request is
+    // already TLS or forwarded as https, so HTTP LAN installs still render.
+    cspUpgradeInsecureRequests: parseCspUpgradeInsecureRequests(),
+    allowedHosts: parseAllowedHosts()
+  };
+}
+function parseAllowedHosts() {
+  const raw = process.env.ALLOWED_HOSTS;
+  if (raw === void 0 || raw.trim() === "") return [];
+  return raw.split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
+}
+function parseTrustProxy() {
+  const raw = process.env.TRUST_PROXY;
+  if (raw === void 0 || raw.trim() === "") return false;
+  const lower = raw.trim().toLowerCase();
+  if (lower === "true" || lower === "yes") return true;
+  if (lower === "false" || lower === "no") return false;
+  if (/^\d+$/.test(lower)) {
+    const hops = Number(lower);
+    return hops > 0 ? hops : false;
+  }
+  const addrs = raw.split(",").map((s) => s.trim()).filter(Boolean);
+  return addrs.length > 0 ? addrs : false;
+}
+function parseCspUpgradeInsecureRequests() {
+  const raw = process.env.CSP_UPGRADE_INSECURE_REQUESTS;
+  if (raw === void 0 || raw.trim() === "") return void 0;
+  const lower = raw.trim().toLowerCase();
+  if (lower === "true" || lower === "1" || lower === "yes") return true;
+  if (lower === "false" || lower === "0" || lower === "no") return false;
+  return void 0;
+}
+
+// server/src/routes/settings.ts
 init_url_guard();
 
 // server/src/services/gemini-map.ts
@@ -136974,6 +138145,110 @@ function resolveGeminiModel(model) {
 
 // server/src/routes/ollama.ts
 var import_express18 = __toESM(require_express2(), 1);
+
+// server/src/lib/docker-local.ts
+import { readFileSync as readFileSync3 } from "node:fs";
+var gatewayOverride;
+var cachedGateway;
+function parseDefaultGateway(routeText) {
+  for (const line of routeText.split("\n").slice(1)) {
+    const cols = line.trim().split(/\s+/);
+    if (cols.length < 3 || cols[1] !== "00000000") continue;
+    const hex3 = cols[2];
+    if (!/^[0-9A-Fa-f]{8}$/.test(hex3) || hex3 === "00000000") continue;
+    const bytes2 = [6, 4, 2, 0].map((i) => parseInt(hex3.slice(i, i + 2), 16));
+    return bytes2.join(".");
+  }
+  return null;
+}
+function containerDefaultGateway() {
+  if (gatewayOverride !== void 0) return gatewayOverride;
+  if (cachedGateway === void 0) {
+    try {
+      cachedGateway = parseDefaultGateway(readFileSync3("/proc/net/route", "utf8"));
+    } catch {
+      cachedGateway = null;
+    }
+  }
+  return cachedGateway;
+}
+var stripMapped = (address) => address.startsWith("::ffff:") ? address.slice(7) : address;
+var unbracket = (value) => {
+  const v = value.trim();
+  return v.startsWith("[") && v.endsWith("]") ? v.slice(1, -1) : v;
+};
+function isLocalOnlyDockerInstall(env = process.env) {
+  if (env.FREELLMAPI_INSTALL_METHOD !== "docker") return false;
+  const bind = env.FREELLMAPI_HOST_BIND;
+  if (!bind) return false;
+  return isLoopbackAddress(unbracket(bind));
+}
+var headerText = (value) => Array.isArray(value) ? value.join(",") : value ?? "";
+function namesRemoteClient(headers2) {
+  const xff = headerText(headers2["x-forwarded-for"]).split(",").map((h) => h.trim()).filter(Boolean);
+  if (xff.some((hop) => !isLoopbackAddress(unbracket(hop)))) return true;
+  const realIp = headerText(headers2["x-real-ip"]).trim();
+  if (realIp && !isLoopbackAddress(unbracket(realIp))) return true;
+  const forwarded = headerText(headers2["forwarded"]).trim();
+  if (forwarded) {
+    const fors = [...forwarded.matchAll(/for\s*=\s*("?)([^;,"]*)\1/gi)].map((m) => m[2].trim());
+    if (fors.length === 0) return true;
+    for (const value of fors) {
+      const host2 = value.startsWith("[") ? value.slice(1, value.indexOf("]")) : value.split(":").length === 2 ? value.split(":")[0] : value;
+      if (!isLoopbackAddress(host2)) return true;
+    }
+  }
+  return false;
+}
+function isLocalDockerSetupRequest(req, env = process.env) {
+  if (!isLocalOnlyDockerInstall(env)) return false;
+  const gateway = containerDefaultGateway();
+  if (!gateway) return false;
+  const peer = stripMapped((req.socket?.remoteAddress ?? "").trim());
+  if (peer !== gateway) return false;
+  return !namesRemoteClient(req.headers);
+}
+
+// server/src/lib/local-request.ts
+var LOCAL_HOSTNAMES = /* @__PURE__ */ new Set(["localhost", "127.0.0.1", "[::1]", "::1"]);
+function hostnameOf(hostHeader) {
+  if (!hostHeader) return null;
+  try {
+    return new URL(`http://${hostHeader}`).hostname.toLowerCase();
+  } catch {
+    return null;
+  }
+}
+function hasPrivateHostHeader(req) {
+  if (!req.headers.host) return true;
+  const host2 = hostnameOf(req.headers.host);
+  if (!host2) return false;
+  if (host2.startsWith("[") || /^\d{1,3}(?:\.\d{1,3}){3}$/.test(host2)) return true;
+  return /(?:^|\.)(?:localhost|local|internal)$/.test(host2.replace(/\.$/, ""));
+}
+function isCrossSite(req) {
+  const site = req.headers["sec-fetch-site"];
+  if (typeof site === "string" && site !== "same-origin" && site !== "none") return true;
+  const origin4 = req.headers.origin;
+  if (typeof origin4 === "string" && origin4 !== "null") {
+    let originHost;
+    try {
+      originHost = new URL(origin4).hostname.toLowerCase();
+    } catch {
+      return true;
+    }
+    if (!LOCAL_HOSTNAMES.has(originHost)) return true;
+  }
+  return false;
+}
+function isSameMachineRequest(req) {
+  if (!isLoopbackRequest(req) && !isLocalDockerSetupRequest(req)) return false;
+  const host2 = hostnameOf(req.headers.host);
+  if (!host2 || !LOCAL_HOSTNAMES.has(host2)) return false;
+  return !isCrossSite(req);
+}
+
+// server/src/routes/ollama.ts
 init_db();
 
 // server/src/lib/inbound-chat.ts
@@ -136994,8 +138269,9 @@ function resolvePin(model, messages, sessionId) {
     const strictChain = resolveModelGroupCandidates(members2, resolved.demotedDbIds);
     if (strictChain.length === 0) {
       const err = new Error(`Model '${requested}' has no enabled provider with a usable key`);
-      err.status = 503;
-      err.code = "no_providers_configured";
+      const { status, code } = noProviderKeyError();
+      err.status = status;
+      err.code = code;
       throw err;
     }
     const sticky = getStickyModel(messages, sessionId, requested);
@@ -137142,10 +138418,7 @@ async function runInboundChat(req, res, input2, wire) {
           const reasoning2 = message?.reasoning_content ?? "";
           let toolCalls = message?.tool_calls ?? [];
           if (!text2 && toolCalls.length === 0) {
-            throw Object.assign(
-              new Error(`empty completion from ${route.displayName}`),
-              result.choices?.[0]?.finish_reason === "length" ? { skipBench: true } : {}
-            );
+            throw emptyCompletionError(route.displayName, { reasoning: reasoning2, finishReason: result.choices?.[0]?.finish_reason });
           }
           if (isUpstreamClassificationOutput(text2, route.platform) && toolCalls.length === 0) {
             throw Object.assign(
@@ -137353,10 +138626,7 @@ async function runInboundChat(req, res, input2, wire) {
           }
           if (!text && toolCalls.length === 0) {
             if (clientGone) return "committed";
-            throw Object.assign(
-              new Error(`empty completion from ${route.displayName}`),
-              finishReason === "length" ? { skipBench: true } : {}
-            );
+            throw emptyCompletionError(route.displayName, { reasoning, finishReason });
           }
           if (isUpstreamClassificationOutput(text, route.platform) && toolCalls.length === 0) {
             if (clientGone) return "committed";
@@ -137395,7 +138665,7 @@ async function runInboundChat(req, res, input2, wire) {
           );
           return "done";
         } catch (error63) {
-          if (!committed) throw error63;
+          if (!committed || isReasoningOnlyEmptyCompletion(error63)) throw error63;
           wire.sendStreamError?.(res, sanitizeProviderErrorMessage(error63.message));
           if (!res.writableEnded) res.end();
           logRequest(
@@ -137501,7 +138771,7 @@ function authorize(req, res) {
     return false;
   }
   if (mode === "open-loopback") {
-    if (isLoopback(req)) return true;
+    if (isLoopback(req) && hasPrivateHostHeader(req)) return true;
     res.status(403).json({
       error: "Ollama open-loopback mode only accepts connections from this machine"
     });
@@ -137539,6 +138809,11 @@ function ollamaModel(model) {
     }
   };
 }
+ollamaRouter.get(["/api/tags", "/api/version", "/api/ps"], (req, _res, next) => {
+  delete req.headers["if-none-match"];
+  delete req.headers["if-modified-since"];
+  next();
+});
 ollamaRouter.get("/api/tags", (req, res) => {
   if (!authorize(req, res)) return;
   const { models } = buildModelListing();
@@ -137558,6 +138833,10 @@ ollamaRouter.get("/api/tags", (req, res) => {
     }
   };
   res.json({ models: [auto, ...models.filter((model) => model.available === 1).map(ollamaModel)] });
+});
+ollamaRouter.get("/api/ps", (req, res) => {
+  if (!authorize(req, res)) return;
+  res.json({ models: [] });
 });
 ollamaRouter.get("/api/version", (req, res) => {
   if (!authorize(req, res)) return;
@@ -138547,11 +139826,11 @@ function validateUrlToken(token) {
     }
     return false;
   }
-  const hash3 = hashToken(token);
+  const hash4 = hashToken(token);
   const row = getDb().prepare(`
     SELECT id FROM url_tokens
     WHERE token_hash = ? AND revoked_at IS NULL
-  `).get(hash3);
+  `).get(hash4);
   if (!row) return false;
   getDb().prepare(
     "UPDATE url_tokens SET last_used_at = datetime('now') WHERE id = ?"
@@ -138580,7 +139859,7 @@ function toolJson(data) {
 function toolError(message) {
   return { content: [{ type: "text", text: message }], isError: true };
 }
-function listModels(args) {
+function listModels2(args) {
   const availableOnly = args.available_only !== false;
   const { models, autoContextWindow } = buildModelListing();
   const rows = (availableOnly ? models.filter((m) => m.available === 1) : models).map((m) => ({
@@ -138625,7 +139904,7 @@ function providerHealth() {
   const entry = (p) => {
     let e2 = byPlatform.get(p);
     if (!e2) {
-      e2 = { keys: {}, active_cooldowns: 0, available_models: 0 };
+      e2 = { keys: {}, active_cooldowns: 0, available_models: 0, key_optional: resolveProvider(p)?.keyless === true };
       byPlatform.set(p, e2);
     }
     return e2;
@@ -138719,6 +139998,8 @@ var askFreeLlmApiSchema = external_exports.object({
   model: external_exports.string().min(1).max(256).optional(),
   temperature: external_exports.number().min(0).max(2).optional(),
   max_tokens: external_exports.number().int().min(1).max(32768).optional(),
+  // Same lenient rule as the chat route, which normalizes the value.
+  reasoning_effort: samplingParamSchemaFields.reasoning_effort,
   timeout_ms: external_exports.number().int().min(1e3).max(MAX_MCP_INFERENCE_TIMEOUT_MS).optional()
 }).strict();
 function mcpDefaultModel() {
@@ -138785,7 +140066,8 @@ async function askFreeLlmApi(args, req, res) {
         messages,
         stream: false,
         ...input2.temperature === void 0 ? {} : { temperature: input2.temperature },
-        ...input2.max_tokens === void 0 ? {} : { max_tokens: input2.max_tokens }
+        ...input2.max_tokens === void 0 ? {} : { max_tokens: input2.max_tokens },
+        ...input2.reasoning_effort === void 0 ? {} : { reasoning_effort: input2.reasoning_effort }
       }),
       signal: controller.signal
     });
@@ -138845,6 +140127,10 @@ function healthcheck() {
     // Separate from inference readiness: models can be ready while search
     // has nothing to run on. Local state only, so no search quota is spent.
     search: searchStatus(),
+    router_version: getAppVersion(),
+    // Which feed the model list comes from: 'monthly' (free) or 'live'
+    // (Premium). Null until the first sync.
+    catalog: { tier: getSyncState().appliedTier, version: getSyncState().appliedVersion },
     checked_at: (/* @__PURE__ */ new Date()).toISOString()
   };
 }
@@ -138876,6 +140162,7 @@ var TOOLS = {
         model: { type: "string", minLength: 1, maxLength: 256, description: "Model id, named chain, or auto. Omit to use MCP_INFERENCE_DEFAULT_MODEL." },
         temperature: { type: "number", minimum: 0, maximum: 2 },
         max_tokens: { type: "integer", minimum: 1, maximum: 32768 },
+        reasoning_effort: { type: "string", enum: [...REASONING_EFFORTS], description: "Reasoning effort, for models that support it. Omit for the provider default." },
         timeout_ms: { type: "integer", minimum: 1e3, maximum: MAX_MCP_INFERENCE_TIMEOUT_MS, description: "Optional request timeout. Defaults to MCP_INFERENCE_TIMEOUT_MS or 120000." }
       },
       required: ["prompt"]
@@ -138917,7 +140204,7 @@ var TOOLS = {
       }
     },
     annotations: READ_ONLY_LOCAL,
-    run: listModels
+    run: listModels2
   },
   provider_health: {
     title: "Inspect provider health",
@@ -139235,12 +140522,38 @@ settingsRouter.put("/enable-mcp", (req, res) => {
   setSetting(MCP_ENABLED_SETTING, parsed.data.enabled ? "1" : "0");
   res.json({ enabled: parsed.data.enabled });
 });
+settingsRouter.get("/allowed-origins", (_req, res) => {
+  res.json({ origins: getAllowedOrigins() });
+});
+settingsRouter.put("/allowed-origins", (req, res) => {
+  const parsed = allowedOriginsSchema.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ error: { message: parsed.error.issues[0].message, type: "invalid_request_error" } });
+    return;
+  }
+  res.json({ origins: setAllowedOrigins(parsed.data.origins) });
+});
+settingsRouter.get("/rate-limit", (_req, res) => {
+  res.json({ rpm: getSavedProxyRateLimit(), defaultRpm: loadConfig().proxyRateLimitRpm });
+});
+settingsRouter.put("/rate-limit", (req, res) => {
+  const parsed = proxyRateLimitSchema.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ error: { message: "Enter a whole number, or 0 for no limit.", type: "invalid_request_error" } });
+    return;
+  }
+  saveProxyRateLimit(parsed.data.rpm);
+  res.json({ rpm: parsed.data.rpm, defaultRpm: loadConfig().proxyRateLimitRpm });
+});
 settingsRouter.get("/anthropic-map", (_req, res) => {
-  res.json({ map: getClaudeModelMap() });
+  res.json({ map: getClaudeModelMap(), refuseUnmapped: refusesUnmappedClaudeNames() });
 });
 settingsRouter.put("/anthropic-map", (req, res) => {
   try {
-    res.json({ map: setClaudeModelMap(req.body) });
+    const { refuseUnmapped, ...families } = external_exports.object({ refuseUnmapped: external_exports.boolean().optional() }).loose().parse(req.body);
+    const map2 = setClaudeModelMap(families);
+    if (refuseUnmapped !== void 0) setRefusesUnmappedClaudeNames(refuseUnmapped);
+    res.json({ map: map2, refuseUnmapped: refusesUnmappedClaudeNames() });
   } catch (err) {
     const detail = err?.issues ? err.issues.map((e2) => e2.path?.length ? `${e2.path.join(".")}: ${e2.message}` : e2.message).slice(0, 5).join(", ") : err?.message ?? "invalid";
     res.status(400).json({ error: { message: `Invalid anthropic model map: ${detail}`, type: "invalid_request_error" } });
@@ -139362,12 +140675,14 @@ settingsRouter.put("/min-context-window", (req, res) => {
 settingsRouter.get("/guardrails", (_req, res) => {
   res.json({
     requestMaxTokensBudget: getRequestMaxTokensBudget(),
-    maxConsecutiveUpstreamFails: getMaxConsecutiveUpstreamFails()
+    maxConsecutiveUpstreamFails: getMaxConsecutiveUpstreamFails(),
+    fallbackMaxAttempts: getFallbackMaxAttempts()
   });
 });
 var guardrailsPutSchema = external_exports.object({
   requestMaxTokensBudget: external_exports.number().int().min(0).optional(),
-  maxConsecutiveUpstreamFails: external_exports.number().int().min(0).optional()
+  maxConsecutiveUpstreamFails: external_exports.number().int().min(0).optional(),
+  fallbackMaxAttempts: external_exports.number().int().min(FALLBACK_MAX_ATTEMPTS_MIN).max(FALLBACK_MAX_ATTEMPTS_MAX).optional()
 });
 settingsRouter.get("/headroom", (_req, res) => {
   const { rampStart, floor } = getHeadroomThresholds();
@@ -139458,9 +140773,13 @@ settingsRouter.put("/guardrails", (req, res) => {
   if (parsed.data.maxConsecutiveUpstreamFails !== void 0) {
     setSetting(MAX_CONSECUTIVE_UPSTREAM_FAILS_SETTING, String(parsed.data.maxConsecutiveUpstreamFails));
   }
+  if (parsed.data.fallbackMaxAttempts !== void 0) {
+    setSetting(FALLBACK_MAX_ATTEMPTS_SETTING, String(parsed.data.fallbackMaxAttempts));
+  }
   res.json({
     requestMaxTokensBudget: getRequestMaxTokensBudget(),
-    maxConsecutiveUpstreamFails: getMaxConsecutiveUpstreamFails()
+    maxConsecutiveUpstreamFails: getMaxConsecutiveUpstreamFails(),
+    fallbackMaxAttempts: getFallbackMaxAttempts()
   });
 });
 settingsRouter.get("/api-key", (_req, res) => {
@@ -139689,7 +141008,7 @@ init_db();
 init_crypto();
 init_file_permissions();
 import crypto21 from "node:crypto";
-import fs5 from "fs";
+import fs6 from "fs";
 import path9 from "path";
 var SCHEDULE_SETTING = "backup_schedule";
 var LAST_RUN_SETTING = "backup_last_run_day";
@@ -139745,11 +141064,11 @@ function resolveBackupDir(db2, override) {
   if (!isInside(root, dir)) {
     throw httpError(`backupPath must stay inside the database directory (${root})`, 400);
   }
-  fs5.mkdirSync(dir, { recursive: true });
+  fs6.mkdirSync(dir, { recursive: true });
   restrictDirToOwner(dir);
   try {
-    const realRoot = fs5.realpathSync(root);
-    const realDir = fs5.realpathSync(dir);
+    const realRoot = fs6.realpathSync(root);
+    const realDir = fs6.realpathSync(dir);
     if (!isInside(realRoot, realDir)) {
       throw httpError(`backupPath resolves outside the database directory (${realRoot})`, 400);
     }
@@ -139871,9 +141190,9 @@ function createBackup(db2, opts = {}) {
   const filename = `${prefix}-${stamp}-${crypto21.randomBytes(3).toString("hex")}.sql`;
   const dir = resolveBackupDir(db2, opts.backupPath ?? readBackupSchedule().backupPath);
   const filepath = path9.join(dir, filename);
-  fs5.writeFileSync(filepath, sqliteDump(db2, tables, createdAt), { encoding: "utf8", mode: 384 });
+  fs6.writeFileSync(filepath, sqliteDump(db2, tables, createdAt), { encoding: "utf8", mode: 384 });
   restrictToOwner(filepath);
-  const filesize = fs5.statSync(filepath).size;
+  const filesize = fs6.statSync(filepath).size;
   const result = db2.prepare(
     "INSERT INTO backups (filename, filepath, filesize, is_full, source, created_at, tables_json) VALUES (?, ?, ?, ?, ?, ?, ?)"
   ).run(filename, filepath, filesize, isFull ? 1 : 0, source, createdAt, JSON.stringify(tables));
@@ -139950,7 +141269,7 @@ function backupFilePath(db2, row) {
 function getBackupFile(db2, id) {
   const row = readBackupRecord(db2, id);
   const filePath = backupFilePath(db2, row);
-  if (!fs5.existsSync(filePath)) {
+  if (!fs6.existsSync(filePath)) {
     throw httpError("Backup file is missing", 404);
   }
   return { path: filePath, filename: row.filename };
@@ -139959,7 +141278,7 @@ function deleteBackup(db2, id) {
   const row = readBackupRecord(db2, id);
   const filePath = backupFilePath(db2, row);
   try {
-    if (fs5.existsSync(filePath)) fs5.unlinkSync(filePath);
+    if (fs6.existsSync(filePath)) fs6.unlinkSync(filePath);
   } catch {
   }
   db2.prepare("DELETE FROM backups WHERE id = ?").run(id);
@@ -139977,10 +141296,10 @@ function withoutLiterals(sql) {
 function restoreBackup(db2, id) {
   const row = readBackupRecord(db2, id);
   const filePath = backupFilePath(db2, row);
-  if (!fs5.existsSync(filePath)) {
+  if (!fs6.existsSync(filePath)) {
     throw httpError("Backup file is missing", 404);
   }
-  const sql = fs5.readFileSync(filePath, "utf8");
+  const sql = fs6.readFileSync(filePath, "utf8");
   const header2 = parseHeader(sql);
   if (header2.format !== DUMP_FORMAT) {
     throw httpError(`This backup uses dump format ${header2.format}; this server reads format ${DUMP_FORMAT}.`, 409);
@@ -141964,69 +143283,6 @@ function createOneTimeCode() {
   };
 }
 
-// server/src/lib/docker-local.ts
-import { readFileSync as readFileSync3 } from "node:fs";
-var gatewayOverride;
-var cachedGateway;
-function parseDefaultGateway(routeText) {
-  for (const line of routeText.split("\n").slice(1)) {
-    const cols = line.trim().split(/\s+/);
-    if (cols.length < 3 || cols[1] !== "00000000") continue;
-    const hex3 = cols[2];
-    if (!/^[0-9A-Fa-f]{8}$/.test(hex3) || hex3 === "00000000") continue;
-    const bytes2 = [6, 4, 2, 0].map((i) => parseInt(hex3.slice(i, i + 2), 16));
-    return bytes2.join(".");
-  }
-  return null;
-}
-function containerDefaultGateway() {
-  if (gatewayOverride !== void 0) return gatewayOverride;
-  if (cachedGateway === void 0) {
-    try {
-      cachedGateway = parseDefaultGateway(readFileSync3("/proc/net/route", "utf8"));
-    } catch {
-      cachedGateway = null;
-    }
-  }
-  return cachedGateway;
-}
-var stripMapped = (address) => address.startsWith("::ffff:") ? address.slice(7) : address;
-var unbracket = (value) => {
-  const v = value.trim();
-  return v.startsWith("[") && v.endsWith("]") ? v.slice(1, -1) : v;
-};
-function isLocalOnlyDockerInstall(env = process.env) {
-  if (env.FREELLMAPI_INSTALL_METHOD !== "docker") return false;
-  const bind = env.FREELLMAPI_HOST_BIND;
-  if (!bind) return false;
-  return isLoopbackAddress(unbracket(bind));
-}
-var headerText = (value) => Array.isArray(value) ? value.join(",") : value ?? "";
-function namesRemoteClient(headers2) {
-  const xff = headerText(headers2["x-forwarded-for"]).split(",").map((h) => h.trim()).filter(Boolean);
-  if (xff.some((hop) => !isLoopbackAddress(unbracket(hop)))) return true;
-  const realIp = headerText(headers2["x-real-ip"]).trim();
-  if (realIp && !isLoopbackAddress(unbracket(realIp))) return true;
-  const forwarded = headerText(headers2["forwarded"]).trim();
-  if (forwarded) {
-    const fors = [...forwarded.matchAll(/for\s*=\s*("?)([^;,"]*)\1/gi)].map((m) => m[2].trim());
-    if (fors.length === 0) return true;
-    for (const value of fors) {
-      const host2 = value.startsWith("[") ? value.slice(1, value.indexOf("]")) : value.split(":").length === 2 ? value.split(":")[0] : value;
-      if (!isLoopbackAddress(host2)) return true;
-    }
-  }
-  return false;
-}
-function isLocalDockerSetupRequest(req, env = process.env) {
-  if (!isLocalOnlyDockerInstall(env)) return false;
-  const gateway = containerDefaultGateway();
-  if (!gateway) return false;
-  const peer = stripMapped((req.socket?.remoteAddress ?? "").trim());
-  if (peer !== gateway) return false;
-  return !namesRemoteClient(req.headers);
-}
-
 // server/src/lib/setup-code.ts
 var _code = createOneTimeCode();
 function clearSetupCode() {
@@ -142182,6 +143438,12 @@ function pruneMap(map2, now) {
 function safeReturnPath(raw) {
   if (!raw) return "/";
   if (!raw.startsWith("/") || raw.startsWith("//")) return "/";
+  if (/[\\\u0000-\u001f\u007f]/.test(raw)) return "/";
+  try {
+    if (new URL(raw, "http://return-path.invalid").origin !== "http://return-path.invalid") return "/";
+  } catch {
+    return "/";
+  }
   return raw.split("#")[0] || "/";
 }
 function sanitizeRedirectUri(cfg, derivedOrigin) {
@@ -142475,30 +143737,6 @@ function bearer(req) {
   return req.headers.authorization?.replace(/^Bearer\s+/i, "") ?? req.headers["x-dashboard-token"];
 }
 var isLoopbackRemote2 = (req) => isLoopbackRequest(req);
-var LOCAL_HOSTNAMES = /* @__PURE__ */ new Set(["localhost", "127.0.0.1", "[::1]", "::1"]);
-function hostnameOf(hostHeader) {
-  if (!hostHeader) return null;
-  try {
-    return new URL(`http://${hostHeader}`).hostname.toLowerCase();
-  } catch {
-    return null;
-  }
-}
-function isCrossSite(req) {
-  const site = req.headers["sec-fetch-site"];
-  if (typeof site === "string" && site !== "same-origin" && site !== "none") return true;
-  const origin4 = req.headers.origin;
-  if (typeof origin4 === "string" && origin4 !== "null") {
-    let originHost;
-    try {
-      originHost = new URL(origin4).hostname.toLowerCase();
-    } catch {
-      return true;
-    }
-    if (!LOCAL_HOSTNAMES.has(originHost)) return true;
-  }
-  return false;
-}
 function desktopSignInAllowed(req) {
   if (process.env.FREEAPI_DESKTOP !== "1") return false;
   if (!isLoopbackRemote2(req)) return false;
@@ -142654,7 +143892,7 @@ authRouter.post("/setup", (req, res) => {
     res.status(409).json({ error: { message: "Setup already completed. Use login instead.", type: "setup_complete" } });
     return;
   }
-  const localSetup = isLoopbackRemote2(req) || isLocalDockerSetupRequest(req);
+  const localSetup = isSameMachineRequest(req);
   if (!localSetup && !setupCodeMatches((req.body ?? {}).setupCode)) {
     res.status(403).json({
       error: {
@@ -143556,6 +144794,15 @@ var openapiSpec = {
         summary: "List models in Ollama format",
         "x-optional-surface": true,
         responses: { "200": { description: "Ollama model list." }, "404": { description: "Emulation disabled." } }
+      }
+    },
+    "/api/ps": {
+      get: {
+        tags: ["Ollama"],
+        operationId: "listRunningOllamaModels",
+        summary: "List running models in Ollama format (always empty)",
+        "x-optional-surface": true,
+        responses: { "200": { description: "Empty running-model list." }, "404": { description: "Emulation disabled." } }
       }
     },
     "/api/chat": {
@@ -144475,12 +145722,137 @@ docsRouter.get("/docs.js", (_req, res) => {
   res.type("application/javascript").send(DOCS_JS);
 });
 
-// server/src/routes/status.ts
+// server/src/routes/agent-link.ts
 var import_express28 = __toESM(require_express2(), 1);
 init_db();
+
+// server/src/middleware/requireAuth.ts
+function requireAuth(req, res, next) {
+  const token = req.headers.authorization?.replace(/^Bearer\s+/i, "") ?? req.headers["x-dashboard-token"];
+  const session2 = validateSession(token);
+  if (!session2) {
+    res.status(401).json({ error: { message: "Authentication required", type: "authentication_error" } });
+    return;
+  }
+  req.user = session2;
+  next();
+}
+
+// server/src/services/agent-link.ts
+import { createHash as createHash7, randomBytes as randomBytes2, randomInt, randomUUID as randomUUID7, timingSafeEqual } from "node:crypto";
+var AGENT_LINK_TTL_MS = 10 * 6e4;
+var MAX_PENDING = 10;
+var CODE_ALPHABET = "23456789ABCDEFGHJKMNPQRSTVWXYZ";
+var requests2 = /* @__PURE__ */ new Map();
+var hash3 = (secret) => createHash7("sha256").update(secret).digest();
+function prune(now) {
+  for (const [id, request2] of requests2) if (request2.expiresAtMs <= now) requests2.delete(id);
+}
+function newCode() {
+  const pick2 = () => Array.from({ length: 4 }, () => CODE_ALPHABET[randomInt(CODE_ALPHABET.length)]).join("");
+  return `${pick2()}-${pick2()}`;
+}
+function cleanClientName(value) {
+  const name = typeof value === "string" ? value.replace(/[^a-zA-Z0-9 ._()\/\-\u00C0-\u024F\u0370-\u03FF\u0400-\u04FF\u0590-\u06FF\u0900-\u097F\u0E00-\u0E7F\u1100-\u11FF\u3040-\u30FF\u3130-\u318F\u4E00-\u9FFF\uAC00-\uD7AF]/gu, "").replace(/\s+/g, " ").trim() : "";
+  return name.slice(0, 40) || "MCP client";
+}
+function startAgentLink(client, now = Date.now()) {
+  prune(now);
+  while (requests2.size >= MAX_PENDING) requests2.delete(requests2.keys().next().value);
+  const secret = randomBytes2(32).toString("base64url");
+  const request2 = {
+    id: randomUUID7(),
+    secretHash: hash3(secret),
+    code: newCode(),
+    client: cleanClientName(client),
+    status: "pending",
+    expiresAtMs: now + AGENT_LINK_TTL_MS
+  };
+  requests2.set(request2.id, request2);
+  return { id: request2.id, secret, code: request2.code, expiresInSec: Math.floor(AGENT_LINK_TTL_MS / 1e3) };
+}
+function viewAgentLink(id, now = Date.now()) {
+  prune(now);
+  const request2 = requests2.get(id);
+  return request2 ? { code: request2.code, client: request2.client, status: request2.status } : null;
+}
+function decideAgentLink(id, approve, now = Date.now()) {
+  prune(now);
+  const request2 = requests2.get(id);
+  if (!request2 || request2.status !== "pending") return false;
+  request2.status = approve ? "approved" : "denied";
+  return true;
+}
+function pollAgentLink(id, secret, now = Date.now()) {
+  prune(now);
+  const request2 = requests2.get(id);
+  if (!request2 || !timingSafeEqual(request2.secretHash, hash3(secret))) return "expired";
+  if (request2.status !== "pending") requests2.delete(id);
+  return request2.status;
+}
+
+// server/src/routes/agent-link.ts
+var agentLinkRouter = (0, import_express28.Router)();
+function sameMachineOnly(req, res, next) {
+  if (isSameMachineRequest(req)) {
+    next();
+    return;
+  }
+  res.status(403).json({
+    error: {
+      message: 'Agents can only be linked from the computer that runs FreeLLMAPI. Elsewhere, run "npx freellmapi mcp-login" and enter the unified API key from the Keys page.',
+      type: "agent_link_not_local"
+    }
+  });
+}
+agentLinkRouter.post("/start", sameMachineOnly, (req, res) => {
+  res.setHeader("Cache-Control", "no-store");
+  res.status(201).json(startAgentLink(req.body?.client));
+});
+var pollSchema = external_exports.object({ id: external_exports.string().min(1).max(64), secret: external_exports.string().min(1).max(128) });
+agentLinkRouter.post("/poll", sameMachineOnly, (req, res) => {
+  const parsed = pollSchema.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ error: { message: "id and secret are required", type: "invalid_request_error" } });
+    return;
+  }
+  const status = pollAgentLink(parsed.data.id, parsed.data.secret);
+  res.setHeader("Cache-Control", "no-store");
+  res.json(status === "approved" ? { status, apiKey: getUnifiedApiKey() } : { status });
+});
+var notFound3 = (res) => res.status(404).json({
+  error: { message: "This link request expired or was already used. Ask your agent to start again.", type: "agent_link_expired" }
+});
+agentLinkRouter.get("/:id", requireAuth, (req, res) => {
+  const view = viewAgentLink(String(req.params.id));
+  if (!view) {
+    notFound3(res);
+    return;
+  }
+  res.json(view);
+});
+agentLinkRouter.post("/:id/approve", requireAuth, (req, res) => {
+  if (!decideAgentLink(String(req.params.id), true)) {
+    notFound3(res);
+    return;
+  }
+  setSetting(MCP_ENABLED_SETTING, "1");
+  res.json({ status: "approved" });
+});
+agentLinkRouter.post("/:id/deny", requireAuth, (req, res) => {
+  if (!decideAgentLink(String(req.params.id), false)) {
+    notFound3(res);
+    return;
+  }
+  res.json({ status: "denied" });
+});
+
+// server/src/routes/status.ts
+var import_express29 = __toESM(require_express2(), 1);
+init_db();
 init_crypto();
-var statusRouter = (0, import_express28.Router)();
-var providersRouter = (0, import_express28.Router)();
+var statusRouter = (0, import_express29.Router)();
+var providersRouter = (0, import_express29.Router)();
 function isDbReachable() {
   try {
     getDb().prepare("SELECT 1").get();
@@ -144679,8 +146051,8 @@ providersRouter.get("/quota-forecast", (req, res) => {
 });
 
 // server/src/routes/gemini.ts
-var import_express29 = __toESM(require_express2(), 1);
-var geminiRouter = (0, import_express29.Router)();
+var import_express30 = __toESM(require_express2(), 1);
+var geminiRouter = (0, import_express30.Router)();
 var partSchema = external_exports.object({}).passthrough();
 var contentSchema2 = external_exports.object({
   role: external_exports.enum(["user", "model"]).optional(),
@@ -144922,9 +146294,9 @@ geminiRouter.post(/^\/models\/(.+):countTokens$/, (req, res) => {
 });
 
 // server/src/routes/url-tokens.ts
-var import_express30 = __toESM(require_express2(), 1);
+var import_express31 = __toESM(require_express2(), 1);
 init_db();
-var urlTokenRouter = (0, import_express30.Router)({ mergeParams: true });
+var urlTokenRouter = (0, import_express31.Router)({ mergeParams: true });
 urlTokenRouter.use((req, res, next) => {
   const token = String(req.params.token ?? "");
   if (!validateUrlToken(token)) {
@@ -144945,7 +146317,7 @@ urlTokenRouter.use(responsesRouter);
 urlTokenRouter.use(ollamaRouter);
 
 // server/src/routes/moderation.ts
-var import_express31 = __toESM(require_express2(), 1);
+var import_express32 = __toESM(require_express2(), 1);
 
 // server/src/services/moderation.ts
 init_db();
@@ -144963,10 +146335,27 @@ var ModerationError = class extends Error {
 };
 var MODERATION_MODELS = {
   openai: { baseUrl: "https://api.openai.com", modelId: "omni-moderation-latest" },
-  openrouter: { baseUrl: "https://openrouter.ai/api", modelId: "openai/omni-moderation-latest" },
-  nvidia: { baseUrl: "https://integrate.api.nvidia.com", modelId: "nvidia/llama-3.1-nemoguard-8b-content-safety" }
+  mistral: { baseUrl: "https://api.mistral.ai", modelId: "mistral-moderation-latest" }
 };
-var PLATFORM_ORDER = ["openai", "openrouter", "nvidia"];
+var PLATFORM_ORDER = ["openai", "mistral"];
+var MISTRAL_CATEGORIES = {
+  sexual: "sexual",
+  hate_and_discrimination: "hate",
+  violence_and_threats: "violence",
+  selfharm: "self-harm",
+  dangerous: "illicit",
+  criminal: "illicit",
+  dangerous_and_criminal_content: "illicit"
+};
+function fromMistral(result) {
+  const categories = {};
+  const scores = {};
+  for (const [theirs, ours] of Object.entries(MISTRAL_CATEGORIES)) {
+    if (result.categories?.[theirs] !== void 0) categories[ours] = categories[ours] || result.categories[theirs];
+    if (result.category_scores?.[theirs] !== void 0) scores[ours] = Math.max(scores[ours] ?? 0, result.category_scores[theirs]);
+  }
+  return { flagged: Object.values(categories).some(Boolean), categories, category_scores: scores };
+}
 function listModerationModels() {
   const db2 = getDb();
   const rows = [];
@@ -145026,6 +146415,7 @@ async function callProvider3(row, apiKey, inputs) {
   if (!json2.results || !Array.isArray(json2.results)) {
     throw new ModerationError("upstream returned malformed moderation response", 502);
   }
+  if (row.platform === "mistral") json2.results = json2.results.map(fromMistral);
   return json2;
 }
 function logModerationRequest(row, status, latencyMs, error63) {
@@ -145044,7 +146434,7 @@ async function runModerations(model, inputs) {
   const resolved = resolveModel(model);
   if (!resolved) {
     throw new ModerationError(
-      "No moderation providers available. Add an OpenAI, OpenRouter, or NVIDIA API key.",
+      "No moderation providers available. Add a Mistral or OpenAI API key.",
       503
     );
   }
@@ -145099,7 +146489,7 @@ async function runModerations(model, inputs) {
 }
 
 // server/src/routes/moderation.ts
-var moderationRouter = (0, import_express31.Router)();
+var moderationRouter = (0, import_express32.Router)();
 function requireInferenceAuth2(req, res) {
   const token = extractApiToken(req);
   const auth = resolveAuth(token);
@@ -145156,18 +146546,6 @@ moderationRouter.post("/moderations", async (req, res) => {
   }
 });
 
-// server/src/middleware/requireAuth.ts
-function requireAuth(req, res, next) {
-  const token = req.headers.authorization?.replace(/^Bearer\s+/i, "") ?? req.headers["x-dashboard-token"];
-  const session2 = validateSession(token);
-  if (!session2) {
-    res.status(401).json({ error: { message: "Authentication required", type: "authentication_error" } });
-    return;
-  }
-  req.user = session2;
-  next();
-}
-
 // server/src/middleware/allowed-hosts.ts
 var DEFAULT_ALLOWED_HOSTS = ["localhost", "127.0.0.1", "::1"];
 function hostnameOf2(hostHeader) {
@@ -145204,109 +146582,13 @@ function createHostGuard(allowed) {
   };
 }
 
-// server/src/middleware/rateLimit.ts
-var WINDOW_MS2 = 6e4;
-var DEFAULT_RPM = 120;
-var MAX_TRACKED_IPS = 1e4;
-function parseLimit() {
-  const raw = process.env.PROXY_RATE_LIMIT_RPM;
-  if (raw === void 0 || raw.trim() === "") return DEFAULT_RPM;
-  const n2 = Number(raw);
-  if (!Number.isFinite(n2) || n2 < 0) return DEFAULT_RPM;
-  return Math.floor(n2);
-}
-function createProxyRateLimiter(rpmLimit) {
-  const limit = rpmLimit !== void 0 ? Math.floor(Math.max(0, rpmLimit)) : parseLimit();
-  const windows2 = /* @__PURE__ */ new Map();
-  return function proxyRateLimit(req, res, next) {
-    if (limit === 0) {
-      next();
-      return;
-    }
-    const now = Date.now();
-    const ip = req.ip ?? req.socket.remoteAddress ?? "unknown";
-    let state2 = windows2.get(ip);
-    if (!state2 || now >= state2.resetAt) {
-      state2 = { count: 0, resetAt: now + WINDOW_MS2 };
-      windows2.set(ip, state2);
-    }
-    state2.count += 1;
-    if (windows2.size > MAX_TRACKED_IPS) {
-      for (const [key, value] of windows2) {
-        if (now >= value.resetAt) windows2.delete(key);
-      }
-    }
-    res.setHeader("X-RateLimit-Limit", String(limit));
-    res.setHeader("X-RateLimit-Remaining", String(Math.max(0, limit - state2.count)));
-    res.setHeader("X-RateLimit-Reset", String(Math.ceil(state2.resetAt / 1e3)));
-    if (state2.count > limit) {
-      const retryAfter = Math.max(1, Math.ceil((state2.resetAt - now) / 1e3));
-      res.setHeader("Retry-After", String(retryAfter));
-      res.status(429).json({
-        error: {
-          message: `Rate limit exceeded: more than ${limit} requests per minute. Retry in ${retryAfter}s.`,
-          type: "rate_limit_error"
-        }
-      });
-      return;
-    }
-    next();
-  };
-}
-var ADMIN_DEFAULT_RPM = 600;
-function parseAdminLimit() {
-  const raw = process.env.ADMIN_RATE_LIMIT_RPM;
-  if (raw === void 0 || raw.trim() === "") return ADMIN_DEFAULT_RPM;
-  const n2 = Number(raw);
-  if (!Number.isFinite(n2) || n2 < 0) return ADMIN_DEFAULT_RPM;
-  return Math.floor(n2);
-}
-function createAdminRateLimiter(rpm) {
-  const limit = rpm !== void 0 ? Math.floor(Math.max(0, rpm)) : parseAdminLimit();
-  const windows2 = /* @__PURE__ */ new Map();
-  return function adminRateLimit(req, res, next) {
-    if (limit === 0) {
-      next();
-      return;
-    }
-    const now = Date.now();
-    const ip = req.ip ?? req.socket.remoteAddress ?? "unknown";
-    let state2 = windows2.get(ip);
-    if (!state2 || now >= state2.resetAt) {
-      state2 = { count: 0, resetAt: now + WINDOW_MS2 };
-      windows2.set(ip, state2);
-    }
-    state2.count += 1;
-    if (windows2.size > MAX_TRACKED_IPS) {
-      for (const [key, value] of windows2) {
-        if (now >= value.resetAt) windows2.delete(key);
-      }
-    }
-    res.setHeader("X-RateLimit-Limit", String(limit));
-    res.setHeader("X-RateLimit-Remaining", String(Math.max(0, limit - state2.count)));
-    res.setHeader("X-RateLimit-Reset", String(Math.ceil(state2.resetAt / 1e3)));
-    if (state2.count > limit) {
-      const retryAfter = Math.max(1, Math.ceil((state2.resetAt - now) / 1e3));
-      res.setHeader("Retry-After", String(retryAfter));
-      res.status(429).json({
-        error: {
-          message: `Rate limit exceeded: more than ${limit} requests per minute. Retry in ${retryAfter}s.`,
-          type: "rate_limit_error"
-        }
-      });
-      return;
-    }
-    next();
-  };
-}
-
 // server/src/middleware/errorHandler.ts
 var INFERENCE_PATH_PREFIXES = ["/v1", "/v1beta", "/mcp"];
 function errorHandler2(err, req, res, next) {
   const isProduction = (process.env.NODE_ENV ?? "development") === "production";
-  console.error("[Error]", isProduction ? err : err.message);
-  if (res.headersSent) return next(err);
   const status = err.status ?? 500;
+  console.error("[Error]", isProduction && status >= 500 ? err : err.message);
+  if (res.headersSent) return next(err);
   if (err.type === "entity.too.large" || status === 413) {
     const limit = err.limit;
     const received = err.length ?? err.expected;
@@ -145344,82 +146626,22 @@ function collapseDoubledV1Prefix(req, _res, next) {
 // server/src/middleware/missing-v1.ts
 var ROOT_POST_PATHS = /^\/(?:chat\/completions|completions|embeddings|responses|moderations)\/?(?:\?|$)/;
 var ROOT_MODELS_PATH = /^\/models(?:\/[^?]*)?(?:\?|$)/;
+var GEMINI_V1_POST_PATH = /^\/v1(?=\/models\/[^?]+:(?:generateContent|streamGenerateContent|countTokens)(?:\?|$))/;
 function hasApiCredential(req) {
   return Boolean(req.headers.authorization || req.headers["x-api-key"]);
 }
 function addMissingV1Prefix(req, _res, next) {
-  if (req.method === "POST" && ROOT_POST_PATHS.test(req.url)) {
+  const preflightFor = req.method === "OPTIONS" ? req.headers["access-control-request-method"] : void 0;
+  if ((req.method === "POST" || preflightFor === "POST") && GEMINI_V1_POST_PATH.test(req.url)) {
+    req.url = req.url.replace(GEMINI_V1_POST_PATH, "/v1beta");
+  } else if (preflightFor === "POST" && ROOT_POST_PATHS.test(req.url) || preflightFor === "GET" && ROOT_MODELS_PATH.test(req.url)) {
+    req.url = `/v1${req.url}`;
+  } else if (req.method === "POST" && ROOT_POST_PATHS.test(req.url)) {
     req.url = `/v1${req.url}`;
   } else if ((req.method === "GET" || req.method === "HEAD") && ROOT_MODELS_PATH.test(req.url) && hasApiCredential(req) && req.headers["sec-fetch-mode"] !== "navigate") {
     req.url = `/v1${req.url}`;
   }
   next();
-}
-
-// server/src/lib/config.ts
-var DEFAULT_RPM2 = 120;
-var DEFAULT_REQUEST_BODY_LIMIT_MB = 25;
-function parseRateLimitRpm() {
-  const raw = process.env.PROXY_RATE_LIMIT_RPM;
-  if (raw === void 0 || raw.trim() === "") return DEFAULT_RPM2;
-  const n2 = Number(raw);
-  if (!Number.isFinite(n2) || n2 < 0) return DEFAULT_RPM2;
-  return Math.floor(n2);
-}
-function parseRequestBodyLimitBytes() {
-  const raw = process.env.REQUEST_BODY_LIMIT_MB;
-  if (raw === void 0 || raw.trim() === "") return DEFAULT_REQUEST_BODY_LIMIT_MB * 1024 * 1024;
-  const n2 = Number(raw);
-  if (!Number.isFinite(n2) || n2 < 1) return DEFAULT_REQUEST_BODY_LIMIT_MB * 1024 * 1024;
-  return Math.floor(n2) * 1024 * 1024;
-}
-function loadConfig() {
-  return {
-    port: process.env.PORT ?? 3001,
-    // Dual-stack ('::') by default so the dashboard is reachable over both IPv4
-    // and IPv6 (e.g. IPv6-enabled Docker networks — #180). Hosts with IPv6
-    // disabled fall back to IPv4-only below; HOST overrides the default outright.
-    host: process.env.HOST ?? "::",
-    dbPath: process.env.FREEAPI_DB_PATH?.trim() || null,
-    dashboardOrigins: (process.env.DASHBOARD_ORIGINS ?? "").split(",").map((s) => s.trim()).filter(Boolean),
-    clientDist: process.env.CLIENT_DIST ?? null,
-    proxyRateLimitRpm: parseRateLimitRpm(),
-    requestBodyLimitBytes: parseRequestBodyLimitBytes(),
-    nodeEnv: process.env.NODE_ENV ?? "development",
-    serveStaticAssets: true,
-    trustProxy: parseTrustProxy(),
-    // CSP_UPGRADE_INSECURE_REQUESTS: true|false forces the directive on/off;
-    // unset (the default) leaves it on auto — emit only when the request is
-    // already TLS or forwarded as https, so HTTP LAN installs still render.
-    cspUpgradeInsecureRequests: parseCspUpgradeInsecureRequests(),
-    allowedHosts: parseAllowedHosts()
-  };
-}
-function parseAllowedHosts() {
-  const raw = process.env.ALLOWED_HOSTS;
-  if (raw === void 0 || raw.trim() === "") return [];
-  return raw.split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
-}
-function parseTrustProxy() {
-  const raw = process.env.TRUST_PROXY;
-  if (raw === void 0 || raw.trim() === "") return false;
-  const lower = raw.trim().toLowerCase();
-  if (lower === "true" || lower === "yes") return true;
-  if (lower === "false" || lower === "no") return false;
-  if (/^\d+$/.test(lower)) {
-    const hops = Number(lower);
-    return hops > 0 ? hops : false;
-  }
-  const addrs = raw.split(",").map((s) => s.trim()).filter(Boolean);
-  return addrs.length > 0 ? addrs : false;
-}
-function parseCspUpgradeInsecureRequests() {
-  const raw = process.env.CSP_UPGRADE_INSECURE_REQUESTS;
-  if (raw === void 0 || raw.trim() === "") return void 0;
-  const lower = raw.trim().toLowerCase();
-  if (lower === "true" || lower === "1" || lower === "yes") return true;
-  if (lower === "false" || lower === "0" || lower === "no") return false;
-  return void 0;
 }
 
 // server/src/app.ts
@@ -145457,7 +146679,7 @@ function apiCompressionFilter(req, res) {
 }
 function createApp(config2) {
   const cfg = config2 ?? loadConfig();
-  const app = (0, import_express32.default)();
+  const app = (0, import_express33.default)();
   app.set("trust proxy", cfg.trustProxy);
   app.use(createHostGuard(cfg.allowedHosts));
   const allowedCorsOrigins = /* @__PURE__ */ new Set([
@@ -145504,10 +146726,9 @@ function createApp(config2) {
   });
   app.use(collapseDoubledV1Prefix);
   app.use(addMissingV1Prefix);
-  app.use((0, import_cors.default)({
-    origin(origin4, callback) {
-      callback(null, !origin4 || allowedCorsOrigins.has(origin4));
-    }
+  app.use((0, import_cors.default)((req, callback) => {
+    const origin4 = req.headers.origin;
+    callback(null, { origin: !origin4 || allowedCorsOrigins.has(origin4) || isAllowedWebsite(origin4, req.path) });
   }));
   app.post(["/v1", "/v1/"], (req, _res, next) => {
     req.url = "/v1/chat/completions" + (req.url.includes("?") ? req.url.slice(req.url.indexOf("?")) : "");
@@ -145515,13 +146736,13 @@ function createApp(config2) {
   });
   app.use(
     ["/v1", "/v1beta", "/mcp", "/api/chat", "/api/generate", "/api/embed", "/api/embeddings"],
-    import_express32.default.json({ limit: cfg.requestBodyLimitBytes })
+    import_express33.default.json({ limit: cfg.requestBodyLimitBytes })
   );
-  const defaultJson = import_express32.default.json({ limit: "10mb" });
+  const defaultJson = import_express33.default.json({ limit: "10mb" });
   app.use((req, res, next) => req.path.startsWith("/api/conversations") ? next() : defaultJson(req, res, next));
   app.use(clientContextMiddleware);
   app.use(
-    ["/api/tags", "/api/version", "/api/show", "/api/chat", "/api/generate", "/api/embed", "/api/embeddings"],
+    ["/api/tags", "/api/ps", "/api/version", "/api/show", "/api/chat", "/api/generate", "/api/embed", "/api/embeddings"],
     createProxyRateLimiter(cfg.proxyRateLimitRpm)
   );
   app.use(ollamaRouter);
@@ -145529,6 +146750,7 @@ function createApp(config2) {
   app.use("/api", (0, import_compression.default)({ filter: apiCompressionFilter }));
   app.use("/api", adminRateLimiter);
   app.use("/api/auth", authRouter);
+  app.use("/api/agent-link", agentLinkRouter);
   app.use("/api/keys/export", createAdminRateLimiter(EXPORT_RATE_LIMIT_RPM));
   const revealRateLimiter = createAdminRateLimiter(REVEAL_RATE_LIMIT_RPM);
   app.use("/api/keys", (req, res, next) => {
@@ -145540,7 +146762,7 @@ function createApp(config2) {
   });
   app.use("/api/keys", requireAuth, keysRouter);
   app.use("/api/client-profiles", requireAuth, clientProfilesRouter);
-  app.use("/api/conversations", requireAuth, import_express32.default.json({ limit: CONVERSATION_BODY_LIMIT }), conversationsRouter);
+  app.use("/api/conversations", requireAuth, import_express33.default.json({ limit: CONVERSATION_BODY_LIMIT }), conversationsRouter);
   app.use("/api/logs", requireAuth, logsRouter);
   app.use("/api/models", requireAuth, modelsRouter);
   app.use("/api/profiles", requireAuth, profilesRouter);
@@ -145590,7 +146812,7 @@ function createApp(config2) {
     app.use((0, import_compression.default)({
       filter: (req, res) => req.originalUrl.startsWith("/api") ? false : import_compression.default.filter(req, res)
     }));
-    app.use(import_express32.default.static(clientDist, {
+    app.use(import_express33.default.static(clientDist, {
       // Vite emits content-hashed build assets under assets/ (index-<hash>.js,
       // chunk-<hash>.js, *.css, fonts…). The URL changes whenever the bytes do,
       // so cache them for a year and mark them immutable. index.html and other
@@ -145991,11 +147213,11 @@ var androidSqliteFactory = (resolvedPath) => {
 };
 
 // android/runtime-src/remote-inference-app.ts
-var import_express33 = __toESM(require_express2());
+var import_express34 = __toESM(require_express2());
 var import_cors2 = __toESM(require_lib3());
 function createRemoteInferenceApp(config2) {
   const cfg = config2 ?? loadConfig();
-  const app = (0, import_express33.default)();
+  const app = (0, import_express34.default)();
   app.set("trust proxy", cfg.trustProxy);
   app.use(helmet({
     contentSecurityPolicy: false,
@@ -146024,8 +147246,8 @@ function createRemoteInferenceApp(config2) {
     next();
   });
   app.use(
-    ["/v1", "/v1beta", "/mcp", "/api/chat", "/api/generate", "/api/embed", "/api/embeddings"],
-    import_express33.default.json({ limit: cfg.requestBodyLimitBytes })
+    ["/v1", "/v1beta", "/mcp", "/api/show", "/api/chat", "/api/generate", "/api/embed", "/api/embeddings"],
+    import_express34.default.json({ limit: cfg.requestBodyLimitBytes })
   );
   app.use(clientContextMiddleware);
   app.use(
@@ -146065,13 +147287,20 @@ var DEFAULT_PORT = 31415;
 var DEFAULT_REMOTE_PORT = 31416;
 var remoteServer = null;
 var remotePort = 0;
+var remoteTransition = Promise.resolve();
+function withRemoteLock(fn) {
+  const next = remoteTransition.then(fn, fn);
+  remoteTransition = next.catch(() => {
+  });
+  return next;
+}
 function writeReadyFile(filePath, port) {
   if (!filePath) return;
   const dir = path11.dirname(filePath);
-  fs6.mkdirSync(dir, { recursive: true });
+  fs7.mkdirSync(dir, { recursive: true });
   const tmp = `${filePath}.tmp`;
-  fs6.writeFileSync(tmp, String(port), "utf8");
-  fs6.renameSync(tmp, filePath);
+  fs7.writeFileSync(tmp, String(port), "utf8");
+  fs7.renameSync(tmp, filePath);
 }
 function tryListen(app, host2, port) {
   return new Promise((resolve, reject) => {
@@ -146111,16 +147340,16 @@ function stopRemoteListener() {
   });
 }
 async function startRemoteListener(requestedPort) {
-  if (remoteServer && remotePort === requestedPort) {
+  const port = Number.isInteger(requestedPort) && requestedPort >= 1024 && requestedPort <= 65535 ? requestedPort : DEFAULT_REMOTE_PORT;
+  if (remoteServer && remotePort === port) {
     return remotePort;
   }
-  await stopRemoteListener();
-  const port = Number.isInteger(requestedPort) && requestedPort >= 1024 && requestedPort <= 65535 ? requestedPort : DEFAULT_REMOTE_PORT;
   const remoteApp = createRemoteInferenceApp();
-  const srv = await listenExact(remoteApp, "0.0.0.0", port);
-  srv.keepAliveTimeout = 75e3;
-  srv.headersTimeout = 76e3;
-  remoteServer = srv;
+  const nextSrv = await listenExact(remoteApp, "0.0.0.0", port);
+  nextSrv.keepAliveTimeout = 75e3;
+  nextSrv.headersTimeout = 76e3;
+  await stopRemoteListener();
+  remoteServer = nextSrv;
   remotePort = port;
   console.log(`[android-remote] Remote /v1 inference listener started on 0.0.0.0:${port}`);
   return port;
@@ -146132,8 +147361,8 @@ function controlTokenMatches(expected, provided) {
   return a.length === b.length && crypto24.timingSafeEqual(a, b);
 }
 function buildInternalControlRouter(controlToken) {
-  const router = import_express34.default.Router();
-  router.use(import_express34.default.json({ limit: "16kb" }));
+  const router = import_express35.default.Router();
+  router.use(import_express35.default.json({ limit: "16kb" }));
   router.use((req, res, next) => {
     if (!isLoopbackRequest(req) || !controlTokenMatches(controlToken, req.header("x-freellm-control"))) {
       res.status(403).json({ error: { message: "Forbidden", type: "authentication_error" } });
@@ -146152,22 +147381,25 @@ function buildInternalControlRouter(controlToken) {
     try {
       const enabled = Boolean(req.body?.enabled);
       const requestedPort = Number(req.body?.port) || DEFAULT_REMOTE_PORT;
-      if (enabled) {
-        const boundPort = await startRemoteListener(requestedPort);
-        res.json({
-          enabled: true,
-          port: boundPort,
-          unifiedApiKey: getUnifiedApiKey()
-        });
-      } else {
-        await stopRemoteListener();
-        console.log("[android-remote] Remote /v1 inference listener stopped");
-        res.json({
-          enabled: false,
-          port: 0,
-          unifiedApiKey: getUnifiedApiKey()
-        });
-      }
+      const result = await withRemoteLock(async () => {
+        if (enabled) {
+          const boundPort = await startRemoteListener(requestedPort);
+          return {
+            enabled: true,
+            port: boundPort,
+            unifiedApiKey: getUnifiedApiKey()
+          };
+        } else {
+          await stopRemoteListener();
+          console.log("[android-remote] Remote /v1 inference listener stopped");
+          return {
+            enabled: false,
+            port: 0,
+            unifiedApiKey: getUnifiedApiKey()
+          };
+        }
+      });
+      res.json(result);
     } catch (err) {
       const message = err instanceof Error ? err.message : String(err);
       res.status(500).json({ error: { message } });
@@ -146194,7 +147426,7 @@ async function startAndroidServer() {
   const host2 = process.env.HOST?.trim() || "127.0.0.1";
   const preferredPort = Number(process.env.PORT) || DEFAULT_PORT;
   const controlToken = process.env.FREELLM_CONTROL_TOKEN?.trim() || crypto24.randomBytes(32).toString("hex");
-  const rootApp = (0, import_express34.default)();
+  const rootApp = (0, import_express35.default)();
   rootApp.use("/__internal", buildInternalControlRouter(controlToken));
   rootApp.use(createApp());
   const { server, port } = await listenWithScan(rootApp, host2, preferredPort);
@@ -146249,7 +147481,7 @@ startAndroidServer().catch((err) => {
   const errFile = process.env.FREELLM_ERROR_FILE;
   if (errFile) {
     try {
-      fs6.writeFileSync(errFile, message, "utf8");
+      fs7.writeFileSync(errFile, message, "utf8");
     } catch {
     }
   }

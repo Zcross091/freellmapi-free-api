@@ -89,7 +89,7 @@ public class MainActivity extends Activity implements FreeLLMService.Listener {
     private LinearLayout remotePill;
     private View remoteStatusDot;
     private TextView remotePillLabel;
-    private OnBackInvokedCallback backCallback;
+    private Object backCallback;
 
     // 4-Second Animated Splash Screen components
     private LinearLayout splashOverlay;
@@ -987,11 +987,7 @@ public class MainActivity extends Activity implements FreeLLMService.Listener {
 
     private void registerBackNavigation() {
         if (Build.VERSION.SDK_INT >= 33) {
-            backCallback = this::navigateBack;
-            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
-                OnBackInvokedDispatcher.PRIORITY_DEFAULT,
-                backCallback
-            );
+            backCallback = Api33BackHandler.register(this, this::navigateBack);
         }
     }
 
@@ -1035,7 +1031,8 @@ public class MainActivity extends Activity implements FreeLLMService.Listener {
             splashAnimator = null;
         }
         if (Build.VERSION.SDK_INT >= 33 && backCallback != null) {
-            getOnBackInvokedDispatcher().unregisterOnBackInvokedCallback(backCallback);
+            Api33BackHandler.unregister(this, backCallback);
+            backCallback = null;
         }
         if (serverService != null) {
             serverService.removeListener(this);
@@ -1053,5 +1050,23 @@ public class MainActivity extends Activity implements FreeLLMService.Listener {
             webView.destroy();
         }
         super.onDestroy();
+    }
+
+    @android.annotation.TargetApi(33)
+    private static class Api33BackHandler {
+        static Object register(Activity activity, Runnable onBack) {
+            OnBackInvokedCallback callback = onBack::run;
+            activity.getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                OnBackInvokedDispatcher.PRIORITY_DEFAULT,
+                callback
+            );
+            return callback;
+        }
+
+        static void unregister(Activity activity, Object callback) {
+            if (callback instanceof OnBackInvokedCallback) {
+                activity.getOnBackInvokedDispatcher().unregisterOnBackInvokedCallback((OnBackInvokedCallback) callback);
+            }
+        }
     }
 }

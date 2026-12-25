@@ -23,6 +23,7 @@ import android.util.Log;
 import org.json.JSONObject;
 
 import java.io.ByteArrayOutputStream;
+import java.io.FileOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
@@ -290,7 +291,11 @@ public class FreeLLMService extends Service {
             if (errorFile.exists()) errorFile.delete();
 
             String encryptionKey = KeyStoreSecretManager.getOrCreateEncryptionKeyHex(this);
-            String nativeSqlitePath = new File(getApplicationInfo().nativeLibraryDir, "libandroid_sqlite.so").getAbsolutePath();
+            File sqliteLibFile = new File(getApplicationInfo().nativeLibraryDir, "libandroid_sqlite.so");
+            if (!sqliteLibFile.exists()) {
+                sqliteLibFile = ensureNativeLibExtracted("libandroid_sqlite.so");
+            }
+            String nativeSqlitePath = sqliteLibFile.getAbsolutePath();
 
             Map<String, String> env = new LinkedHashMap<>();
             env.put("NODE_ENV", "production");
@@ -309,10 +314,11 @@ public class FreeLLMService extends Service {
             env.put("FREELLM_REMOTE_PORT", String.valueOf(remotePort));
             env.put("HOME", getFilesDir().getAbsolutePath());
             env.put("TMPDIR", getCacheDir().getAbsolutePath());
+            env.put("UV_THREADPOOL_SIZE", "4");
 
             String[] envKeys = env.keySet().toArray(new String[0]);
             String[] envVals = env.values().toArray(new String[0]);
-            String[] nodeArgs = new String[]{"node", bootFile.getAbsolutePath()};
+            String[] nodeArgs = new String[]{"node", "--max-old-space-size=256", "--no-warnings", bootFile.getAbsolutePath()};
 
             Thread nodeThread = new Thread(() -> {
                 int code = NodeServerBridge.nativeStartNode(nodeArgs, envKeys, envVals);
@@ -606,5 +612,34 @@ public class FreeLLMService extends Service {
         } else {
             stopForeground(true);
         }
+    }
+
+    private File ensureNativeLibExtracted(String libName) throws IOException {
+        File outDir = new File(getFilesDir(), "native-libs");
+        if (!outDir.exists() && !outDir.mkdirs()) {
+            throw new IOException("Failed to create native-libs dir: " + outDir);
+        }
+        File outFile = new File(outDir, libName);
+
+        try (java.util.zip.ZipFile zip = new java.util.zip.ZipFile(getApplicationInfo().sourceDir)) {
+            java.util.zip.ZipEntry entry = null;
+            for (String abi : Build.SUPPORTED_ABIS) {
+                entry = zip.getEntry("lib/" + abi + "/" + libName);
+                if (entry != null) break;
+            }
+            if (entry == null) {
+                throw new IOException("Native library " + libName + " not found in APK for ABIs " + java.util.Arrays.toString(Build.SUPPORTED_ABIS));
+            }
+
+            try (InputStream in = zip.getInputStream(entry);
+                 FileOutputStream out = new FileOutputStream(outFile)) {
+                byte[] buf = new byte[16384];
+                int n;
+                while ((n = in.read(buf)) != -1) {
+                    out.write(buf, 0, n);
+                }
+            }
+        }
+        return outFile;
     }
 }

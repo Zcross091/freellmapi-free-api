@@ -5,6 +5,7 @@ final class NodeServerBridge {
         System.loadLibrary("c++_shared");
         System.loadLibrary("node");
         System.loadLibrary("freellm_node");
+        System.loadLibrary("android_sqlite");
     }
 
     private NodeServerBridge() {
