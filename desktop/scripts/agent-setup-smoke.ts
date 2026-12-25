@@ -118,6 +118,11 @@ async function smoke() {
       assert.ok(again.ok && again.files.every((file: { changed: boolean }) => !file.changed), tool.id + ' was not idempotent');
       if (tool.id === 'codex') {
         // Undo takes both files back, and Codex can be connected again after it.
+        // A direct .command launch awaits process exit, so wait for the busy
+        // state to clear before clicking the Undo button.
+        await wait(() => js(
+          '(() => { const b = Array.from(document.querySelectorAll(' + JSON.stringify(card + ' .detail button.subbutton') + ')).find(el => el.textContent.includes("Undo")); return !!(b && !b.disabled); })()',
+        ), 'Codex undo button did not enable');
         await js('Array.from(document.querySelectorAll(' + JSON.stringify(card + ' .detail button.subbutton') + ')).find(el => el.textContent.includes("Undo")).click()');
         await wait(async () => (await textAt(card + ' .detail'))?.includes('earlier settings are back'), 'Codex undo did not finish');
         assert.ok(files.every(file => !/freellmapi/i.test(fs.readFileSync(file, 'utf8'))), 'Codex undo left settings behind');
