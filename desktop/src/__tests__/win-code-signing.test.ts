@@ -178,11 +178,11 @@ describe('desktop-release.yml Windows signing workflow', () => {
     const msixStep = buildSteps.find((s) => s.name === 'Package Microsoft Store MSIX')!;
     expect(msixStep.run).not.toContain('--prepackaged');
 
-    // Publish job attaches SHA256SUMS.txt and updates release notes while keeping existing job dependencies.
+    // Publish job only flips the draft public. Release assets are software only:
+    // no SHA256SUMS.txt, update YAML manifests or blockmaps are uploaded.
     expect(workflow.jobs.publish.needs).toEqual(['build', 'macos-release']);
-    const checksumStep = workflow.jobs.publish.steps.find((s) => s.name === 'Attach SHA-256 checksums and update release notes')!;
-    expect(checksumStep.run).toContain('release-checksums.mjs');
-    expect(checksumStep.run).toContain('SHA256SUMS.txt');
+    expect(workflow.jobs.publish.steps.some((s) => (s.run ?? '').includes('SHA256SUMS.txt'))).toBe(false);
+    expect(workflow.jobs.publish.steps.some((s) => (s.run ?? '').includes('release-checksums.mjs'))).toBe(false);
   });
 
   describe.skipIf(process.platform === 'win32')('Validate Windows signing credentials shell behavior', () => {
