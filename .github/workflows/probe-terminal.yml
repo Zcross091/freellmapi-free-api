@@ -14,7 +14,7 @@ jobs:
             chmod +x "/tmp/probe-home/$1.command"
           }
           waitfile() {
-            local name="$1" secs="${2:-15}"
+            local name="$1" secs="${2:-12}"
             for i in $(seq 1 "$secs"); do
               if [ -f "/tmp/probe-home/$name" ]; then echo "OK $name after ${i}s"; return 0; fi
               sleep 1
@@ -25,18 +25,14 @@ jobs:
           mktest a
           /usr/bin/open -a /System/Applications/Utilities/Terminal.app /tmp/probe-home/a.command
           waitfile a 12 || true
-          echo '--- osascript windows ---'
-          osascript -e 'tell application "Terminal" to get {name, contents} of every window' 2>&1 || true
-          echo '--- variant B: osascript do script ---'
-          mktest b
-          osascript -e "tell application \"Terminal\" to do script \"/tmp/probe-home/b.command\"" 2>&1 || true
-          waitfile b 12 || true
-          echo '--- variant C: open file with defaults ignore state ---'
+          echo '--- variant C: defaults ignore state + open -b ---'
           defaults write com.apple.Terminal ApplePersistenceIgnoreState -bool YES || true
           killall Terminal 2>/dev/null || true
           sleep 2
           mktest c
           /usr/bin/open -b com.apple.Terminal /tmp/probe-home/c.command
           waitfile c 12 || true
-          echo '--- final osascript list ---'
-          osascript -e 'tell application "System Events" to get name of every process whose visible is true' 2>&1 || true
+          echo '--- processes ---'
+          pgrep -fl Terminal || true
+          echo '--- terminal prefs ---'
+          defaults read com.apple.Terminal 2>&1 | head -40 || true
